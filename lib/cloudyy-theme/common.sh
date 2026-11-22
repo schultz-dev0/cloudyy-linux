@@ -11,10 +11,10 @@ readonly CLOUDYY_THEME_EXIT_RECONCILE=20
 
 # action:function dispatch table for reconcile_integrations (lib/cloudyy-theme/reload.sh).
 # The bare action-name allowlist below is derived from this, not maintained separately.
-# No Vesktop entry: it's been removed from this system, nothing to theme or reload.
 readonly -a CLOUDYY_THEME_INTEGRATIONS=(
   'link-boundary:adapter_boundary'
   'link-kitty:adapter_kitty'
+  'link-vesktop:adapter_vesktop'
   'link-gtk3:adapter_gtk3'
   'link-gtk4:adapter_gtk4'
   'link-wlogout:adapter_wlogout'
@@ -35,6 +35,7 @@ readonly -a CLOUDYY_THEME_INTEGRATIONS=(
   'reload-hyprland:reload_hyprland'
   'reload-quickshell:reload_quickshell'
   'reload-kitty:reload_kitty'
+  'reload-vesktop:reload_vesktop'
   'reload-nvim:reload_nvim'
   'reload-btop:reload_btop'
   'reload-gtk:reload_gtk'

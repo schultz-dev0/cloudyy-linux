@@ -2,9 +2,6 @@
 
 # Built-in package validation and private staging for cloudyy-theme.
 
-# Vesktop is not a curated consumer: it's been removed from this system, so
-# there's nothing installed to theme. See adapters.sh/reload.sh for the same
-# note at the adapter/reload boundary.
 readonly -a CLOUDYY_THEME_APPLICATION_FILES=(
   'applications/btop.theme'
   'applications/chromium/manifest.json'
@@ -15,6 +12,7 @@ readonly -a CLOUDYY_THEME_APPLICATION_FILES=(
   'applications/nvim.lua'
   'applications/obsidian.css'
   'applications/starship.toml'
+  'applications/vesktop.css'
   'applications/vscode.json'
   'applications/wlogout.css'
   'applications/zen.css'

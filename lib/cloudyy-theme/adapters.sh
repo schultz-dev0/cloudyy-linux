@@ -3,6 +3,11 @@
 # Controlled curated-theme links, profile merges, and appearance preferences.
 
 readonly CLOUDYY_ADAPTER_SKIP=2
+# Midnight Discord provides layout; Cloudyy owns only the color CSS variables.
+# Local theme filename stays vesktop_theme.css so existing enabledThemes entries
+# keep working across the matugen → curated cutover.
+readonly CLOUDYY_VESKTOP_THEME_FILE='vesktop_theme.css'
+readonly CLOUDYY_VESKTOP_MIDNIGHT_URL='https://refact0r.github.io/midnight-discord/build/midnight.css'
 
 _adapter_theme_is_active() {
   local theme="$1" stage
@@ -530,9 +535,71 @@ adapter_starship() {
   _update_starship_assignment
 }
 
-# No Vesktop adapter: it's been removed from this system, nothing installed
-# to theme. `_validate_renamed_legacy_link`/`_renamed_legacy_link` above are
-# shared with other adapters (see their other call site below) and stay.
+_validate_vesktop_settings() {
+  local path="$1"
+  [[ -f "$path" && ! -L "$path" ]] || return 1
+  jq -e '
+    type == "object"
+    and ((.themeLinks // []) | type == "array" and all(.[]; type == "string"))
+    and ((.enabledThemes // []) | type == "array" and all(.[]; type == "string"))
+  ' "$path" >/dev/null 2>&1
+}
+
+_update_vesktop_settings() {
+  local path="$1" temporary backup
+  local theme_file="$CLOUDYY_VESKTOP_THEME_FILE" midnight="$CLOUDYY_VESKTOP_MIDNIGHT_URL"
+  [[ -e "$path" || -L "$path" ]] || return "$CLOUDYY_ADAPTER_SKIP"
+  _validate_vesktop_settings "$path" || {
+    theme_error "invalid Vesktop settings preserved: $path"
+    return 1
+  }
+  if jq -e --arg theme "$theme_file" --arg midnight "$midnight" '
+    ((.themeLinks // []) | index($midnight) != null)
+    and ((.enabledThemes // []) | index($theme) != null)
+  ' "$path" >/dev/null; then
+    return 0
+  fi
+  backup="${path}.cloudyy-theme-backup"
+  _backup_regular_file "$path" "$backup" || return 1
+  temporary="$(mktemp "${path}.cloudyy.XXXXXXXX")" || return 1
+  if ! jq --arg theme "$theme_file" --arg midnight "$midnight" '
+    .themeLinks = (
+      ((.themeLinks // []) as $links
+      | if ($links | index($midnight)) != null then $links else $links + [$midnight] end)
+    )
+    | .enabledThemes = (
+      ((.enabledThemes // []) as $themes
+      | if ($themes | index($theme)) != null then $themes else $themes + [$theme] end)
+    )
+  ' "$path" >"$temporary" || ! _atomic_replace_from "$path" "$temporary"; then
+    rm -f -- "$temporary" || true
+    return 1
+  fi
+}
+
+adapter_vesktop() {
+  local theme="$1" config_root="${XDG_CONFIG_HOME:-$HOME/.config}"
+  local vesktop themes_dir target desired settings result=0 settings_result=0
+  _adapter_theme_is_active "$theme" || return 1
+  vesktop="$config_root/vesktop"
+  [[ -d "$vesktop" && ! -L "$vesktop" ]] || return "$CLOUDYY_ADAPTER_SKIP"
+  themes_dir="$vesktop/themes"
+  target="$themes_dir/$CLOUDYY_VESKTOP_THEME_FILE"
+  desired="$(_stable_theme_root)/applications/vesktop.css"
+  settings="$vesktop/settings/settings.json"
+  if [[ -e "$themes_dir" || -L "$themes_dir" ]]; then
+    [[ -d "$themes_dir" && ! -L "$themes_dir" ]] || return 1
+  else
+    mkdir -p -- "$themes_dir" || return 1
+  fi
+  _install_stable_link "$target" "$desired" \
+    "$config_root/matugen/generated/vesktop_theme.css" \
+    "$HOME/.config/matugen/generated/vesktop_theme.css" || result=$?
+  [[ "$result" -eq 1 ]] && return 1
+  _update_vesktop_settings "$settings" || settings_result=$?
+  [[ "$settings_result" -eq 0 || "$settings_result" -eq "$CLOUDYY_ADAPTER_SKIP" ]] || return 1
+  return "$result"
+}
 
 adapter_hyprland() {
   local theme="$1" config_root="${XDG_CONFIG_HOME:-$HOME/.config}"

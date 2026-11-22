@@ -88,7 +88,29 @@ reload_gtk() {
 
 reload_wlogout() { _reload_passive_consumer "$1"; }
 reload_starship() { _reload_passive_consumer "$1"; }
-# No reload_vesktop: it's been removed from this system.
+
+# Vencord's main process fs.watch()es ~/.config/vesktop/themes and posts
+# VencordThemeUpdate → renderer Ha(), which re-@imports with ?v=Date.now().
+# Our stable link path never changes when `current` flips, so the directory
+# watch sees nothing — recreate the symlink to poke inotify.
+reload_vesktop() {
+  local theme="$1" config_root="${XDG_CONFIG_HOME:-$HOME/.config}"
+  local target desired temporary
+  _adapter_theme_is_active "$theme" || return 1
+  _process_running vesktop || return "$CLOUDYY_ADAPTER_SKIP"
+  target="$config_root/vesktop/themes/$CLOUDYY_VESKTOP_THEME_FILE"
+  [[ -L "$target" ]] || return "$CLOUDYY_ADAPTER_SKIP"
+  desired="$(readlink -- "$target")" || return 1
+  [[ "$desired" == "$(_stable_theme_root)/applications/vesktop.css" ]] || {
+    theme_error "Vesktop theme link has an unexpected target: $target -> $desired"
+    return 1
+  }
+  temporary="${target}.cloudyy-reload.$$"
+  if ! ln -s -- "$desired" "$temporary" || ! mv -Tf -- "$temporary" "$target"; then
+    rm -f -- "$temporary" || true
+    return 1
+  fi
+}
 
 # Obsidian never notices that the symlinked snippet's target changed, and an
 # external edit of appearance.json is ignored too. Disabling and re-enabling
