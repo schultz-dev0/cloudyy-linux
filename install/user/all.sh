@@ -26,6 +26,7 @@ done
 unit_dir="${HOME}/.config/systemd/user"
 mkdir -p "$unit_dir"
 install -m 0644 "${INSTALL_DIR}/assets/systemd/quickshell.service" "${unit_dir}/quickshell.service"
+install -m 0644 "${INSTALL_DIR}/assets/systemd/cloudyy-quickshell-gpu-watchdog.service" "${unit_dir}/cloudyy-quickshell-gpu-watchdog.service"
 install -m 0644 "${INSTALL_DIR}/assets/systemd/cloudyy-unlocked.target" "${unit_dir}/cloudyy-unlocked.target"
 # Lid-suspend inhibitor unit — installed but not enabled; Cloud Center's
 # "Sleep when lid is closed" toggle (lib/lid_sleep_persist.py) enables it.
@@ -43,6 +44,8 @@ systemctl --user daemon-reload 2>/dev/null ||
   log_warn "Could not reload user services for agent usage collection (non-fatal)."
 systemctl --user enable --now cloudyy-agent-usage.timer 2>/dev/null ||
   log_warn "Could not enable agent usage collection (non-fatal)."
+systemctl --user enable cloudyy-quickshell-gpu-watchdog.service 2>/dev/null ||
+  log_warn "Could not enable the Quickshell GPU watchdog (non-fatal)."
 
 for service in bluetooth.service NetworkManager.service power-profiles-daemon.service; do
   sudo systemctl enable --now "$service" 2>/dev/null ||

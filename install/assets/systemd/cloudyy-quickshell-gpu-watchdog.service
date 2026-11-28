@@ -1,0 +1,12 @@
+[Unit]
+Description=Restart Quickshell when its GPU surfaces die
+After=quickshell.service
+
+[Service]
+ExecStart=%h/cloudyy-linux/bin/cloudyy-quickshell-gpu-watchdog
+Slice=session.slice
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=quickshell.service

@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# cloudyy:summary=Restart Quickshell when its GPU surfaces die after VRAM runs out
+# cloudyy:hidden=true
+# When VRAM fills up (a local LLM plus Blender, DCS, ...), qs keeps running but every redraw fails with
+# "eglSwapBuffers failed", which also floods the kernel log with GspRmAlloc errors and stops new windows
+# from opening. qs never exits, so quickshell.service's Restart=on-failure can't help. This follows qs's
+# journal and restarts it on a burst of those failures. Times come from the journal, not the wall clock.
+set -euo pipefail
+
+readonly UNIT="quickshell.service"
+readonly BURST=3 WINDOW=10 # this many failures within WINDOW seconds = surfaces are dead
+# ponytail: fixed cooldown, so with VRAM still full it retries every 2 min forever; add a give-up count if that bites
+readonly COOLDOWN=120
+
+notify() { notify-send "Quickshell" "$1" -u "${2:-normal}" -t 4000 2>/dev/null || true; }
+
+window_start=0 count=0 last_restart=$((-COOLDOWN))
+while read -r ts _ msg; do
+  [[ $msg == *"eglSwapBuffers failed"* ]] || continue
+  now=${ts%.*}
+  ((now - window_start > WINDOW)) && window_start=$now count=0
+  ((++count < BURST || now - last_restart < COOLDOWN)) && continue
+  notify "GPU surfaces lost, restarting the shell"
+  systemctl --user restart "$UNIT" || notify "Restart failed, see journalctl --user -u $UNIT" critical
+  last_restart=$now count=0
+done < <(journalctl --user -u "$UNIT" -f -n0 -o short-unix)
