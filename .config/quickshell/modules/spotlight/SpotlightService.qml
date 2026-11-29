@@ -543,7 +543,8 @@ Singleton {
                 type: "clipboard_entry",
                 entryId: r.id,
                 label: r.preview,
-                icon: "📋"
+                icon: "📋",
+                thumb: clipboardThumbIds[r.id] ? clipboardThumbDir + "/" + r.id + ".png" : ""
             }));
     }
 
@@ -1484,6 +1485,44 @@ Singleton {
                     rows.push({ id: id, preview: line.slice(tab + 1) });
                 }
                 svc.clipboardRows = rows;
+                if (svc.activeCategory === "clipboard")
+                    svc.filterClipboardRows();
+                const imageIds = rows.filter(r => r.preview.startsWith("[[ binary data")).map(r => r.id);
+                if (imageIds.length > 0) {
+                    clipboardThumbProc.command = ["bash", "-c", svc.clipboardThumbScript, "_", svc.clipboardThumbDir].concat(imageIds);
+                    clipboardThumbProc.running = false;
+                    clipboardThumbProc.running = true;
+                }
+            }
+        }
+    }
+
+    // Thumbnails are made once per cliphist id (ids are never reused) and
+    // cleared by the weekly cloudyy-cliphist-wipe timer. A failed decode
+    // leaves an empty file so it isn't retried; the row falls back to the glyph.
+    // The script prints every id with a usable thumbnail. Rows only point at
+    // those: an Image built before its file exists stays failed even after
+    // the file appears and the row is rebuilt.
+    readonly property string clipboardThumbDir: homeDir + "/.cache/cloudyy/cliphist-thumbs"
+    readonly property string clipboardThumbScript: 'dir=$1; shift; mkdir -p "$dir"; for id; do f="$dir/$id.png"; '
+        + '[[ -e $f ]] || { cliphist decode "$id" | magick - -thumbnail 56x56^ -gravity center -extent 56x56 "png:$f.tmp" 2>/dev/null && mv "$f.tmp" "$f" || : > "$f"; }; '
+        + '[[ -s $f ]] && echo "$id"; done'
+    property var clipboardThumbIds: ({})
+
+    Process {
+        id: clipboardThumbProc
+        running: false
+        stdout: StdioCollector {
+            id: clipboardThumbCollector
+            // Only rebuild rows when the set changed, so reopening doesn't reset selection.
+            onStreamFinished: {
+                const ids = clipboardThumbCollector.text.trim().split("\n").filter(id => id !== "");
+                const known = svc.clipboardThumbIds;
+                if (ids.length === Object.keys(known).length && ids.every(id => known[id]))
+                    return;
+                const map = {};
+                ids.forEach(id => map[id] = true);
+                svc.clipboardThumbIds = map;
                 if (svc.activeCategory === "clipboard")
                     svc.filterClipboardRows();
             }

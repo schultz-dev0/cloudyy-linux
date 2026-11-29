@@ -73,9 +73,19 @@ Item {
             }
         }
 
+        // Clipboard image entries: pre-cropped 56px square thumbnail.
+        Image {
+            id: thumb
+            anchors.fill: parent
+            visible: status === Image.Ready
+            source: root.resultData.thumb ? "file://" + root.resultData.thumb : ""
+            sourceSize: Qt.size(56, 56)
+            asynchronous: true
+        }
+
         Text {
             anchors.fill: parent
-            visible: root.type !== "app"
+            visible: root.type !== "app" && !thumb.visible
             horizontalAlignment: Text.AlignHCenter
             verticalAlignment:   Text.AlignVCenter
             font.family: "JetBrainsMono Nerd Font"

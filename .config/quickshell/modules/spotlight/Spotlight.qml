@@ -103,6 +103,7 @@ PanelWindow {
                 type: "command",
                 name: r.label || r.name,
                 icon: r.icon || (r.type === "package" ? "󰏖" : "󰚩"),
+                thumb: r.thumb || "",
                 // Confirm rows name their target; nothing else needs a right slot.
                 context: (r.action || "").indexOf("confirm") === 0 ? (r.name || "") : ""
             };
