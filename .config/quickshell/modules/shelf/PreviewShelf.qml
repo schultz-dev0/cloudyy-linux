@@ -46,7 +46,7 @@ PanelWindow {
             horizontalAlignment: Text.AlignRight
             text: "clear all"
             color: Theme.textMuted
-            font.family: "JetBrainsMono Nerd Font"
+            font.family: Theme.fontFamily
             font.pixelSize: 10
 
             MouseArea {

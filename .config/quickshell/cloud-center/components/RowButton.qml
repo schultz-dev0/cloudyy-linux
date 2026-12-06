@@ -12,7 +12,7 @@ RowBase {
         Behavior on color { ColorAnimation { duration: 120 } }
         Text { id: buttonText; anchors.centerIn: parent
                text: buttonRow.item.button_text || "Open ›"
-               color: Theme.accent; font { family: "JetBrainsMono Nerd Font"; pixelSize: 11 } }
+               color: Theme.accent; font { family: Theme.fontFamily; pixelSize: 11 } }
         HoverHandler { id: btnHover }
         TapHandler {
             onTapped: S.Backend.request("run_action", { item: buttonRow.item.id }, function(result) {

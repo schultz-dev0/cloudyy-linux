@@ -87,6 +87,10 @@ Item {
 
                 Image {
                     anchors.fill: parent
+                    // Paths may carry a #mtime fragment from list_themes_json
+                    // so replacing a wallpaper in place busts Qt's Image cache
+                    // (same thumb path, new pixels). Fragment is not part of
+                    // the filesystem path; file:// still resolves correctly.
                     source: card.modelData.image && card.modelData.image.length > 0
                         ? "file://" + card.modelData.image : ""
                     fillMode: Image.PreserveAspectCrop

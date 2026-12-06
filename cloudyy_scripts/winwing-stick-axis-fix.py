@@ -4,6 +4,7 @@
 # 6 axes + a hat + >=10 buttons as a "gamepad" instead of a "joystick", which
 # breaks axis exposure (notably Y) in DCS. The real device has exactly 6 axes;
 # this passthrough breaks that match so Wine treats it as a normal joystick.
+import time
 import evdev
 from evdev import ecodes, UInput, AbsInfo
 
@@ -15,10 +16,24 @@ def find_real_device():
         dev = evdev.InputDevice(path)
         if dev.name == REAL_NAME:
             return dev
-    raise SystemExit(f"device '{REAL_NAME}' not found")
+    return None
+
+def wait_for_real_device():
+    # udev starts us on plug-in; give the event node a few seconds to become
+    # readable (uaccess ACLs can land just after the add event).
+    for _ in range(10):
+        real = find_real_device()
+        if real:
+            return real
+        time.sleep(1)
+    return None
 
 def main():
-    real = find_real_device()
+    real = wait_for_real_device()
+    if not real:
+        # clean exit: Restart=on-failure won't loop, udev starts us on next plug-in
+        print(f"'{REAL_NAME}' not found, exiting", flush=True)
+        return
     caps = real.capabilities(absinfo=True)
 
     abs_caps = list(caps.get(ecodes.EV_ABS, []))

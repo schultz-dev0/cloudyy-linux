@@ -27,7 +27,7 @@ Rectangle {
         anchors { left: parent.left; leftMargin: 14; verticalCenter: parent.verticalCenter }
         text: row.item.icon ?? ""
         color: Theme.accent
-        font { family: "JetBrainsMono Nerd Font"; pixelSize: 16 }
+        font { family: Theme.fontFamily; pixelSize: 16 }
     }
     Column {
         id: contentColumn
@@ -35,12 +35,12 @@ Rectangle {
                   verticalCenter: parent.verticalCenter }
         Text { text: row.item.title ?? ""; color: Theme.text
                renderType: Text.NativeRendering
-               font { family: "JetBrainsMono Nerd Font"; pixelSize: 14; weight: Font.Medium
+               font { family: Theme.fontFamily; pixelSize: 14; weight: Font.Medium
                       hintingPreference: Font.PreferVerticalHinting } }
         Text { visible: text !== ""; text: row.item.description ?? ""
                color: Theme.textMuted; width: parent.width; elide: Text.ElideRight
                renderType: Text.NativeRendering
-               font { family: "JetBrainsMono Nerd Font"; pixelSize: 12
+               font { family: Theme.fontFamily; pixelSize: 12
                       hintingPreference: Font.PreferVerticalHinting } }
     }
     Row { id: slot

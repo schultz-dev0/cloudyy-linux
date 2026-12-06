@@ -43,7 +43,7 @@ Item {
         elide: Text.ElideRight
         color: Theme.text
         renderType: Text.NativeRendering
-        font { family: "JetBrainsMono Nerd Font"; pixelSize: 12; weight: Font.Medium
+        font { family: Theme.fontFamily; pixelSize: 12; weight: Font.Medium
                hintingPreference: Font.PreferVerticalHinting }
     }
 
@@ -54,7 +54,7 @@ Item {
         elide: Text.ElideRight
         color: Theme.textMuted
         renderType: Text.NativeRendering
-        font { family: "JetBrainsMono Nerd Font"; pixelSize: 10
+        font { family: Theme.fontFamily; pixelSize: 10
                hintingPreference: Font.PreferVerticalHinting }
     }
 

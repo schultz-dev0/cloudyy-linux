@@ -45,7 +45,7 @@ Item {
         elide: Text.ElideRight
         color: Theme.text
         renderType: Text.NativeRendering
-        font { family: "JetBrainsMono Nerd Font"; pixelSize: 12; weight: Font.Medium
+        font { family: Theme.fontFamily; pixelSize: 12; weight: Font.Medium
                hintingPreference: Font.PreferVerticalHinting }
     }
 
@@ -92,7 +92,7 @@ Item {
         text: Math.round(volumeSlider.value) + "%"
         color: row.busy ? Theme.textMuted : Theme.text
         renderType: Text.NativeRendering
-        font { family: "JetBrainsMono Nerd Font"; pixelSize: 11
+        font { family: Theme.fontFamily; pixelSize: 11
                hintingPreference: Font.PreferVerticalHinting }
     }
 

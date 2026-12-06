@@ -6,7 +6,7 @@ RowBase {
     id: labelRow
     property string liveText: item.text ?? "…"
     Text { text: labelRow.liveText; color: Theme.textMuted
-           font { family: "JetBrainsMono Nerd Font"; pixelSize: 12 } }
+           font { family: Theme.fontFamily; pixelSize: 12 } }
     Connections {
         target: S.Backend
         function onLabelEvent(itemId, text) {

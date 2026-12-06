@@ -49,7 +49,7 @@ Item {
 
     TextMetrics {
         id: rowMetrics
-        font.family: "JetBrainsMono Nerd Font"
+        font.family: Theme.fontFamily
         font.pixelSize: 12
     }
 
@@ -128,7 +128,7 @@ Item {
                         Text {
                             text: `${index + 1}`
                             color: Theme.textMuted
-                            font.family: "JetBrainsMono Nerd Font"
+                            font.family: Theme.fontFamily
                             font.pixelSize: 11
                             Layout.preferredWidth: 18
                         }
@@ -138,7 +138,7 @@ Item {
                             Layout.maximumWidth: root.menuWidth - 52
                             text: root.rowLabel(modelData)
                             color: Theme.text
-                            font.family: "JetBrainsMono Nerd Font"
+                            font.family: Theme.fontFamily
                             font.pixelSize: 12
                             elide: Text.ElideRight
                             maximumLineCount: 1

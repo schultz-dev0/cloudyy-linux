@@ -99,11 +99,22 @@ gen_thumb() {
     exec {lock_fd}>&-
     return 1
   fi
-  if [[ -f "$thumb" ]]; then
+  # Re-check under the lock. Existence alone is not enough: replacing a
+  # wallpaper in place keeps the same path hash, so a stale .png would be
+  # returned forever if we only tested -f (find_cached_thumb already
+  # rejected it via mtime, then we fell through into this race window).
+  if cached=$(find_cached_thumb "$real"); then
     exec {lock_fd}>&-
-    printf '%s' "$thumb"
+    promote_thumb "$real" "$cached"
+    canonical="$(thumb_file_for_path "$real")"
+    if [[ -f "$canonical" ]]; then
+      printf '%s' "$canonical"
+    else
+      printf '%s' "$cached"
+    fi
     return 0
   fi
+  rm -f -- "$thumb"
 
   # Inlined rather than a helper function: callers export gen_thumb into
   # fresh `bash -c` subshells for parallel generation (see wallpapers.sh),

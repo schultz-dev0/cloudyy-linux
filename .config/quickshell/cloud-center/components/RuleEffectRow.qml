@@ -36,7 +36,7 @@ Rectangle {
                     : row.field.type === "choice" ? "\u{f035e}" : "\u{f044c}"
                 color: row.active ? Theme.accent : Theme.textMuted
                 renderType: Text.NativeRendering
-                font { family: "JetBrainsMono Nerd Font"; pixelSize: 11
+                font { family: Theme.fontFamily; pixelSize: 11
                        hintingPreference: Font.PreferVerticalHinting }
             }
         }
@@ -51,7 +51,7 @@ Rectangle {
                 elide: Text.ElideRight
                 color: row.active ? Theme.text : Theme.textMuted
                 renderType: Text.NativeRendering
-                font { family: "JetBrainsMono Nerd Font"; pixelSize: 12; weight: Font.Medium
+                font { family: Theme.fontFamily; pixelSize: 12; weight: Font.Medium
                        hintingPreference: Font.PreferVerticalHinting }
             }
             Text {
@@ -61,7 +61,7 @@ Rectangle {
                 color: Theme.textMuted
                 opacity: 0.78
                 renderType: Text.NativeRendering
-                font { family: "JetBrainsMono Nerd Font"; pixelSize: 9
+                font { family: Theme.fontFamily; pixelSize: 9
                        hintingPreference: Font.PreferVerticalHinting }
             }
         }

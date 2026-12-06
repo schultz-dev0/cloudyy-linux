@@ -220,7 +220,7 @@ Flickable {
             verticalAlignment: TextInput.AlignVCenter
             color: Theme.text
             selectByMouse: true
-            font { family: "JetBrainsMono Nerd Font"; pixelSize: 10 }
+            font { family: Theme.fontFamily; pixelSize: 10 }
             onEditingFinished: smallField.committed(text)
         }
     }
@@ -243,13 +243,13 @@ Flickable {
                     Text {
                         text: monPage.page.title
                         color: Theme.text
-                        font { family: "JetBrainsMono Nerd Font"; pixelSize: 20; bold: true }
+                        font { family: Theme.fontFamily; pixelSize: 20; bold: true }
                     }
                     Text {
                         anchors.baseline: parent.children[0].baseline
                         text: monPage.activeCount + " / " + monPage.monitors.length + " active"
                         color: Theme.textMuted
-                        font { family: "JetBrainsMono Nerd Font"; pixelSize: 10 }
+                        font { family: Theme.fontFamily; pixelSize: 10 }
                     }
                 }
                 Text {
@@ -258,7 +258,7 @@ Flickable {
                     color: Theme.textMuted
                     elide: Text.ElideRight
                     width: 440
-                    font { family: "JetBrainsMono Nerd Font"; pixelSize: 9 }
+                    font { family: Theme.fontFamily; pixelSize: 9 }
                 }
             }
             Row {
@@ -269,7 +269,7 @@ Flickable {
                     color: headlessHover.hovered ? Theme.accent : Theme.accentMuted
                     Text { id: headlessText; anchors.centerIn: parent; text: "󰐕 Headless"
                            color: headlessHover.hovered ? Theme.accentText : Theme.accentText
-                           font { family: "JetBrainsMono Nerd Font"; pixelSize: 10 } }
+                           font { family: Theme.fontFamily; pixelSize: 10 } }
                     HoverHandler { id: headlessHover }
                     TapHandler {
                         onTapped: S.Backend.request("add_headless_monitor", {}, function(result) {
@@ -283,7 +283,7 @@ Flickable {
                     color: rescanHover.hovered ? Theme.accent : Theme.accentMuted
                     Text { id: rescanText; anchors.centerIn: parent; text: "󰑓 Rescan"
                            color: rescanHover.hovered ? Theme.accentText : Theme.accentText
-                           font { family: "JetBrainsMono Nerd Font"; pixelSize: 10 } }
+                           font { family: Theme.fontFamily; pixelSize: 10 } }
                     HoverHandler { id: rescanHover }
                     TapHandler { onTapped: monPage.rescan() }
                 }
@@ -310,7 +310,7 @@ Flickable {
             visible: monPage.monitors.length === 0
             text: "No monitors detected."
             color: Theme.textMuted
-            font { family: "JetBrainsMono Nerd Font"; pixelSize: 12 }
+            font { family: Theme.fontFamily; pixelSize: 12 }
         }
 
         SectionCard {
@@ -374,7 +374,7 @@ Flickable {
                             color: modelData.delta === 0 ? Theme.surfaceRaised : scaleHover.hovered ? Theme.surfaceOverlay : Theme.surfaceRaised
                             border { width: 1; color: Theme.hairline }
                             Text { anchors.centerIn: parent; text: modelData.label; color: Theme.text
-                                   font { family: "JetBrainsMono Nerd Font"; pixelSize: 10 } }
+                                   font { family: Theme.fontFamily; pixelSize: 10 } }
                             HoverHandler { id: scaleHover }
                             TapHandler {
                                 enabled: modelData.delta !== 0
@@ -469,7 +469,7 @@ Flickable {
                                     }
                                     Text { text: workspaceId; color: Theme.text
                                            renderType: Text.NativeRendering
-                                           font { family: "JetBrainsMono Nerd Font"; pixelSize: 11; weight: Font.Medium
+                                           font { family: Theme.fontFamily; pixelSize: 11; weight: Font.Medium
                                                   hintingPreference: Font.PreferVerticalHinting } }
                                 }
                                 TapHandler { onTapped: monPage.toggleWorkspace(workspaceId) }
@@ -491,7 +491,7 @@ Flickable {
                                 Text { id: extraLabel; anchors { left: parent.left; leftMargin: 8; verticalCenter: parent.verticalCenter }
                                        text: modelData; color: Theme.text
                                        renderType: Text.NativeRendering
-                                       font { family: "JetBrainsMono Nerd Font"; pixelSize: 11
+                                       font { family: Theme.fontFamily; pixelSize: 11
                                               hintingPreference: Font.PreferVerticalHinting } }
                                 Text { anchors { right: parent.right; rightMargin: 7; verticalCenter: parent.verticalCenter }
                                        text: "×"; color: Theme.error; font.pixelSize: 12 }
@@ -513,7 +513,7 @@ Flickable {
                             color: Theme.text
                             selectByMouse: true
                             renderType: TextInput.NativeRendering
-                            font { family: "JetBrainsMono Nerd Font"; pixelSize: 11
+                            font { family: Theme.fontFamily; pixelSize: 11
                                    hintingPreference: Font.PreferVerticalHinting }
                             onAccepted: monPage.addExtraWorkspace()
                             Text { visible: extraWorkspaceInput.text === ""; anchors.verticalCenter: parent.verticalCenter
@@ -537,7 +537,7 @@ Flickable {
                 width: parent.width
                 item: ({ icon: "󰒓", title: "Advanced display", description: "Synchronization, color management, and output behavior" })
                 Text { text: monPage.advancedOpen ? "󰅀" : "󰅂"; color: Theme.textMuted
-                       font { family: "JetBrainsMono Nerd Font"; pixelSize: 11 } }
+                       font { family: Theme.fontFamily; pixelSize: 11 } }
                 onClicked: monPage.advancedOpen = !monPage.advancedOpen
             }
 
@@ -592,13 +592,13 @@ Flickable {
                         text: monPage.selected && monPage.selected.icc ? monPage.selected.icc : "No profile selected"
                         color: monPage.selected && monPage.selected.icc ? Theme.text : Theme.textMuted
                         elide: Text.ElideMiddle
-                        font { family: "JetBrainsMono Nerd Font"; pixelSize: 9 }
+                        font { family: Theme.fontFamily; pixelSize: 9 }
                     }
                     Text { id: clearIcc; anchors { right: browseIcc.left; rightMargin: 7; verticalCenter: parent.verticalCenter }
                            visible: monPage.selected && monPage.selected.icc !== ""; text: "×"; color: Theme.error; font.pixelSize: 12 }
                     Text { id: browseIcc; anchors { right: parent.right; rightMargin: 8; verticalCenter: parent.verticalCenter }
                            text: "Browse…"; color: Theme.accent
-                           font { family: "JetBrainsMono Nerd Font"; pixelSize: 9 } }
+                           font { family: Theme.fontFamily; pixelSize: 9 } }
                     TapHandler {
                         onTapped: eventPoint => {
                             if (clearIcc.visible && eventPoint.position.x >= clearIcc.x - 5
@@ -669,7 +669,7 @@ Flickable {
                     color: dpmsHover.hovered ? Theme.error : Theme.glass(Theme.error, 0.12)
                     Text { anchors.centerIn: parent; text: "Power off " + monPage.selectedName
                            color: dpmsHover.hovered ? Theme.accentText : Theme.error
-                           font { family: "JetBrainsMono Nerd Font"; pixelSize: 9 } }
+                           font { family: Theme.fontFamily; pixelSize: 9 } }
                     HoverHandler { id: dpmsHover }
                     TapHandler {
                         onTapped: S.Backend.request("set_monitor_dpms", { name: monPage.selectedName, enabled: false }, function(result) {
@@ -692,7 +692,7 @@ Flickable {
                 color: monPage.statusMessage !== "" ? Theme.textMuted : monPage.dirty ? Theme.accent : Theme.textMuted
                 elide: Text.ElideRight
                 renderType: Text.NativeRendering
-                font { family: "JetBrainsMono Nerd Font"; pixelSize: 11
+                font { family: Theme.fontFamily; pixelSize: 11
                        hintingPreference: Font.PreferVerticalHinting }
             }
             Rectangle {
@@ -705,7 +705,7 @@ Flickable {
                 Text { anchors.centerIn: parent; text: "Apply layout"
                        color: monPage.dirty && !monPage.confirmationOpen ? Theme.background : Theme.textMuted
                        renderType: Text.NativeRendering
-                       font { family: "JetBrainsMono Nerd Font"; pixelSize: 11; weight: Font.Medium
+                       font { family: Theme.fontFamily; pixelSize: 11; weight: Font.Medium
                               hintingPreference: Font.PreferVerticalHinting } }
                 HoverHandler { id: applyHover }
                 TapHandler { enabled: monPage.dirty && !monPage.confirmationOpen; onTapped: monPage.testLayout() }
@@ -719,7 +719,7 @@ Flickable {
             color: Theme.glass(Theme.error, 0.12)
             Text { anchors { left: parent.left; leftMargin: 10; verticalCenter: parent.verticalCenter }
                    text: "Remove virtual output " + monPage.selectedName; color: Theme.error
-                   font { family: "JetBrainsMono Nerd Font"; pixelSize: 10 } }
+                   font { family: Theme.fontFamily; pixelSize: 10 } }
             TapHandler {
                 onTapped: S.Backend.request("remove_headless_monitor", { name: monPage.selectedName }, function(result) {
                     monPage.statusMessage = result ? result.message : "Could not remove headless display";
@@ -781,7 +781,7 @@ Flickable {
                 anchors.horizontalCenter: parent.horizontalCenter
                 text: "Keep these display settings?"
                 color: Theme.text
-                font { family: "JetBrainsMono Nerd Font"; pixelSize: 15; bold: true }
+                font { family: Theme.fontFamily; pixelSize: 15; bold: true }
             }
             Text {
                 width: parent.width
@@ -789,7 +789,7 @@ Flickable {
                 wrapMode: Text.WordWrap
                 text: "The complete previous layout will be restored automatically if you do nothing."
                 color: Theme.textMuted
-                font { family: "JetBrainsMono Nerd Font"; pixelSize: 10 }
+                font { family: Theme.fontFamily; pixelSize: 10 }
             }
             Rectangle {
                 anchors.horizontalCenter: parent.horizontalCenter
@@ -797,13 +797,13 @@ Flickable {
                 color: Theme.surfaceOverlay
                 border { width: 4; color: Theme.accent }
                 Text { anchors.centerIn: parent; text: monPage.confirmationSeconds; color: Theme.text
-                       font { family: "JetBrainsMono Nerd Font"; pixelSize: 20; bold: true } }
+                       font { family: Theme.fontFamily; pixelSize: 20; bold: true } }
             }
             Text {
                 anchors.horizontalCenter: parent.horizontalCenter
                 text: "seconds remaining"
                 color: Theme.textMuted
-                font { family: "JetBrainsMono Nerd Font"; pixelSize: 9 }
+                font { family: Theme.fontFamily; pixelSize: 9 }
             }
             Row {
                 anchors.horizontalCenter: parent.horizontalCenter
@@ -813,7 +813,7 @@ Flickable {
                     color: revertHover.hovered ? Theme.surfaceOverlay : Theme.surface
                     border { width: 1; color: Theme.hairline }
                     Text { anchors.centerIn: parent; text: "Revert now"; color: Theme.text
-                           font { family: "JetBrainsMono Nerd Font"; pixelSize: 10 } }
+                           font { family: Theme.fontFamily; pixelSize: 10 } }
                     HoverHandler { id: revertHover }
                     TapHandler { onTapped: monPage.revertLayout() }
                 }
@@ -821,7 +821,7 @@ Flickable {
                     width: 112; height: 30; radius: 2
                     color: Theme.accent
                     Text { anchors.centerIn: parent; text: "Keep layout"; color: Theme.background
-                           font { family: "JetBrainsMono Nerd Font"; pixelSize: 10; bold: true } }
+                           font { family: Theme.fontFamily; pixelSize: 10; bold: true } }
                     HoverHandler { id: keepHover }
                     TapHandler { onTapped: monPage.keepLayout() }
                 }

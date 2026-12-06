@@ -49,7 +49,7 @@ Item {
             color: root.leadingColor
             renderType: Text.NativeRendering
             font {
-                family: "JetBrainsMono Nerd Font"
+                family: Theme.fontFamily
                 pixelSize: 14
                 hintingPreference: Font.PreferVerticalHinting
             }
@@ -68,7 +68,7 @@ Item {
                 color: Theme.text
                 renderType: Text.NativeRendering
                 font {
-                    family: "JetBrainsMono Nerd Font"
+                    family: Theme.fontFamily
                     pixelSize: 12
                     weight: Font.Medium
                     hintingPreference: Font.PreferVerticalHinting
@@ -82,7 +82,7 @@ Item {
                 color: Theme.textMuted
                 renderType: Text.NativeRendering
                 font {
-                    family: "JetBrainsMono Nerd Font"
+                    family: Theme.fontFamily
                     pixelSize: 10
                     hintingPreference: Font.PreferVerticalHinting
                 }

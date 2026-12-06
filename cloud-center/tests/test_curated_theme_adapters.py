@@ -145,7 +145,7 @@ class CuratedThemeAdaptersTest(unittest.TestCase):
         for relative in (
             "kitty", "gtk-3.0", "gtk-4.0", "wlogout", "btop/themes", "zsh",
             "hypr", "chromium", "Code/User", "Code - OSS/User",
-            "VSCodium/User", "Cursor/User", "qt6ct", "cloudyy",
+            "VSCodium/User", "Cursor/User", "qt6ct", "cloudyy", "vesktop/themes",
         ):
             (self.config / relative).mkdir(parents=True, exist_ok=True)
 
@@ -179,6 +179,7 @@ class CuratedThemeAdaptersTest(unittest.TestCase):
             self.config / "btop/themes/cloudyy.theme": applications / "btop.theme",
             self.config / "hypr/cloudyy-theme.conf": applications / "hyprland.conf",
             vault / "snippets/cloudyy-theme.css": applications / "obsidian.css",
+            self.config / "vesktop/themes/vesktop_theme.css": applications / "vesktop.css",
         }
 
     def legacy_links(self, zen_profile: Path, vault: Path) -> dict[Path, Path]:
@@ -191,6 +192,7 @@ class CuratedThemeAdaptersTest(unittest.TestCase):
             self.config / "wlogout/cloudyy-theme.css": generated / "colors.css",
             self.config / "btop/themes/cloudyy.theme": generated / "btop.theme",
             self.config / "hypr/cloudyy-theme.conf": generated / "hyprcolors.conf",
+            self.config / "vesktop/themes/vesktop_theme.css": generated / "vesktop_theme.css",
         }
 
     def test_stable_links_are_created_through_current_and_rerun_is_idempotent(self):
@@ -1770,18 +1772,19 @@ class CuratedThemeAdaptersTest(unittest.TestCase):
         self.assertEqual(set(actions), {
             "wallpaper", "compatibility-state", "link-boundary", "link-kitty", "link-gtk3",
             "link-gtk4", "link-wlogout", "link-btop", "link-starship",
-            "link-hyprland", "migrate-hypr-modules", "link-zen", "link-obsidian", "chromium", "vscode",
+            "link-hyprland", "migrate-hypr-modules", "link-zen", "link-obsidian", "link-vesktop",
+            "chromium", "vscode",
             "retire-automode",
             "mode-gsettings", "mode-portal", "mode-qt", "mode-firefox", "mode-zen",
             "reload-hyprland", "reload-quickshell", "reload-kitty", "reload-nvim",
             "reload-btop", "reload-gtk", "reload-wlogout", "reload-starship",
-            "reload-zen", "reload-obsidian", "reload-chromium",
+            "reload-zen", "reload-obsidian", "reload-vesktop", "reload-chromium",
         })
         self.assertEqual(actions["link-kitty"], {"status": "failure"})
         self.assertIn(actions["reload-hyprland"]["status"], ("success", "skip"))
         for action in (
             "reload-wlogout", "reload-starship", "reload-zen",
-            "reload-obsidian", "reload-chromium",
+            "reload-obsidian", "reload-vesktop", "reload-chromium",
         ):
             self.assertEqual(actions[action], {"status": "skip"})
         self.assertRegex(result.stdout, r"cloudyy-theme: reconcile: \d+ success, \d+ skipped, \d+ failed")

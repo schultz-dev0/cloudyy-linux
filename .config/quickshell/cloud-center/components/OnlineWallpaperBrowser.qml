@@ -108,7 +108,7 @@ Column {
                     anchors { fill: parent; leftMargin: 10; rightMargin: 10 }
                     verticalAlignment: TextInput.AlignVCenter
                     color: Theme.text
-                    font { family: "JetBrainsMono Nerd Font"; pixelSize: 12 }
+                    font { family: Theme.fontFamily; pixelSize: 12 }
                     onAccepted: { browser.query = text; browser.doSearch(true); }
                     Text { visible: !parent.text; text: "⌕ Search Wallhaven…"
                            anchors.verticalCenter: parent.verticalCenter
@@ -141,7 +141,7 @@ Column {
                                                                   : Theme.surfaceOverlay
                             Text { id: sortText; anchors.centerIn: parent; text: modelData.label
                                    color: browser.sort === modelData.id ? Theme.background : Theme.textMuted
-                                   font { family: "JetBrainsMono Nerd Font"; pixelSize: 11 } }
+                                   font { family: Theme.fontFamily; pixelSize: 11 } }
                             TapHandler { onTapped: { browser.sort = modelData.id; browser.doSearch(true); } }
                         }
                     }
@@ -178,7 +178,7 @@ Column {
                                                                     : Theme.surfaceOverlay
                         Text { id: modeText; anchors.centerIn: parent; text: modelData.label
                                color: browser.targetMode === modelData.id ? Theme.background : Theme.textMuted
-                               font { family: "JetBrainsMono Nerd Font"; pixelSize: 11 } }
+                               font { family: Theme.fontFamily; pixelSize: 11 } }
                         TapHandler { onTapped: browser.targetMode = modelData.id }
                     }
                 }
@@ -238,7 +238,7 @@ Column {
                     anchors { right: parent.right; bottom: parent.bottom; margins: 4 }
                     text: tile.modelData.resolution
                     color: "white"
-                    font { family: "JetBrainsMono Nerd Font"; pixelSize: 8 }
+                    font { family: Theme.fontFamily; pixelSize: 8 }
                 }
                 TapHandler {
                     acceptedButtons: Qt.LeftButton
@@ -303,7 +303,7 @@ Column {
                     color: menuHover.hovered ? Theme.glass(Theme.accent, 0.14) : "transparent"
                     Text { anchors { left: parent.left; leftMargin: 8; verticalCenter: parent.verticalCenter }
                            text: modelData.label; color: Theme.text
-                           font { family: "JetBrainsMono Nerd Font"; pixelSize: 11 } }
+                           font { family: Theme.fontFamily; pixelSize: 11 } }
                     HoverHandler { id: menuHover }
                     TapHandler {
                         onTapped: {
@@ -365,14 +365,14 @@ Column {
             anchors.centerIn: parent
             text: "Loading…"
             color: Theme.textMuted
-            font { family: "JetBrainsMono Nerd Font"; pixelSize: 11 }
+            font { family: Theme.fontFamily; pixelSize: 11 }
         }
         Text {
             visible: !browser.loading && browser.results.length === 0
             anchors.centerIn: parent
             text: "No results"
             color: Theme.textMuted
-            font { family: "JetBrainsMono Nerd Font"; pixelSize: 11 }
+            font { family: Theme.fontFamily; pixelSize: 11 }
         }
     }
 }

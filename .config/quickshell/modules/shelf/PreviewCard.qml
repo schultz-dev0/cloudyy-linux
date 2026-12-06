@@ -118,14 +118,14 @@ Rectangle {
                 width: parent.width
                 text: root.capture.path.split("/").pop()
                 color: Theme.text
-                font.family: "JetBrainsMono Nerd Font"
+                font.family: Theme.fontFamily
                 font.pixelSize: 11
                 elide: Text.ElideMiddle
             }
             Text {
                 text: root.capture.kind
                 color: Theme.textMuted
-                font.family: "JetBrainsMono Nerd Font"
+                font.family: Theme.fontFamily
                 font.pixelSize: 9
             }
         }

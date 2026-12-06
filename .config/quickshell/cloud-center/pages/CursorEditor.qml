@@ -221,14 +221,14 @@ Flickable {
                     text: cursorPage.page.title
                     color: Theme.text
                     renderType: Text.NativeRendering
-                    font { family: "JetBrainsMono Nerd Font"; pixelSize: 20; weight: Font.Bold
+                    font { family: Theme.fontFamily; pixelSize: 20; weight: Font.Bold
                            hintingPreference: Font.PreferVerticalHinting }
                 }
                 Text {
                     text: "Pointer appearance, movement, visibility, and output behavior"
                     color: Theme.textMuted
                     renderType: Text.NativeRendering
-                    font { family: "JetBrainsMono Nerd Font"; pixelSize: 10
+                    font { family: Theme.fontFamily; pixelSize: 10
                            hintingPreference: Font.PreferVerticalHinting }
                 }
             }
@@ -320,7 +320,7 @@ Flickable {
                             verticalAlignment: TextInput.AlignVCenter
                             horizontalAlignment: TextInput.AlignHCenter
                             renderType: TextInput.NativeRendering
-                            font { family: "JetBrainsMono Nerd Font"; pixelSize: 10
+                            font { family: Theme.fontFamily; pixelSize: 10
                                    hintingPreference: Font.PreferVerticalHinting }
                             validator: IntValidator { bottom: 8; top: 128 }
                             onAccepted: cursorPage.previewAppearance(cursorPage.theme, parseInt(text, 10))
@@ -393,21 +393,21 @@ Flickable {
                 anchors { fill: parent; leftMargin: 15; rightMargin: 15 }
                 spacing: 11
                 Text { anchors.verticalCenter: parent.verticalCenter; text: "󰍉"; color: Theme.accent
-                       font { family: "JetBrainsMono Nerd Font"; pixelSize: 15 } }
+                       font { family: Theme.fontFamily; pixelSize: 15 } }
                 Column {
                     anchors.verticalCenter: parent.verticalCenter
                     width: parent.width - 54; spacing: 1
                     Text { text: "Magnification"; color: Theme.text; renderType: Text.NativeRendering
-                           font { family: "JetBrainsMono Nerd Font"; pixelSize: 13; weight: Font.Medium
+                           font { family: Theme.fontFamily; pixelSize: 13; weight: Font.Medium
                                   hintingPreference: Font.PreferVerticalHinting } }
                     Text { text: "Zoom behavior and camera tracking"; color: Theme.textMuted
                            renderType: Text.NativeRendering
-                           font { family: "JetBrainsMono Nerd Font"; pixelSize: 10
+                           font { family: Theme.fontFamily; pixelSize: 10
                                   hintingPreference: Font.PreferVerticalHinting } }
                 }
                 Text { anchors.verticalCenter: parent.verticalCenter
                        text: cursorPage.magnificationOpen ? "󰅀" : "󰅂"; color: Theme.textMuted
-                       font { family: "JetBrainsMono Nerd Font"; pixelSize: 12 } }
+                       font { family: Theme.fontFamily; pixelSize: 12 } }
             }
             HoverHandler { id: magnifyHover }
             TapHandler { onTapped: cursorPage.magnificationOpen = !cursorPage.magnificationOpen }
@@ -440,21 +440,21 @@ Flickable {
                 anchors { fill: parent; leftMargin: 15; rightMargin: 15 }
                 spacing: 11
                 Text { anchors.verticalCenter: parent.verticalCenter; text: "󰒓"; color: Theme.accent
-                       font { family: "JetBrainsMono Nerd Font"; pixelSize: 15 } }
+                       font { family: Theme.fontFamily; pixelSize: 15 } }
                 Column {
                     anchors.verticalCenter: parent.verticalCenter
                     width: parent.width - 54; spacing: 1
                     Text { text: "Advanced cursor"; color: Theme.text; renderType: Text.NativeRendering
-                           font { family: "JetBrainsMono Nerd Font"; pixelSize: 13; weight: Font.Medium
+                           font { family: Theme.fontFamily; pixelSize: 13; weight: Font.Medium
                                   hintingPreference: Font.PreferVerticalHinting } }
                     Text { text: "Hardware cursors, VRR, synchronization, and edge behavior"; color: Theme.textMuted
                            renderType: Text.NativeRendering
-                           font { family: "JetBrainsMono Nerd Font"; pixelSize: 10
+                           font { family: Theme.fontFamily; pixelSize: 10
                                   hintingPreference: Font.PreferVerticalHinting } }
                 }
                 Text { anchors.verticalCenter: parent.verticalCenter
                        text: cursorPage.advancedOpen ? "󰅀" : "󰅂"; color: Theme.textMuted
-                       font { family: "JetBrainsMono Nerd Font"; pixelSize: 12 } }
+                       font { family: Theme.fontFamily; pixelSize: 12 } }
             }
             HoverHandler { id: advancedHover }
             TapHandler { onTapped: cursorPage.advancedOpen = !cursorPage.advancedOpen }
@@ -487,7 +487,7 @@ Flickable {
                 color: cursorPage.statusMessage.startsWith("Could not") ? Theme.error : Theme.textMuted
                 elide: Text.ElideRight
                 renderType: Text.NativeRendering
-                font { family: "JetBrainsMono Nerd Font"; pixelSize: 10
+                font { family: Theme.fontFamily; pixelSize: 10
                        hintingPreference: Font.PreferVerticalHinting }
             }
             Text {
@@ -495,7 +495,7 @@ Flickable {
                 text: cursorPage.dirty ? "Live preview · not saved" : "Saved configuration"
                 color: cursorPage.dirty ? Theme.accent : Theme.textMuted
                 renderType: Text.NativeRendering
-                font { family: "JetBrainsMono Nerd Font"; pixelSize: 10
+                font { family: Theme.fontFamily; pixelSize: 10
                        hintingPreference: Font.PreferVerticalHinting }
             }
         }
@@ -521,7 +521,7 @@ Flickable {
                     width: 42; height: 42; radius: 2
                     color: Theme.glass(Theme.error, 0.13)
                     Text { anchors.centerIn: parent; text: "󰈈"; color: Theme.error
-                           font { family: "JetBrainsMono Nerd Font"; pixelSize: 18 } }
+                           font { family: Theme.fontFamily; pixelSize: 18 } }
                 }
                 Text {
                     width: parent.width - 56
@@ -529,7 +529,7 @@ Flickable {
                     wrapMode: Text.WordWrap
                     color: Theme.textMuted
                     renderType: Text.NativeRendering
-                    font { family: "JetBrainsMono Nerd Font"; pixelSize: 11
+                    font { family: Theme.fontFamily; pixelSize: 11
                            hintingPreference: Font.PreferVerticalHinting }
                 }
             }

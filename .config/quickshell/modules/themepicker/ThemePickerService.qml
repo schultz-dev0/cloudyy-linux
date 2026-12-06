@@ -135,7 +135,7 @@ Singleton {
     }
 
     // wallpaperPath is optional — "use" alone already lands on a theme's
-    // wallpaper 1. When the user browsed to a different one before switching
+    // the theme's first wallpaper. When the user browsed to a different one before switching
     // (see activateSelection), pass it into the same activation transaction.
     function applyTheme(slug, wallpaperPath) {
         if (!slug)

@@ -120,10 +120,9 @@ _validate_native_assets() {
 }
 
 _validate_wallpapers() {
-  local package="$1" wallpaper filename stem extension
-  local wallpaper_one_count=0
+  local package="$1" wallpaper filename stem extension key
   local found_wallpaper=false
-  local -A wallpaper_stems=()
+  local -A wallpaper_names=()
 
   while IFS= read -r -d '' wallpaper; do
     found_wallpaper=true
@@ -131,12 +130,13 @@ _validate_wallpapers() {
     stem="${filename%.*}"
     extension="${filename##*.}"
     extension="${extension,,}"
+    key="${filename,,}"
     [[ -f "$wallpaper" && ! -L "$wallpaper" ]] || {
       _package_error "wallpaper is not a regular file: $filename"
       return 1
     }
-    [[ "$stem" =~ ^[1-9][0-9]*$ ]] || {
-      _package_error "wallpaper stem is not a positive unambiguous integer: $filename"
+    [[ -n "$stem" && "$stem" != "$filename" && "$stem" != .* ]] || {
+      _package_error "wallpaper name is empty or hidden: $filename"
       return 1
     }
     case "$extension" in
@@ -146,20 +146,19 @@ _validate_wallpapers() {
       return 1
       ;;
     esac
-    [[ -z "${wallpaper_stems[$stem]:-}" ]] || {
-      _package_error "duplicate wallpaper stem: $stem"
+    [[ -z "${wallpaper_names[$key]:-}" ]] || {
+      _package_error "duplicate wallpaper name: $filename"
       return 1
     }
-    wallpaper_stems["$stem"]=1
-    [[ "$stem" == '1' ]] && ((wallpaper_one_count += 1))
+    wallpaper_names["$key"]=1
     identify "$wallpaper" >/dev/null 2>&1 || {
       _package_error "wallpaper cannot be decoded: $filename"
       return 1
     }
   done < <(find -P "$package/wallpapers" -mindepth 1 -maxdepth 1 -print0)
 
-  [[ "$found_wallpaper" == true && "$wallpaper_one_count" -eq 1 ]] || {
-    _package_error 'exactly one decodable wallpaper with stem 1 is required'
+  [[ "$found_wallpaper" == true ]] || {
+    _package_error 'at least one decodable wallpaper is required'
     return 1
   }
 }
@@ -195,20 +194,20 @@ list_themes() {
   return 0
 }
 
-# A theme's wallpaper files in numeric stem order (1, 2, 3, ...) — not
-# lexical, which would sort "10" before "2". UI consumers (the theme picker)
-# use this for the "browse this theme's wallpapers" strip.
+# A theme's wallpaper files in version-sort basename order — keeps numbered
+# sets (1, 2, 10) in natural order and also accepts descriptive names. First
+# entry is the theme default (preview fallback / use without a selection).
+# UI consumers (the theme picker) use this for the wallpaper strip.
 _theme_wallpaper_paths() {
-  local package="$1" wallpaper base stem
+  local package="$1" wallpaper base
   find -P "$package/wallpapers" -mindepth 1 -maxdepth 1 -type f -print0 2>/dev/null |
     while IFS= read -r -d '' wallpaper; do
       base="${wallpaper##*/}"
-      stem="${base%.*}"
-      printf '%s\t%s\n' "$stem" "$wallpaper"
-    done | sort -t $'\t' -k1,1n | cut -f2-
+      printf '%s\t%s\n' "$base" "$wallpaper"
+    done | sort -t $'\t' -k1,1V | cut -f2-
 }
 
-# A theme's own preview.png if it ships one, else its wallpaper 1. UI
+# A theme's own preview.png if it ships one, else its first wallpaper. UI
 # consumers (the theme picker) use this as the thumbnail source.
 _theme_preview_path() {
   local package="$1" preview
@@ -305,10 +304,25 @@ list_themes_json() {
       tmp_dir="$(mktemp -d)" || return 1
       mapfile -t thumbs < <(_theme_display_thumbnails "$tmp_dir" "${wallpapers[@]}")
       rm -rf -- "$tmp_dir"
-      preview_thumb="$preview"
+      # Fragment = mtime so QML Image cache keys bust when a file is
+      # replaced in place (same path, new pixels). Applies to both the
+      # theme-card preview and the wallpaper-strip thumbs.
+      if [[ -f "$preview" ]]; then
+        preview_thumb="$preview#$(stat -c %Y -- "$preview" 2>/dev/null || printf '0')"
+      else
+        preview_thumb="$preview"
+      fi
 
       wallpapers_json="$(printf '%s\n' "${wallpapers[@]}" | jq -R . | jq -s .)"
-      wallpaper_thumbs_json="$(printf '%s\n' "${thumbs[@]}" | jq -R . | jq -s .)"
+      wallpaper_thumbs_json="$(
+        for thumb in "${thumbs[@]}"; do
+          if [[ -f "$thumb" ]]; then
+            printf '%s#%s\n' "$thumb" "$(stat -c %Y -- "$thumb" 2>/dev/null || printf '0')"
+          else
+            printf '%s\n' "$thumb"
+          fi
+        done | jq -R . | jq -s .
+      )"
       lines+="$(jq -c --arg preview "$preview_thumb" --argjson wallpapers "$wallpapers_json" \
         --argjson wallpaperThumbnails "$wallpaper_thumbs_json" \
         '{slug, name, mode, colors, preview: $preview, wallpapers: $wallpapers, wallpaperThumbnails: $wallpaperThumbnails}' "$theme/theme.json" 2>/dev/null)"$'\n'

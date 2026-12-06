@@ -45,7 +45,7 @@ FocusScope {
                 color: button.danger ? Theme.error
                     : button.primary ? Theme.accentText : Theme.accent
                 renderType: Text.NativeRendering
-                font { family: "JetBrainsMono Nerd Font"; pixelSize: button.compact ? 11 : 12
+                font { family: Theme.fontFamily; pixelSize: button.compact ? 11 : 12
                        hintingPreference: Font.PreferVerticalHinting }
             }
             Text {
@@ -54,7 +54,7 @@ FocusScope {
                     : button.primary ? Theme.accentText
                     : button.subtle ? Theme.accent : Theme.text
                 renderType: Text.NativeRendering
-                font { family: "JetBrainsMono Nerd Font"; pixelSize: button.compact ? 10 : 11
+                font { family: Theme.fontFamily; pixelSize: button.compact ? 10 : 11
                        weight: button.primary ? Font.Medium : Font.Normal
                        hintingPreference: Font.PreferVerticalHinting }
             }

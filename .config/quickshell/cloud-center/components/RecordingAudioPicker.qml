@@ -49,14 +49,14 @@ Column {
                         text: box.glyph
                         color: Theme.accent
                         renderType: Text.NativeRendering
-                        font { family: "JetBrainsMono Nerd Font"; pixelSize: 14
+                        font { family: Theme.fontFamily; pixelSize: 14
                                hintingPreference: Font.PreferVerticalHinting }
                     }
                     Text {
                         text: box.title
                         color: Theme.text
                         renderType: Text.NativeRendering
-                        font { family: "JetBrainsMono Nerd Font"; pixelSize: 12; weight: Font.Medium
+                        font { family: Theme.fontFamily; pixelSize: 12; weight: Font.Medium
                                hintingPreference: Font.PreferVerticalHinting }
                     }
                 }

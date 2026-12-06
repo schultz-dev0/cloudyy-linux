@@ -14,7 +14,6 @@ readonly CLOUDYY_THEME_EXIT_RECONCILE=20
 readonly -a CLOUDYY_THEME_INTEGRATIONS=(
   'link-boundary:adapter_boundary'
   'link-kitty:adapter_kitty'
-  'link-vesktop:adapter_vesktop'
   'link-gtk3:adapter_gtk3'
   'link-gtk4:adapter_gtk4'
   'link-wlogout:adapter_wlogout'
@@ -24,6 +23,7 @@ readonly -a CLOUDYY_THEME_INTEGRATIONS=(
   'migrate-hypr-modules:adapter_hypr_modules'
   'link-zen:adapter_zen'
   'link-obsidian:adapter_obsidian'
+  'link-vesktop:adapter_vesktop'
   'chromium:adapter_chromium'
   'vscode:adapter_vscode'
   'retire-automode:adapter_retire_automode'
@@ -35,7 +35,6 @@ readonly -a CLOUDYY_THEME_INTEGRATIONS=(
   'reload-hyprland:reload_hyprland'
   'reload-quickshell:reload_quickshell'
   'reload-kitty:reload_kitty'
-  'reload-vesktop:reload_vesktop'
   'reload-nvim:reload_nvim'
   'reload-btop:reload_btop'
   'reload-gtk:reload_gtk'
@@ -43,6 +42,7 @@ readonly -a CLOUDYY_THEME_INTEGRATIONS=(
   'reload-starship:reload_starship'
   'reload-zen:reload_zen'
   'reload-obsidian:reload_obsidian'
+  'reload-vesktop:reload_vesktop'
   'reload-chromium:reload_chromium'
 )
 

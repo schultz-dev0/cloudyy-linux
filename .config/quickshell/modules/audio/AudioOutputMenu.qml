@@ -214,7 +214,7 @@ PopupWindow {
                 x: 16
                 text: root.errorText
                 color: Theme.error
-                font.family: "JetBrainsMono Nerd Font"
+                font.family: Theme.fontFamily
                 font.pixelSize: 11
                 wrapMode: Text.Wrap
             }

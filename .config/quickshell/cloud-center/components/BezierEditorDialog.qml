@@ -355,7 +355,7 @@ CloudDialog {
                 wrapMode: Text.WordWrap
                 renderType: Text.NativeRendering
                 font {
-                    family: "JetBrainsMono Nerd Font"
+                    family: Theme.fontFamily
                     pixelSize: 10
                     hintingPreference: Font.PreferVerticalHinting
                 }
@@ -377,7 +377,7 @@ CloudDialog {
                     text: "Preview"
                     color: Theme.textMuted
                     font {
-                        family: "JetBrainsMono Nerd Font"
+                        family: Theme.fontFamily
                         pixelSize: 10
                     }
                 }
@@ -433,7 +433,7 @@ CloudDialog {
                             color: dialog.selectedChip === modelData.id
                                 ? Theme.accent : Theme.textMuted
                             font {
-                                family: "JetBrainsMono Nerd Font"
+                                family: Theme.fontFamily
                                 pixelSize: 10
                             }
                         }
@@ -455,7 +455,7 @@ CloudDialog {
                         text: "+ more"
                         color: Theme.textMuted
                         font {
-                            family: "JetBrainsMono Nerd Font"
+                            family: Theme.fontFamily
                             pixelSize: 10
                         }
                     }
@@ -475,7 +475,7 @@ CloudDialog {
                     text: "Name this feel"
                     color: Theme.textMuted
                     font {
-                        family: "JetBrainsMono Nerd Font"
+                        family: Theme.fontFamily
                         pixelSize: 10
                     }
                 }
@@ -526,7 +526,7 @@ CloudDialog {
                         anchors.verticalCenter: parent.verticalCenter
                         text: "Point 1"
                         color: Theme.textMuted
-                        font { family: "JetBrainsMono Nerd Font"; pixelSize: 10 }
+                        font { family: Theme.fontFamily; pixelSize: 10 }
                     }
                     CloudTextField {
                         width: 70
@@ -565,7 +565,7 @@ CloudDialog {
                         anchors.verticalCenter: parent.verticalCenter
                         text: "Point 2"
                         color: Theme.textMuted
-                        font { family: "JetBrainsMono Nerd Font"; pixelSize: 10 }
+                        font { family: Theme.fontFamily; pixelSize: 10 }
                     }
                     CloudTextField {
                         width: 70
@@ -601,7 +601,7 @@ CloudDialog {
                 color: Theme.textMuted
                 wrapMode: Text.WordWrap
                 font {
-                    family: "JetBrainsMono Nerd Font"
+                    family: Theme.fontFamily
                     pixelSize: 10
                 }
             }
@@ -630,7 +630,7 @@ CloudDialog {
                 text: "All feels"
                 color: Theme.text
                 font {
-                    family: "JetBrainsMono Nerd Font"
+                    family: Theme.fontFamily
                     pixelSize: 13
                     weight: Font.Bold
                 }

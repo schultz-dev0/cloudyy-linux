@@ -63,7 +63,7 @@ Item {
                 color: Theme.textMuted
                 renderType: Text.NativeRendering
                 font {
-                    family: "JetBrainsMono Nerd Font"
+                    family: Theme.fontFamily
                     pixelSize: 11
                     hintingPreference: Font.PreferVerticalHinting
                 }
@@ -95,7 +95,7 @@ Item {
                     color: Theme.text
                     renderType: Text.NativeRendering
                     font {
-                        family: "JetBrainsMono Nerd Font"
+                        family: Theme.fontFamily
                         pixelSize: 14
                         weight: Font.Medium
                         hintingPreference: Font.PreferVerticalHinting
@@ -115,7 +115,7 @@ Item {
                     color: Theme.textMuted
                     renderType: Text.NativeRendering
                     font {
-                        family: "JetBrainsMono Nerd Font"
+                        family: Theme.fontFamily
                         pixelSize: 10
                         hintingPreference: Font.PreferVerticalHinting
                     }
@@ -144,7 +144,7 @@ Item {
                     color: Theme.text
                     renderType: Text.NativeRendering
                     font {
-                        family: "JetBrainsMono Nerd Font"
+                        family: Theme.fontFamily
                         pixelSize: 12
                         hintingPreference: Font.PreferVerticalHinting
                     }

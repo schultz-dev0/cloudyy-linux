@@ -36,7 +36,7 @@ FocusScope {
             text: field.leadingGlyph
             color: Theme.accent
             renderType: Text.NativeRendering
-            font { family: "JetBrainsMono Nerd Font"; pixelSize: 11
+            font { family: Theme.fontFamily; pixelSize: 11
                    hintingPreference: Font.PreferVerticalHinting }
         }
 
@@ -53,7 +53,7 @@ FocusScope {
             verticalAlignment: TextInput.AlignVCenter
             color: Theme.text
             renderType: TextInput.NativeRendering
-            font { family: "JetBrainsMono Nerd Font"; pixelSize: field.compact ? 10 : 11
+            font { family: Theme.fontFamily; pixelSize: field.compact ? 10 : 11
                    hintingPreference: Font.PreferVerticalHinting }
             onTextEdited: field.textEdited(text)
             onAccepted: field.accepted()

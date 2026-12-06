@@ -89,7 +89,7 @@ PanelWindow {
                         verticalCenter: parent.verticalCenter
                     }
                     text: "󰀻"
-                    font.family: "JetBrainsMono Nerd Font"
+                    font.family: Theme.fontFamily
                     font.pixelSize: 16
                     color: Theme.textMuted
                 }
@@ -105,7 +105,7 @@ PanelWindow {
                     height: 22
                     color: Theme.text
                     font.pixelSize: 15
-                    font.family: "JetBrainsMono Nerd Font"
+                    font.family: Theme.fontFamily
                     verticalAlignment: TextInput.AlignVCenter
                     topPadding: Math.round((height - font.pixelSize) / 2)
                     bottomPadding: topPadding
@@ -180,7 +180,7 @@ PanelWindow {
                     visible: searchInput.text.length === 0 && !searchInput.activeFocus
                     text: "Applications"
                     color: Qt.rgba(Theme.textMuted.r, Theme.textMuted.g, Theme.textMuted.b, 0.55)
-                    font.family: "JetBrainsMono Nerd Font"
+                    font.family: Theme.fontFamily
                     font.pixelSize: 15
                 }
             }
@@ -343,7 +343,7 @@ PanelWindow {
                         visible: svc.filteredApps.length === 0 && !svc.catalogLoading
                         text: svc.catalogLoading ? "Loading applications…" : "No applications"
                         color: Theme.textMuted
-                        font.family: "JetBrainsMono Nerd Font"
+                        font.family: Theme.fontFamily
                         font.pixelSize: 12
                     }
                 }
@@ -396,7 +396,7 @@ PanelWindow {
                             horizontalAlignment: Text.AlignHCenter
                             text: "No matching applications"
                             color: Theme.textMuted
-                            font.family: "JetBrainsMono Nerd Font"
+                            font.family: Theme.fontFamily
                             font.pixelSize: 12
                             topPadding: 16
                         }

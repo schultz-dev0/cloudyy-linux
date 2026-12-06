@@ -31,14 +31,14 @@ Flickable {
         spacing: 6; topPadding: 24
 
         Text { text: results.matches.length + " results"
-               color: Theme.textMuted; font { family: "JetBrainsMono Nerd Font"; pixelSize: 11 } }
+               color: Theme.textMuted; font { family: Theme.fontFamily; pixelSize: 11 } }
         Repeater {
             model: results.matches
             delegate: RowBase {
                 required property var modelData
                 item: modelData.item
                 Text { text: modelData.pageTitle + " ›"
-                       color: Theme.textMuted; font { family: "JetBrainsMono Nerd Font"; pixelSize: 10 } }
+                       color: Theme.textMuted; font { family: Theme.fontFamily; pixelSize: 10 } }
                 onClicked: S.Nav.navigate(modelData.pageId)
             }
         }

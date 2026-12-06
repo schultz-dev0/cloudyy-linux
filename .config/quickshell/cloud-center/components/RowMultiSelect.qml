@@ -12,9 +12,9 @@ Column {
     RowBase {
         item: multi.item
         Text { text: multi.selected.join(", ") || "None"
-               color: Theme.textMuted; font { family: "JetBrainsMono Nerd Font"; pixelSize: 11 } }
+               color: Theme.textMuted; font { family: Theme.fontFamily; pixelSize: 11 } }
         Text { text: multi.expanded ? "▾" : "▸"; color: Theme.textMuted
-               font.family: "JetBrainsMono Nerd Font" }
+               font.family: Theme.fontFamily }
         onClicked: multi.expanded = !multi.expanded
     }
     Repeater {

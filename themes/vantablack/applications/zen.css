@@ -39,3 +39,9 @@ hbox#titlebar,
 .sidebar-placesTree {
   background-color: #050505 !important;
 }
+
+menupopup,
+panel {
+  --panel-background-color: #0d0d0d !important;
+  --panel-text-color: #f2f2f2 !important;
+}

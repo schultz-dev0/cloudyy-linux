@@ -12,7 +12,7 @@ Column {
         text: card.section.title.toUpperCase()
         color: Theme.textMuted
         renderType: Text.NativeRendering
-        font { family: "JetBrainsMono Nerd Font"; pixelSize: 11; weight: Font.Medium
+        font { family: Theme.fontFamily; pixelSize: 11; weight: Font.Medium
                letterSpacing: 1; hintingPreference: Font.PreferVerticalHinting }
         leftPadding: 4
     }

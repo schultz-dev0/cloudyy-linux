@@ -29,7 +29,7 @@ Item {
             Text {
                 text: sectionRoot.title
                 color: Theme.text
-                font.family: "JetBrainsMono Nerd Font"
+                font.family: Theme.fontFamily
                 font.pixelSize: sectionRoot.labelFont
                 font.weight: Font.Bold
                 font.capitalization: Font.AllUppercase
@@ -40,7 +40,7 @@ Item {
                 visible: sectionRoot.valueText !== ""
                 text: sectionRoot.valueText
                 color: Theme.accent
-                font.family: "JetBrainsMono Nerd Font"
+                font.family: Theme.fontFamily
                 font.pixelSize: sectionRoot.valueFont
                 font.weight: Font.Bold
             }
@@ -48,7 +48,7 @@ Item {
                 visible: sectionRoot.subValueText !== ""
                 text: sectionRoot.subValueText
                 color: Theme.textMuted
-                font.family: "JetBrainsMono Nerd Font"
+                font.family: Theme.fontFamily
                 font.pixelSize: sectionRoot.bodyFont
             }
         }
@@ -63,7 +63,7 @@ Item {
             visible: sectionRoot.detailLine !== ""
             text: sectionRoot.detailLine
             color: Theme.textMuted
-            font.family: "JetBrainsMono Nerd Font"
+            font.family: Theme.fontFamily
             font.pixelSize: sectionRoot.bodyFont
             wrapMode: Text.Wrap
             Layout.fillWidth: true

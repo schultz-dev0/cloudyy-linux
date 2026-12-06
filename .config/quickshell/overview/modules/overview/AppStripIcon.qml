@@ -109,7 +109,7 @@ Item {
                     ? `${root.instanceIndex + 1}/${root.windowCount}`
                     : `${root.windowCount}`
                 color: Theme.accentText
-                font.family: "JetBrainsMono Nerd Font"
+                font.family: Theme.fontFamily
                 font.pixelSize: 9
                 font.weight: Font.Bold
             }

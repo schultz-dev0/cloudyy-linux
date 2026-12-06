@@ -307,7 +307,7 @@ PanelWindow {
                         Text {
                             text: Readout.osd("BRT", (panel.sliderController ? Math.round(panel.sliderController.brightnessValue) : 50) + "%")
                             color: Theme.textMuted
-                            font.family: "JetBrainsMono Nerd Font"
+                            font.family: Theme.fontFamily
                             font.pixelSize: 10
                             Layout.preferredWidth: 78
                             horizontalAlignment: Text.AlignRight
@@ -324,7 +324,7 @@ PanelWindow {
                                 anchors.centerIn: parent
                                 text: "󰃠"
                                 color: Theme.text
-                                font.family: "JetBrainsMono Nerd Font"
+                                font.family: Theme.fontFamily
                                 font.pixelSize: 14
                             }
                             MouseArea {
@@ -370,7 +370,7 @@ PanelWindow {
                         Text {
                             text: Readout.osd("NL", (panel.sliderController ? panel.sliderController.nightLightTemp : 3500) + "K")
                             color: Theme.textMuted
-                            font.family: "JetBrainsMono Nerd Font"
+                            font.family: Theme.fontFamily
                             font.pixelSize: 10
                             Layout.preferredWidth: 78
                             horizontalAlignment: Text.AlignRight
@@ -387,7 +387,7 @@ PanelWindow {
                                 anchors.centerIn: parent
                                 text: "󰖙"
                                 color: Theme.text
-                                font.family: "JetBrainsMono Nerd Font"
+                                font.family: Theme.fontFamily
                                 font.pixelSize: 14
                             }
                             MouseArea {
@@ -429,7 +429,7 @@ PanelWindow {
                                 ? Readout.osd("VOL", "MUTE")
                                 : Readout.osd("VOL", (panel.sliderController ? Math.round(panel.sliderController.volumeValue) : 50) + "%")
                             color: Theme.textMuted
-                            font.family: "JetBrainsMono Nerd Font"
+                            font.family: Theme.fontFamily
                             font.pixelSize: 10
                             Layout.preferredWidth: 78
                             horizontalAlignment: Text.AlignRight
@@ -446,7 +446,7 @@ PanelWindow {
                                 anchors.centerIn: parent
                                 text: panel.sliderController ? panel.sliderController.volumeIcon : "󰕾"
                                 color: Theme.text
-                                font.family: "JetBrainsMono Nerd Font"
+                                font.family: Theme.fontFamily
                                 font.pixelSize: 14
                             }
                             MouseArea {
@@ -569,7 +569,7 @@ PanelWindow {
                                     width: card.width - 28
                                     text: cardWrapper.modelData.appName
                                     color: Theme.textMuted
-                                    font.family: "JetBrainsMono Nerd Font"
+                                    font.family: Theme.fontFamily
                                     font.pixelSize: 11
                                     wrapMode: Text.NoWrap
                                     elide: Text.ElideRight
@@ -579,7 +579,7 @@ PanelWindow {
                                     width: card.width - 28
                                     text: cardWrapper.modelData.summary
                                     color: Theme.text
-                                    font.family: "JetBrainsMono Nerd Font"
+                                    font.family: Theme.fontFamily
                                     font.pixelSize: 14
                                     font.weight: Font.Bold
                                     wrapMode: Text.NoWrap
@@ -591,7 +591,7 @@ PanelWindow {
                                     width: card.width - 28
                                     text: cardWrapper.modelData.body
                                     color: Qt.rgba(Theme.text.r, Theme.text.g, Theme.text.b, 0.8)
-                                    font.family: "JetBrainsMono Nerd Font"
+                                    font.family: Theme.fontFamily
                                     font.pixelSize: 13
                                     wrapMode: Text.NoWrap
                                     elide: Text.ElideRight

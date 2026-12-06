@@ -1,0 +1,33 @@
+{
+  "name": "Cloudyy Catppuccin Frappé",
+  "version": "1.0.0",
+  "manifest_version": 3,
+  "theme": {
+    "colors": {
+      "background_tab": [41, 44, 60],
+      "background_tab_inactive": [41, 44, 60],
+      "background_tab_incognito": [41, 44, 60],
+      "background_tab_incognito_inactive": [41, 44, 60],
+      "bookmark_text": [198, 208, 245],
+      "button_background": [41, 44, 60],
+      "frame": [48, 52, 70],
+      "frame_inactive": [48, 52, 70],
+      "frame_incognito": [48, 52, 70],
+      "frame_incognito_inactive": [48, 52, 70],
+      "ntp_background": [48, 52, 70],
+      "ntp_header": [41, 44, 60],
+      "ntp_link": [231, 130, 132],
+      "ntp_text": [198, 208, 245],
+      "omnibox_background": [48, 52, 70],
+      "omnibox_text": [198, 208, 245],
+      "tab_background_text": [165, 173, 206],
+      "tab_background_text_inactive": [165, 173, 206],
+      "tab_background_text_incognito": [165, 173, 206],
+      "tab_background_text_incognito_inactive": [165, 173, 206],
+      "tab_text": [198, 208, 245],
+      "toolbar": [41, 44, 60],
+      "toolbar_button_icon": [165, 173, 206],
+      "toolbar_text": [198, 208, 245]
+    }
+  }
+}

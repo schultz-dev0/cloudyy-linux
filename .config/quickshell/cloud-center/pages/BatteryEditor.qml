@@ -141,7 +141,7 @@ Flickable {
                 color: Theme.text
                 renderType: Text.NativeRendering
                 font {
-                    family: "JetBrainsMono Nerd Font"
+                    family: Theme.fontFamily
                     pixelSize: 20
                     weight: Font.Bold
                     hintingPreference: Font.PreferVerticalHinting
@@ -170,7 +170,7 @@ Flickable {
                 color: Theme.textMuted
                 renderType: Text.NativeRendering
                 font {
-                    family: "JetBrainsMono Nerd Font"
+                    family: Theme.fontFamily
                     pixelSize: 16
                     hintingPreference: Font.PreferVerticalHinting
                 }
@@ -206,7 +206,7 @@ Flickable {
                             color: Theme.text
                             renderType: Text.NativeRendering
                             font {
-                                family: "JetBrainsMono Nerd Font"
+                                family: Theme.fontFamily
                                 pixelSize: 13
                                 weight: Font.Medium
                                 hintingPreference: Font.PreferVerticalHinting
@@ -226,7 +226,7 @@ Flickable {
                             color: Theme.textMuted
                             renderType: Text.NativeRendering
                             font {
-                                family: "JetBrainsMono Nerd Font"
+                                family: Theme.fontFamily
                                 pixelSize: 11
                                 hintingPreference: Font.PreferVerticalHinting
                             }
@@ -243,7 +243,7 @@ Flickable {
                             color: Theme.accent
                             renderType: Text.NativeRendering
                             font {
-                                family: "JetBrainsMono Nerd Font"
+                                family: Theme.fontFamily
                                 pixelSize: 28
                                 weight: Font.Bold
                                 hintingPreference: Font.PreferVerticalHinting
@@ -318,7 +318,7 @@ Flickable {
                                 color: Theme.text
                                 renderType: Text.NativeRendering
                                 font {
-                                    family: "JetBrainsMono Nerd Font"
+                                    family: Theme.fontFamily
                                     pixelSize: 12
                                     hintingPreference: Font.PreferVerticalHinting
                                 }
@@ -333,7 +333,7 @@ Flickable {
                                 color: Theme.textMuted
                                 renderType: Text.NativeRendering
                                 font {
-                                    family: "JetBrainsMono Nerd Font"
+                                    family: Theme.fontFamily
                                     pixelSize: 12
                                     hintingPreference: Font.PreferVerticalHinting
                                 }
@@ -403,7 +403,7 @@ Flickable {
                                 color: Theme.text
                                 renderType: Text.NativeRendering
                                 font {
-                                    family: "JetBrainsMono Nerd Font"
+                                    family: Theme.fontFamily
                                     pixelSize: 12
                                     hintingPreference: Font.PreferVerticalHinting
                                 }
@@ -418,7 +418,7 @@ Flickable {
                                 color: Theme.textMuted
                                 renderType: Text.NativeRendering
                                 font {
-                                    family: "JetBrainsMono Nerd Font"
+                                    family: Theme.fontFamily
                                     pixelSize: 12
                                     hintingPreference: Font.PreferVerticalHinting
                                 }
@@ -459,7 +459,7 @@ Flickable {
                         color: Theme.text
                         renderType: Text.NativeRendering
                         font {
-                            family: "JetBrainsMono Nerd Font"
+                            family: Theme.fontFamily
                             pixelSize: 12
                             hintingPreference: Font.PreferVerticalHinting
                         }
@@ -475,7 +475,7 @@ Flickable {
                         color: Theme.textMuted
                         renderType: Text.NativeRendering
                         font {
-                            family: "JetBrainsMono Nerd Font"
+                            family: Theme.fontFamily
                             pixelSize: 12
                             hintingPreference: Font.PreferVerticalHinting
                         }
@@ -546,7 +546,7 @@ Flickable {
                         color: Theme.text
                         renderType: Text.NativeRendering
                         font {
-                            family: "JetBrainsMono Nerd Font"
+                            family: Theme.fontFamily
                             pixelSize: 12
                             hintingPreference: Font.PreferVerticalHinting
                         }
@@ -615,7 +615,7 @@ Flickable {
                                 color: Theme.text
                                 renderType: Text.NativeRendering
                                 font {
-                                    family: "JetBrainsMono Nerd Font"
+                                    family: Theme.fontFamily
                                     pixelSize: 12
                                     hintingPreference: Font.PreferVerticalHinting
                                 }
@@ -630,7 +630,7 @@ Flickable {
                                 color: Theme.textMuted
                                 renderType: Text.NativeRendering
                                 font {
-                                    family: "JetBrainsMono Nerd Font"
+                                    family: Theme.fontFamily
                                     pixelSize: 12
                                     hintingPreference: Font.PreferVerticalHinting
                                 }
@@ -661,7 +661,7 @@ Flickable {
             color: batteryPage.snapshot.stale === true ? Theme.error : Theme.textMuted
             renderType: Text.NativeRendering
             font {
-                family: "JetBrainsMono Nerd Font"
+                family: Theme.fontFamily
                 pixelSize: 10
                 hintingPreference: Font.PreferVerticalHinting
             }

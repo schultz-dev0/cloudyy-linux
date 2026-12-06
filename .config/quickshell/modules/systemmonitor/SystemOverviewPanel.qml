@@ -143,7 +143,7 @@ PanelWindow {
                 Text {
                     text: "stale · check binary"
                     color: Theme.error
-                    font.family: "JetBrainsMono Nerd Font"
+                    font.family: Theme.fontFamily
                     font.pixelSize: panel.bodyFont
                     Layout.fillWidth: true
                 }
@@ -160,7 +160,7 @@ PanelWindow {
                         anchors.centerIn: parent
                         text: "󰑐 Restart"
                         color: Theme.text
-                        font.family: "JetBrainsMono Nerd Font"
+                        font.family: Theme.fontFamily
                         font.pixelSize: panel.bodyFont
                     }
                     MouseArea { anchors.fill: parent; onClicked: svc.ensureDaemon() }
@@ -258,7 +258,7 @@ PanelWindow {
                                 Text {
                                     text: "󰋊 Storage"
                                     color: Theme.text
-                                    font.family: "JetBrainsMono Nerd Font"
+                                    font.family: Theme.fontFamily
                                     font.pixelSize: panel.labelFont
                                     font.weight: Font.Bold
                                     font.capitalization: Font.AllUppercase
@@ -307,7 +307,7 @@ PanelWindow {
                                 Text {
                                     text: "󰖩 Network"
                                     color: Theme.text
-                                    font.family: "JetBrainsMono Nerd Font"
+                                    font.family: Theme.fontFamily
                                     font.pixelSize: panel.labelFont
                                     font.weight: Font.Bold
                                     font.capitalization: Font.AllUppercase
@@ -316,19 +316,19 @@ PanelWindow {
                                 Text {
                                     text: "↓ " + svc.formatRate(svc.networkRxBps)
                                     color: Theme.textMuted
-                                    font.family: "JetBrainsMono Nerd Font"
+                                    font.family: Theme.fontFamily
                                     font.pixelSize: panel.bodyFont
                                 }
                                 Text {
                                     text: "↑ " + svc.formatRate(svc.networkTxBps)
                                     color: Theme.textMuted
-                                    font.family: "JetBrainsMono Nerd Font"
+                                    font.family: Theme.fontFamily
                                     font.pixelSize: panel.bodyFont
                                 }
                                 Text {
                                     text: svc.networkIface + (svc.networkIp ? " · " + svc.networkIp : "")
                                     color: Theme.textMuted
-                                    font.family: "JetBrainsMono Nerd Font"
+                                    font.family: Theme.fontFamily
                                     font.pixelSize: panel.bodyFont
                                 }
                             }
@@ -355,7 +355,7 @@ PanelWindow {
                         anchors.centerIn: parent
                         text: "󰄨 Open btop"
                         color: Theme.text
-                        font.family: "JetBrainsMono Nerd Font"
+                        font.family: Theme.fontFamily
                         font.pixelSize: panel.bodyFont
                     }
 

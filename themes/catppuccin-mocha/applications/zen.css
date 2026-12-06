@@ -1,0 +1,47 @@
+:root {
+  color-scheme: dark;
+  --zen-primary-color: #f38ba8 !important;
+  --zen-colors-primary: #181825 !important;
+  --zen-colors-secondary: #181825 !important;
+  --zen-colors-tertiary: #313244 !important;
+  --zen-colors-border: #45475a !important;
+  --toolbarbutton-icon-fill: #f38ba8 !important;
+  --lwt-text-color: #cdd6f4 !important;
+  --toolbar-field-color: #cdd6f4 !important;
+  --tab-selected-textcolor: #cdd6f4 !important;
+  --toolbar-field-focus-color: #cdd6f4 !important;
+  --toolbar-color: #cdd6f4 !important;
+  --newtab-text-primary-color: #cdd6f4 !important;
+  --arrowpanel-color: #cdd6f4 !important;
+  --arrowpanel-background: #181825 !important;
+  --panel-text-color: #cdd6f4 !important;
+  --panel-background-color: #181825 !important;
+  --toolbar-field-text-color-focus: #cdd6f4 !important;
+  --toolbar-field-background-color-focus: #1e1e2e !important;
+  --sidebar-text-color: #a6adc8 !important;
+  --lwt-sidebar-text-color: #a6adc8 !important;
+  --lwt-sidebar-background-color: #181825 !important;
+  --toolbar-bgcolor: #181825 !important;
+  --newtab-background-color: #1e1e2e !important;
+  --zen-themed-toolbar-bg: #181825 !important;
+  --zen-main-browser-background: #1e1e2e !important;
+  --toolbox-bgcolor-inactive: #181825 !important;
+}
+
+#TabsToolbar,
+hbox#titlebar,
+#zen-appcontent-navbar-container {
+  background-color: #181825 !important;
+}
+
+.urlbar-background,
+#zen-workspaces-button,
+.sidebar-placesTree {
+  background-color: #1e1e2e !important;
+}
+
+menupopup,
+panel {
+  --panel-background-color: #181825 !important;
+  --panel-text-color: #cdd6f4 !important;
+}

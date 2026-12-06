@@ -1,2 +1,3 @@
 module QuickRecording
 singleton RecordingService 1.0 RecordingService.qml
+singleton ScreenCaptureService 1.0 ScreenCaptureService.qml

@@ -18,12 +18,13 @@ NORD_ROOT = REPO_ROOT / "themes" / "nord"
 RECONCILE_ACTIONS = {
     "wallpaper", "compatibility-state", "link-boundary", "link-kitty", "link-gtk3",
     "link-gtk4", "link-wlogout", "link-btop", "link-starship",
-    "link-hyprland", "migrate-hypr-modules", "link-zen", "link-obsidian", "chromium", "vscode",
+    "link-hyprland", "migrate-hypr-modules", "link-zen", "link-obsidian", "link-vesktop",
+    "chromium", "vscode",
     "retire-automode",
     "mode-gsettings", "mode-portal", "mode-qt", "mode-firefox", "mode-zen",
     "reload-hyprland", "reload-quickshell", "reload-kitty", "reload-nvim",
     "reload-btop", "reload-gtk", "reload-wlogout", "reload-starship",
-    "reload-zen", "reload-obsidian", "reload-chromium",
+    "reload-zen", "reload-obsidian", "reload-vesktop", "reload-chromium",
 }
 
 
@@ -269,9 +270,10 @@ class CuratedThemeEngineTest(unittest.TestCase):
         self.assertEqual(nord["colors"]["accent"], "#88C0D0")
         self.assertEqual(nord["preview"], str(NORD_ROOT / "wallpapers/1.jpg"))
 
-    def test_list_json_reports_wallpapers_in_numeric_not_lexical_order(self):
+    def test_list_json_reports_wallpapers_in_version_not_lexical_order(self):
         package = self.copy_nord_package()
         shutil.copy2(package / "wallpapers/1.jpg", package / "wallpapers/10.jpg")
+        shutil.copy2(package / "wallpapers/1.jpg", package / "wallpapers/forest.jpg")
 
         result = self.run_library(
             'source lib/cloudyy-theme/common.sh; source lib/cloudyy-theme/package.sh; '
@@ -280,9 +282,10 @@ class CuratedThemeEngineTest(unittest.TestCase):
         )
 
         self.assertEqual(result.returncode, 0, result.stderr)
-        stems = [Path(line).stem for line in result.stdout.strip().splitlines()]
-        self.assertEqual(stems, sorted(stems, key=int))
-        self.assertEqual(stems[-1], "10")
+        names = [Path(line).name for line in result.stdout.strip().splitlines()]
+        self.assertEqual(names[0], "1.jpg")
+        self.assertLess(names.index("2.jpg"), names.index("10.jpg"))
+        self.assertIn("forest.jpg", names)
 
     def test_list_json_reports_the_active_slug_once_prepared(self):
         self.assertEqual(self.run_theme("prepare", "nord").returncode, 0)
@@ -824,14 +827,34 @@ class CuratedThemeEngineTest(unittest.TestCase):
         self.assertTrue(previous.is_symlink())
         self.assertEqual((previous / "theme.name").read_text(), "nord\n")
 
-    def test_validator_rejects_duplicate_numeric_wallpaper_stems_across_extensions(self):
+    def test_validator_accepts_named_wallpapers_and_rejects_duplicate_filenames(self):
         package = self.copy_nord_package()
-        shutil.copy(package / "wallpapers/1.jpg", package / "wallpapers/1.png")
+        shutil.copy(package / "wallpapers/1.jpg", package / "wallpapers/forest.jpg")
+
+        accepted = self.run_validator(package)
+        self.assertEqual(accepted.returncode, 0, accepted.stderr)
+
+        shutil.copy(package / "wallpapers/forest.jpg", package / "wallpapers/Forest.JPG")
+        rejected = self.run_validator(package)
+        self.assertNotEqual(rejected.returncode, 0)
+        self.assertIn("duplicate wallpaper name", rejected.stderr)
+
+    def test_validator_accepts_theme_without_numeric_wallpaper_stems(self):
+        package = self.copy_nord_package()
+        for path in (package / "wallpapers").iterdir():
+            path.unlink()
+        shutil.copy(NORD_ROOT / "wallpapers/1.jpg", package / "wallpapers/aurora.jpg")
 
         result = self.run_validator(package)
 
-        self.assertNotEqual(result.returncode, 0)
-        self.assertIn("duplicate wallpaper stem", result.stderr)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        listed = self.run_library(
+            'source lib/cloudyy-theme/common.sh; source lib/cloudyy-theme/package.sh; '
+            '_theme_wallpaper_paths "$1"',
+            str(package),
+        )
+        self.assertEqual(listed.returncode, 0, listed.stderr)
+        self.assertEqual(Path(listed.stdout.strip()).name, "aurora.jpg")
 
     def test_validator_rejects_non_color_application_content(self):
         package = self.copy_nord_package()

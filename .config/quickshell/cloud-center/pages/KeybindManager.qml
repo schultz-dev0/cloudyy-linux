@@ -91,7 +91,7 @@ Flickable {
         topPadding: 24
 
         Text { text: kbPage.page.title; color: Theme.text
-               font { family: "JetBrainsMono Nerd Font"; pixelSize: 20; bold: true } }
+               font { family: Theme.fontFamily; pixelSize: 20; bold: true } }
 
         Item {
             width: content.width
@@ -105,7 +105,7 @@ Flickable {
                     anchors { fill: parent; leftMargin: 10; rightMargin: 10 }
                     verticalAlignment: TextInput.AlignVCenter
                     color: Theme.text
-                    font { family: "JetBrainsMono Nerd Font"; pixelSize: 12 }
+                    font { family: Theme.fontFamily; pixelSize: 12 }
                     onTextChanged: kbPage.query = text
                     Text { visible: !parent.text; text: "⌕ Search keybinds…"
                            anchors.verticalCenter: parent.verticalCenter
@@ -119,7 +119,7 @@ Flickable {
                 color: addHover.hovered ? Theme.accent : Theme.accentMuted
                 Text { id: addText; anchors.centerIn: parent; text: "\u{f0415} Add"
                        color: addHover.hovered ? Theme.accentText : Theme.accentText
-                       font { family: "JetBrainsMono Nerd Font"; pixelSize: 11 } }
+                       font { family: Theme.fontFamily; pixelSize: 11 } }
                 HoverHandler { id: addHover }
                 TapHandler { onTapped: kbPage.openAdd() }
             }
@@ -141,7 +141,7 @@ Flickable {
                 spacing: 5
 
                 Text { text: catBlock.modelData.label.toUpperCase(); color: Theme.textMuted
-                       font { family: "JetBrainsMono Nerd Font"; pixelSize: 10; letterSpacing: 1 }
+                       font { family: Theme.fontFamily; pixelSize: 10; letterSpacing: 1 }
                        leftPadding: 4 }
                 Rectangle {
                     width: catBlock.width
@@ -167,13 +167,13 @@ Flickable {
                                     visible: !modelData.owned
                                     text: "locked"
                                     color: Theme.textMuted
-                                    font { family: "JetBrainsMono Nerd Font"; pixelSize: 9 }
+                                    font { family: Theme.fontFamily; pixelSize: 9 }
                                 }
                                 Rectangle {
                                     width: 24; height: 24; radius: 2
                                     color: editHover.hovered ? Theme.glass(Theme.accent, 0.14) : "transparent"
                                     Text { anchors.centerIn: parent; text: "\u{f03eb}"; color: Theme.accent
-                                           font { family: "JetBrainsMono Nerd Font"; pixelSize: 12 } }
+                                           font { family: Theme.fontFamily; pixelSize: 12 } }
                                     HoverHandler { id: editHover }
                                     TapHandler { onTapped: kbPage.openEdit(modelData) }
                                 }
@@ -182,7 +182,7 @@ Flickable {
                                     width: 24; height: 24; radius: 2
                                     color: delHover.hovered ? Theme.glass(Theme.error, 0.14) : "transparent"
                                     Text { anchors.centerIn: parent; text: "\u{f0a79}"; color: Theme.error
-                                           font { family: "JetBrainsMono Nerd Font"; pixelSize: 11 } }
+                                           font { family: Theme.fontFamily; pixelSize: 11 } }
                                     HoverHandler { id: delHover }
                                     TapHandler { onTapped: kbPage.del(modelData) }
                                 }
@@ -214,12 +214,12 @@ Flickable {
 
             Text { text: kbPage.editingKeys === "" ? "Add Keybind" : "Edit Keybind"
                    color: Theme.text
-                   font { family: "JetBrainsMono Nerd Font"; pixelSize: 15; bold: true } }
+                   font { family: Theme.fontFamily; pixelSize: 15; bold: true } }
 
             Column {
                 spacing: 4; width: 360
                 Text { text: "Key combo"; color: Theme.textMuted
-                       font { family: "JetBrainsMono Nerd Font"; pixelSize: 10 } }
+                       font { family: Theme.fontFamily; pixelSize: 10 } }
                 Rectangle {
                     width: parent.width; height: 30; radius: 2
                     color: Theme.surfaceOverlay
@@ -228,7 +228,7 @@ Flickable {
                         anchors { fill: parent; leftMargin: 8; rightMargin: 8 }
                         verticalAlignment: TextInput.AlignVCenter
                         color: Theme.text
-                        font { family: "JetBrainsMono Nerd Font"; pixelSize: 12 }
+                        font { family: Theme.fontFamily; pixelSize: 12 }
                         onTextChanged: kbPage.formKeys = text
                         Text { visible: !parent.text; text: "e.g. SUPER + Q"
                                anchors.verticalCenter: parent.verticalCenter
@@ -239,7 +239,7 @@ Flickable {
             Column {
                 spacing: 4; width: 360
                 Text { text: "Dispatcher (raw Lua)"; color: Theme.textMuted
-                       font { family: "JetBrainsMono Nerd Font"; pixelSize: 10 } }
+                       font { family: Theme.fontFamily; pixelSize: 10 } }
                 Rectangle {
                     width: parent.width; height: 30; radius: 2
                     color: Theme.surfaceOverlay
@@ -248,7 +248,7 @@ Flickable {
                         anchors { fill: parent; leftMargin: 8; rightMargin: 8 }
                         verticalAlignment: TextInput.AlignVCenter
                         color: Theme.text
-                        font { family: "JetBrainsMono Nerd Font"; pixelSize: 11 }
+                        font { family: Theme.fontFamily; pixelSize: 11 }
                         onTextChanged: kbPage.formDispatcher = text
                         Text { visible: !parent.text; text: 'e.g. hl.dsp.exec_cmd("firefox")'
                                anchors.verticalCenter: parent.verticalCenter
@@ -259,7 +259,7 @@ Flickable {
             Column {
                 spacing: 4; width: 360
                 Text { text: "Description (optional)"; color: Theme.textMuted
-                       font { family: "JetBrainsMono Nerd Font"; pixelSize: 10 } }
+                       font { family: Theme.fontFamily; pixelSize: 10 } }
                 Rectangle {
                     width: parent.width; height: 30; radius: 2
                     color: Theme.surfaceOverlay
@@ -268,7 +268,7 @@ Flickable {
                         anchors { fill: parent; leftMargin: 8; rightMargin: 8 }
                         verticalAlignment: TextInput.AlignVCenter
                         color: Theme.text
-                        font { family: "JetBrainsMono Nerd Font"; pixelSize: 11 }
+                        font { family: Theme.fontFamily; pixelSize: 11 }
                         onTextChanged: kbPage.formDesc = text
                     }
                 }
@@ -278,14 +278,14 @@ Flickable {
                 width: 360; wrapMode: Text.WordWrap
                 text: "This is a locked base keybind — saving creates your own override; the original stays untouched."
                 color: Theme.textMuted
-                font { family: "JetBrainsMono Nerd Font"; pixelSize: 10 }
+                font { family: Theme.fontFamily; pixelSize: 10 }
             }
             Text {
                 visible: kbPage.formError !== ""
                 width: 360; wrapMode: Text.WordWrap
                 text: kbPage.formError
                 color: Theme.error
-                font { family: "JetBrainsMono Nerd Font"; pixelSize: 10 }
+                font { family: Theme.fontFamily; pixelSize: 10 }
             }
 
             Row {
@@ -294,14 +294,14 @@ Flickable {
                     width: cancelText.implicitWidth + 20; height: 28; radius: 2
                     color: Theme.surfaceOverlay
                     Text { id: cancelText; anchors.centerIn: parent; text: "Cancel"
-                           color: Theme.textMuted; font { family: "JetBrainsMono Nerd Font"; pixelSize: 11 } }
+                           color: Theme.textMuted; font { family: Theme.fontFamily; pixelSize: 11 } }
                     TapHandler { onTapped: kbPage.dialogOpen = false }
                 }
                 Rectangle {
                     width: saveText.implicitWidth + 20; height: 28; radius: 2
                     color: Theme.accentMuted
                     Text { id: saveText; anchors.centerIn: parent; text: "Save"
-                           color: Theme.accent; font { family: "JetBrainsMono Nerd Font"; pixelSize: 11 } }
+                           color: Theme.accent; font { family: Theme.fontFamily; pixelSize: 11 } }
                     TapHandler { onTapped: kbPage.save() }
                 }
             }

@@ -17,11 +17,12 @@ THEME_COMMAND = ROOT / "bin/cloudyy-theme"
 RECONCILE_ACTIONS = {
     "wallpaper", "compatibility-state", "link-boundary", "link-kitty", "link-gtk3",
     "link-gtk4", "link-wlogout", "link-btop", "link-starship",
-    "link-hyprland", "migrate-hypr-modules", "link-zen", "link-obsidian", "chromium", "vscode",
+    "link-hyprland", "migrate-hypr-modules", "link-zen", "link-obsidian", "link-vesktop",
+    "chromium", "vscode",
     "retire-automode", "mode-gsettings", "mode-portal", "mode-qt", "mode-firefox",
     "mode-zen", "reload-hyprland", "reload-quickshell", "reload-kitty",
     "reload-nvim", "reload-btop", "reload-gtk", "reload-wlogout", "reload-starship",
-    "reload-zen", "reload-obsidian", "reload-chromium",
+    "reload-zen", "reload-obsidian", "reload-vesktop", "reload-chromium",
 }
 
 
@@ -66,9 +67,13 @@ class CuratedThemeEndToEndTests(unittest.TestCase):
 
             for relative in (
                 "kitty", "wlogout", "btop/themes", "zsh",
-                "hypr", "chromium", "Code/User", "qt6ct", "cloudyy",
+                "hypr", "chromium", "Code/User", "qt6ct", "cloudyy", "vesktop/themes",
             ):
                 (config / relative).mkdir(parents=True)
+            (config / "vesktop/settings").mkdir(parents=True)
+            (config / "vesktop/settings/settings.json").write_text(
+                '{"themeLinks":[],"enabledThemes":[]}\n'
+            )
             (config / "zsh/.zshrc").write_text(
                 'export STARSHIP_CONFIG="$HOME/.config/matugen/generated/starship.toml"\n'
                 "export PERSONAL_SHELL_VALUE=kept\n"
@@ -143,11 +148,20 @@ class CuratedThemeEndToEndTests(unittest.TestCase):
                 config / "wlogout/cloudyy-theme.css": active / "applications/wlogout.css",
                 config / "btop/themes/cloudyy.theme": active / "applications/btop.theme",
                 vault / "snippets/cloudyy-theme.css": active / "applications/obsidian.css",
+                config / "vesktop/themes/vesktop_theme.css": active / "applications/vesktop.css",
             }
             for link, target in expected_links.items():
                 with self.subTest(link=link):
                     self.assertTrue(link.is_symlink())
                     self.assertEqual(link.resolve(), target.resolve())
+            vesktop_settings = json.loads(
+                (config / "vesktop/settings/settings.json").read_text()
+            )
+            self.assertIn(
+                "https://refact0r.github.io/midnight-discord/build/midnight.css",
+                vesktop_settings["themeLinks"],
+            )
+            self.assertIn("vesktop_theme.css", vesktop_settings["enabledThemes"])
             zen_css = zen / "chrome/zen-themes/cloudyy-theme/chrome.css"
             self.assertTrue(zen_css.is_file())
             self.assertFalse(zen_css.is_symlink())

@@ -128,7 +128,7 @@ FocusScope {
                         text: "󰋙"
                         color: todayButton.activeFocus
                             ? Theme.accentText : Theme.islandOnSurfaceVariant
-                        font.family: "JetBrainsMono Nerd Font"
+                        font.family: Theme.fontFamily
                         font.pixelSize: 14
                         renderType: Text.NativeRendering
                     }
@@ -232,7 +232,7 @@ FocusScope {
                                     ? "󰊰" : "󰃄"
                                 color: CalendarService.markedDays[calGrid.selectedDate]
                                     ? Theme.islandAccent : Theme.islandOnSurfaceVariant
-                                font.family: "JetBrainsMono Nerd Font"
+                                font.family: Theme.fontFamily
                                 font.pixelSize: 16
                                 renderType: Text.NativeRendering
                             }
@@ -243,7 +243,7 @@ FocusScope {
                                         ? " · " + CalendarService.markedDays[calGrid.selectedDate].note : "")
                                     : "Mark this day"
                                 color: Theme.islandOnSurfaceVariant
-                                font.family: "JetBrainsMono Nerd Font"
+                                font.family: Theme.fontFamily
                                 font.pixelSize: 12
                                 renderType: Text.NativeRendering
                                 Layout.fillWidth: true
@@ -277,7 +277,7 @@ FocusScope {
                                     color: markButton.activeFocus ? Theme.accentText
                                         : CalendarService.markedDays[calGrid.selectedDate]
                                             ? Theme.error : Theme.islandAccent
-                                    font.family: "JetBrainsMono Nerd Font"
+                                    font.family: Theme.fontFamily
                                     font.pixelSize: 13
                                     renderType: Text.NativeRendering
                                 }
@@ -310,7 +310,7 @@ FocusScope {
                 visible: CalendarService.persistenceError !== ""
                 text: CalendarService.persistenceError
                 color: Theme.error
-                font.family: "JetBrainsMono Nerd Font"
+                font.family: Theme.fontFamily
                 font.pixelSize: 10
                 renderType: Text.NativeRendering
                 wrapMode: Text.WordWrap

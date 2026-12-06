@@ -2,7 +2,7 @@
 # cloudyy:summary=Install NixOS side-by-side with Arch on this PC (dry-run unless --apply)
 #
 # Layout: new Btrfs subvolumes (@nixos, @nixos-nix, @nixos-log) on the existing LUKS disk,
-# @nixos-home as a snapshot of Arch's @home, shared ESP. Arch is never modified, except
+# Arch's @home mounted as /home (shared, see nixos/modules/shared-home.nix), shared ESP. Arch is never modified, except
 # limine.conf gains a marked NixOS block (backed up first). Default run: preflight, stage a clean source copy, build the system.
 # Nothing touches disks until --apply AND you type the confirmation word.
 set -euo pipefail -E
@@ -16,7 +16,6 @@ readonly LUKS_UUID=5bab80da-5655-4cda-91a2-64281a17af0f
 readonly ESP_UUID=4266-8834
 readonly MAPPER=/dev/mapper/root
 readonly SUBVOLS=(@nixos @nixos-nix @nixos-log)
-readonly HOME_SV=@nixos-home
 # What ~/pcup on the homelab has pinned: the initrd (dropbear) key and the normal sshd key.
 readonly PCUP_INITRD_KEY='ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBDAif81hlTyR4bkbCyV2kazuOoARE2n/+K86mFyje2CeJgaykDmPRg5ot8u/4WngDHLd0AxNHihTO5vlYPvER9I='
 readonly PCUP_HOST_KEY='ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIABWXlvQR3+UDtIr8GM5Uh8RKJmfEnvrQzGO/8wHhT3K'
@@ -43,6 +42,8 @@ done
 say "preflight"
 [[ -f /etc/arch-release ]] || die "this script switches an Arch system; /etc/arch-release is missing"
 command -v nix >/dev/null || die "nix is not installed"
+# sudo's secure_path drops Arch's nix profile; nixos-install also calls nix-* from PATH.
+SUDO_NIX=(sudo env "PATH=$(dirname "$(command -v nix)"):$PATH" "${NIX[@]}")
 command -v rsync >/dev/null || die "rsync is not installed"
 command -v dropbearconvert >/dev/null || die "dropbearconvert is not installed (needed to carry over the initrd SSH key)"
 [[ "$(cut -d' ' -f1-2 /etc/ssh/ssh_host_ed25519_key.pub)" == "$PCUP_HOST_KEY" ]] ||
@@ -83,20 +84,18 @@ cat <<PLAN
 
 ${B}Plan (nothing below has run yet)${Z}
   1. mount Btrfs top level; create subvolumes: ${SUBVOLS[*]}
-  2. snapshot @home as $HOME_SV (NOW: anything you change in Arch afterwards stays in Arch)
-  3. in the snapshot only: move Arch shell rc files to *.arch, unlink the config symlinks
-     Home Manager owns, turn ~/.config/{zsh,systemd} into real dirs (keeps zsh history)
-  4. mount target tree under /mnt/cloudyy-target (@nixos, /nix, /var/log, $HOME_SV, /boot)
-  5. nix copy the system closure into the target; nixos-install --no-bootloader
-  6. carry over SSH host keys (pcup-pinned), initrd key (dropbear -> OpenSSH), Tailscale
+  2. mount target tree under /mnt/cloudyy-target (@nixos, /nix, /var/log, Arch's @home, /boot);
+     /home is shared with Arch, nothing in it is moved or rewritten
+  3. nix copy the system closure into the target; nixos-install --no-bootloader
+  4. carry over SSH host keys (pcup-pinned), initrd key (dropbear -> OpenSSH), Tailscale
      and Bluetooth state, and your Arch password hash (root-only, never printed)
-  7. back up /boot/limine/limine.conf, then add the NixOS block (kernel/initrd go to /boot/nixos)
-  8. set limine timeout to 5s so the menu is reachable (Arch stays the first/default entry)
-  9. unmount; reboot into the NixOS entry right away
+  5. back up /boot/limine/limine.conf, then add the NixOS block (kernel/initrd go to /boot/nixos)
+  6. set limine timeout to 5s so the menu is reachable (Arch stays the first/default entry)
+  7. unmount; reboot into the NixOS entry right away
 
-  Arch root (@), Arch @home, games disks: untouched.
+  Arch root (@) and games disks: untouched. Arch @home: mounted as /home, not rewritten.
   Rollback: delete the marked block from limine.conf (or restore the backup), then
-  'btrfs subvolume delete' the four new subvolumes. Arch boots exactly as before.
+  'btrfs subvolume delete' the three new subvolumes. Arch boots exactly as before.
 
 PLAN
 
@@ -152,29 +151,8 @@ sudo mount -o subvolid=5 "$MAPPER" "$top"
 for sv in "${SUBVOLS[@]}"; do
   if [[ -e "$top/$sv" ]]; then warn "$sv already exists, reusing"; else sudo btrfs subvolume create "$top/$sv"; fi
 done
-if [[ -e "$top/$HOME_SV" ]]; then
-  warn "$HOME_SV already exists, reusing (it is NOT refreshed from @home)"
-else
-  say "snapshotting @home as $HOME_SV"
-  sudo btrfs subvolume snapshot "$top/@home" "$top/$HOME_SV"
-  # Home Manager links these itself; Arch's copies would collide or point into Arch's /nix.
-  h="$top/$HOME_SV/schultz"
-  for f in .zshenv .bashrc .profile .bash_profile .hushlogin; do
-    if [[ -e "$h/$f" || -L "$h/$f" ]]; then sudo mv -T "$h/$f" "$h/$f.arch"; fi
-  done
-  for l in .config/kitty .config/quickshell .config/matugen .config/tmux cloudyy_scripts; do
-    if [[ -L "$h/$l" ]]; then sudo rm "$h/$l"; fi
-  done
-  # Arch links these dirs into the repo; HM would write its zshrc and user units there.
-  for d in zsh systemd; do
-    if [[ -L "$h/.config/$d" ]]; then
-      sudo mv -T "$h/.config/$d" "$h/.config/$d.arch"
-      sudo install -d -o 1000 -g 1000 "$h/.config/$d"
-    fi
-  done
-  hist="$h/cloudyy-linux/.config/zsh/.zsh_history"
-  if [[ -f "$hist" ]]; then sudo cp -a "$hist" "$h/.config/zsh/"; fi
-fi
+# Older runs snapshotted @home for NixOS; /home is shared now, so a leftover copy only holds space.
+[[ -e "$top/@nixos-home" ]] && warn "@nixos-home is unused now (NixOS mounts @home); delete it to free its space"
 sudo umount "$top"
 
 bo="compress=zstd:3,noatime"
@@ -182,13 +160,13 @@ sudo mount -o "subvol=@nixos,$bo" "$MAPPER" "$tgt"
 sudo mkdir -p "$tgt"/{nix,home,boot,var/log,etc/secrets}
 sudo mount -o "subvol=@nixos-nix,$bo" "$MAPPER" "$tgt/nix"
 sudo mount -o "subvol=@nixos-log,$bo" "$MAPPER" "$tgt/var/log"
-sudo mount -o "subvol=$HOME_SV,$bo" "$MAPPER" "$tgt/home"
+sudo mount -o "subvol=@home,$bo" "$MAPPER" "$tgt/home"
 sudo mount --bind /boot "$tgt/boot"
 
 say "copying the system closure"
-sudo "${NIX[@]}" copy --no-check-sigs --to "$tgt" "$system"
+"${SUDO_NIX[@]}" copy --no-check-sigs --to "$tgt" "$system"
 say "installing (no bootloader step)"
-sudo "${NIX[@]}" shell nixpkgs#nixos-install-tools -c \
+"${SUDO_NIX[@]}" shell nixpkgs#nixos-install-tools -c \
   nixos-install --root "$tgt" --system "$system" --no-root-passwd --no-bootloader
 
 say "password hash (copied from Arch, not displayed)"
@@ -200,6 +178,7 @@ sudo install -d -m 755 "$tgt/etc/ssh"
 sudo cp -a /etc/ssh/ssh_host_* "$tgt/etc/ssh/"
 sudo install -d -m 700 "$tgt/etc/secrets/initrd"
 ik="$tgt/etc/secrets/initrd/ssh_host_ecdsa_key"
+sudo rm -f "$ik"
 sudo dropbearconvert dropbear openssh /etc/dropbear/dropbear_ecdsa_host_key "$ik" >/dev/null
 sudo chmod 600 "$ik"
 [[ "$(sudo ssh-keygen -y -f "$ik" | cut -d' ' -f1-2)" == "$PCUP_INITRD_KEY" ]] ||
@@ -210,7 +189,7 @@ done
 
 say "bootloader entries"
 sudo cp -a /boot/limine/limine.conf "/boot/limine/limine.conf.pre-nixos-$(date +%Y%m%d-%H%M%S)"
-sudo "${NIX[@]}" shell nixpkgs#nixos-install-tools -c \
+"${SUDO_NIX[@]}" shell nixpkgs#nixos-install-tools -c \
   nixos-enter --root "$tgt" -c '/nix/var/nix/profiles/system/bin/switch-to-configuration boot'
 sudo sed -i 's/^timeout:.*/timeout: 5/' /boot/limine/limine.conf
 grep -q '^# >>> cloudyy-nixos' /boot/limine/limine.conf || die "NixOS block missing from limine.conf; Arch entries untouched, do not reboot into NixOS"

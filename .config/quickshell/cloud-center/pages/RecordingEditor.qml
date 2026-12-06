@@ -201,7 +201,7 @@ Flickable {
                 text: recordingPage.page.title || "Recording"
                 color: Theme.text
                 renderType: Text.NativeRendering
-                font { family: "JetBrainsMono Nerd Font"; pixelSize: 20; weight: Font.Bold
+                font { family: Theme.fontFamily; pixelSize: 20; weight: Font.Bold
                        hintingPreference: Font.PreferVerticalHinting }
             }
             CloudButton {
@@ -248,7 +248,7 @@ Flickable {
                     wrapMode: Text.WordWrap
                     color: recordingPage.hasError ? Theme.error : Theme.text
                     renderType: Text.NativeRendering
-                    font { family: "JetBrainsMono Nerd Font"; pixelSize: 11
+                    font { family: Theme.fontFamily; pixelSize: 11
                            hintingPreference: Font.PreferVerticalHinting }
                 }
             }
@@ -306,7 +306,7 @@ Flickable {
                             text: "Screenshots Directory"
                             color: Theme.text
                             renderType: Text.NativeRendering
-                            font { family: "JetBrainsMono Nerd Font"; pixelSize: 11
+                            font { family: Theme.fontFamily; pixelSize: 11
                                    hintingPreference: Font.PreferVerticalHinting }
                         }
                         CloudTextField {
@@ -331,7 +331,7 @@ Flickable {
                             text: "Recordings Directory"
                             color: Theme.text
                             renderType: Text.NativeRendering
-                            font { family: "JetBrainsMono Nerd Font"; pixelSize: 11
+                            font { family: Theme.fontFamily; pixelSize: 11
                                    hintingPreference: Font.PreferVerticalHinting }
                         }
                         CloudTextField {
@@ -376,7 +376,7 @@ Flickable {
                         text: "Frame Rate"
                         color: Theme.text
                         renderType: Text.NativeRendering
-                        font { family: "JetBrainsMono Nerd Font"; pixelSize: 12
+                        font { family: Theme.fontFamily; pixelSize: 12
                                hintingPreference: Font.PreferVerticalHinting }
                     }
                     CloudSelect {
@@ -397,7 +397,7 @@ Flickable {
                         text: "File Type"
                         color: Theme.text
                         renderType: Text.NativeRendering
-                        font { family: "JetBrainsMono Nerd Font"; pixelSize: 12
+                        font { family: Theme.fontFamily; pixelSize: 12
                                hintingPreference: Font.PreferVerticalHinting }
                     }
                     CloudSelect {
@@ -420,7 +420,7 @@ Flickable {
                             text: "Codec"
                             color: Theme.text
                             renderType: Text.NativeRendering
-                            font { family: "JetBrainsMono Nerd Font"; pixelSize: 11
+                            font { family: Theme.fontFamily; pixelSize: 11
                                    hintingPreference: Font.PreferVerticalHinting }
                         }
                         CloudTextField {
@@ -445,7 +445,7 @@ Flickable {
                             text: "Filename Pattern"
                             color: Theme.text
                             renderType: Text.NativeRendering
-                            font { family: "JetBrainsMono Nerd Font"; pixelSize: 11
+                            font { family: Theme.fontFamily; pixelSize: 11
                                    hintingPreference: Font.PreferVerticalHinting }
                         }
                         CloudTextField {
@@ -480,7 +480,7 @@ Flickable {
                             text: "Island Preview Duration (ms)"
                             color: Theme.text
                             renderType: Text.NativeRendering
-                            font { family: "JetBrainsMono Nerd Font"; pixelSize: 11
+                            font { family: Theme.fontFamily; pixelSize: 11
                                    hintingPreference: Font.PreferVerticalHinting }
                         }
                         CloudTextField {
@@ -502,7 +502,7 @@ Flickable {
                         text: "Auto-Copy After Capture"
                         color: Theme.text
                         renderType: Text.NativeRendering
-                        font { family: "JetBrainsMono Nerd Font"; pixelSize: 12
+                        font { family: Theme.fontFamily; pixelSize: 12
                                hintingPreference: Font.PreferVerticalHinting }
                     }
                     CloudSwitch {
@@ -522,7 +522,7 @@ Flickable {
                             text: "Edit Command"
                             color: Theme.text
                             renderType: Text.NativeRendering
-                            font { family: "JetBrainsMono Nerd Font"; pixelSize: 11
+                            font { family: Theme.fontFamily; pixelSize: 11
                                    hintingPreference: Font.PreferVerticalHinting }
                         }
                         CloudTextField {
@@ -558,7 +558,7 @@ Flickable {
             wrapMode: Text.WordWrap
             color: recordingPage.snapshot.stale === true ? Theme.error : Theme.textMuted
             renderType: Text.NativeRendering
-            font { family: "JetBrainsMono Nerd Font"; pixelSize: 10
+            font { family: Theme.fontFamily; pixelSize: 10
                    hintingPreference: Font.PreferVerticalHinting }
             leftPadding: 4
         }

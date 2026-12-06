@@ -219,7 +219,7 @@ Flickable {
                     color: Theme.text
                     renderType: Text.NativeRendering
                     font {
-                        family: "JetBrainsMono Nerd Font"
+                        family: Theme.fontFamily
                         pixelSize: 20
                         weight: Font.Bold
                         hintingPreference: Font.PreferVerticalHinting
@@ -230,7 +230,7 @@ Flickable {
                     color: Theme.textMuted
                     renderType: Text.NativeRendering
                     font {
-                        family: "JetBrainsMono Nerd Font"
+                        family: Theme.fontFamily
                         pixelSize: 10
                         hintingPreference: Font.PreferVerticalHinting
                     }
@@ -384,7 +384,7 @@ Flickable {
                         color: Theme.textMuted
                         renderType: Text.NativeRendering
                         font {
-                            family: "JetBrainsMono Nerd Font"
+                            family: Theme.fontFamily
                             pixelSize: 11
                             hintingPreference: Font.PreferVerticalHinting
                         }
@@ -413,7 +413,7 @@ Flickable {
                     wrapMode: Text.WordWrap
                     renderType: Text.NativeRendering
                     font {
-                        family: "JetBrainsMono Nerd Font"
+                        family: Theme.fontFamily
                         pixelSize: 10
                         hintingPreference: Font.PreferVerticalHinting
                     }
@@ -451,7 +451,7 @@ Flickable {
                                 color: Theme.text
                                 renderType: Text.NativeRendering
                                 font {
-                                    family: "JetBrainsMono Nerd Font"
+                                    family: Theme.fontFamily
                                     pixelSize: 12
                                     weight: Font.Medium
                                     hintingPreference: Font.PreferVerticalHinting
@@ -481,7 +481,7 @@ Flickable {
                                 color: Theme.textMuted
                                 horizontalAlignment: Text.AlignHCenter
                                 font {
-                                    family: "JetBrainsMono Nerd Font"
+                                    family: Theme.fontFamily
                                     pixelSize: 9
                                 }
                             }
@@ -511,7 +511,7 @@ Flickable {
                                     && model.year === monthGrid.year
                                 ) ? Theme.accentText : Theme.text
                                 font {
-                                    family: "JetBrainsMono Nerd Font"
+                                    family: Theme.fontFamily
                                     pixelSize: 11
                                     weight: (
                                         model.day === regionPage.draftDay
@@ -545,7 +545,7 @@ Flickable {
                                 text: "Hour"
                                 color: Theme.textMuted
                                 font {
-                                    family: "JetBrainsMono Nerd Font"
+                                    family: Theme.fontFamily
                                     pixelSize: 11
                                 }
                             }
@@ -567,7 +567,7 @@ Flickable {
                                 text: "Minute"
                                 color: Theme.textMuted
                                 font {
-                                    family: "JetBrainsMono Nerd Font"
+                                    family: Theme.fontFamily
                                     pixelSize: 11
                                 }
                             }
@@ -654,7 +654,7 @@ Flickable {
                             anchors.verticalCenter: parent.verticalCenter
                             text: "Latitude"
                             color: Theme.textMuted
-                            font { family: "JetBrainsMono Nerd Font"; pixelSize: 11 }
+                            font { family: Theme.fontFamily; pixelSize: 11 }
                         }
                         CloudTextField {
                             width: parent.width - 118
@@ -674,7 +674,7 @@ Flickable {
                             anchors.verticalCenter: parent.verticalCenter
                             text: "Longitude"
                             color: Theme.textMuted
-                            font { family: "JetBrainsMono Nerd Font"; pixelSize: 11 }
+                            font { family: Theme.fontFamily; pixelSize: 11 }
                         }
                         CloudTextField {
                             width: parent.width - 118
@@ -694,7 +694,7 @@ Flickable {
                             anchors.verticalCenter: parent.verticalCenter
                             text: "Accuracy (m)"
                             color: Theme.textMuted
-                            font { family: "JetBrainsMono Nerd Font"; pixelSize: 11 }
+                            font { family: Theme.fontFamily; pixelSize: 11 }
                         }
                         CloudTextField {
                             width: parent.width - 118

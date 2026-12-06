@@ -30,7 +30,7 @@ Rectangle {
             text: row.editable ? "\u{f0493}" : "\u{f033e}"
             color: row.editable ? Theme.accent : Theme.textMuted
             renderType: Text.NativeRendering
-            font { family: "JetBrainsMono Nerd Font"; pixelSize: 14
+            font { family: Theme.fontFamily; pixelSize: 14
                    hintingPreference: Font.PreferVerticalHinting }
         }
 
@@ -44,7 +44,7 @@ Rectangle {
                 elide: Text.ElideRight
                 color: Theme.text
                 renderType: Text.NativeRendering
-                font { family: "JetBrainsMono Nerd Font"; pixelSize: 13; weight: Font.Medium
+                font { family: Theme.fontFamily; pixelSize: 13; weight: Font.Medium
                        hintingPreference: Font.PreferVerticalHinting }
             }
             Text {
@@ -53,7 +53,7 @@ Rectangle {
                 elide: Text.ElideRight
                 color: Theme.textMuted
                 renderType: Text.NativeRendering
-                font { family: "JetBrainsMono Nerd Font"; pixelSize: 11
+                font { family: Theme.fontFamily; pixelSize: 11
                        hintingPreference: Font.PreferVerticalHinting }
             }
         }
@@ -71,7 +71,7 @@ Rectangle {
                 text: "\u{f01db}"
                 color: dragHandler.active ? Theme.accent : Theme.textMuted
                 renderType: Text.NativeRendering
-                font { family: "JetBrainsMono Nerd Font"; pixelSize: 13
+                font { family: Theme.fontFamily; pixelSize: 13
                        hintingPreference: Font.PreferVerticalHinting }
                 ToolTip.visible: gripHover.hovered
                 ToolTip.text: "Drag to reorder"
@@ -94,7 +94,7 @@ Rectangle {
                 text: row.origin === "distro" ? "system" : "manual"
                 color: Theme.textMuted
                 renderType: Text.NativeRendering
-                font { family: "JetBrainsMono Nerd Font"; pixelSize: 10
+                font { family: Theme.fontFamily; pixelSize: 10
                        hintingPreference: Font.PreferVerticalHinting }
                 rightPadding: 6
             }
@@ -117,7 +117,7 @@ Rectangle {
                         text: modelData.glyph
                         color: modelData.action === "remove" ? Theme.error : Theme.accent
                         renderType: Text.NativeRendering
-                        font { family: "JetBrainsMono Nerd Font"; pixelSize: 12
+                        font { family: Theme.fontFamily; pixelSize: 12
                                hintingPreference: Font.PreferVerticalHinting }
                     }
                     HoverHandler { id: actionHover }

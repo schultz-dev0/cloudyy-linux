@@ -26,7 +26,7 @@ Item {
 
     component RuleLabel: Text {
         color: Theme.textMuted
-        font.family: "JetBrainsMono Nerd Font"
+        font.family: Theme.fontFamily
         font.pixelSize: 9
         font.letterSpacing: 1.1
         font.capitalization: Font.AllUppercase

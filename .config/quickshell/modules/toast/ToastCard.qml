@@ -36,7 +36,7 @@ Panel {
                     anchors.centerIn: parent
                     text: root.isOsd ? (root.toast.data?.icon ?? "") : "󰂚"
                     color: Theme.accent
-                    font.family: "JetBrainsMono Nerd Font"
+                    font.family: Theme.fontFamily
                     font.pixelSize: 14
                 }
             }
@@ -49,7 +49,7 @@ Panel {
                     width: parent.width
                     text: root.isOsd ? (root.toast.data?.kind ?? "") : (root.toast.data?.appName ?? "")
                     color: Theme.text
-                    font.family: "JetBrainsMono Nerd Font"
+                    font.family: Theme.fontFamily
                     font.pixelSize: 12
                     font.weight: Font.DemiBold
                     elide: Text.ElideRight
@@ -60,7 +60,7 @@ Panel {
                     width: parent.width
                     text: root.toast.data?.summary ?? ""
                     color: Theme.textMuted
-                    font.family: "JetBrainsMono Nerd Font"
+                    font.family: Theme.fontFamily
                     font.pixelSize: 11
                     wrapMode: Text.WordWrap
                     maximumLineCount: 2
@@ -72,7 +72,7 @@ Panel {
                     width: parent.width
                     text: root.toast.data?.body ?? ""
                     color: Theme.textMuted
-                    font.family: "JetBrainsMono Nerd Font"
+                    font.family: Theme.fontFamily
                     font.pixelSize: 11
                     elide: Text.ElideRight
                     maximumLineCount: 1
@@ -99,7 +99,7 @@ Panel {
                     visible: root.isOsd
                     text: root.toast.data?.valueLabel ?? ""
                     color: Theme.textMuted
-                    font.family: "JetBrainsMono Nerd Font"
+                    font.family: Theme.fontFamily
                     font.pixelSize: 10
                 }
             }

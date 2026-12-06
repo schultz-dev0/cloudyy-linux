@@ -6,6 +6,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import Quickshell.Hyprland
+import "../.."
 import "../../overview/services"
 import "../commandcenter/applibrary"
 import "../commandcenter/powermenu"
@@ -23,9 +24,8 @@ Singleton {
     readonly property string watchScript: Qt.resolvedUrl("../../overview/services/watch_paths.py").toString().replace("file://", "")
     readonly property string hyprbindsScript: Qt.resolvedUrl("../commandcenter/scripts/hyprbinds.sh").toString().replace("file://", "")
     readonly property string cycleCtlScript: Qt.resolvedUrl("../commandcenter/scripts/cycle-ctl.sh").toString().replace("file://", "")
-    readonly property string ollamaModelsScript: Qt.resolvedUrl("../commandcenter/scripts/ollama-models.sh").toString().replace("file://", "")
-    readonly property string ollamaMgmtScript: Qt.resolvedUrl("../commandcenter/scripts/ollama-mgmt.sh").toString().replace("file://", "")
-    readonly property string ollamaServiceScript: "cloudyy-quickshell-ollama-service"
+    readonly property string llamaMgmtScript: Qt.resolvedUrl("../commandcenter/scripts/llama-mgmt.sh").toString().replace("file://", "")
+    readonly property string llamaServiceScript: "cloudyy-quickshell-llama-service"
     readonly property string openWebuiMgmtScript: Qt.resolvedUrl("../commandcenter/scripts/open-webui-mgmt.sh").toString().replace("file://", "")
     readonly property string packagesCtlScript: Qt.resolvedUrl("../commandcenter/scripts/packages-ctl.sh").toString().replace("file://", "")
     readonly property string timerMgmtScript: Qt.resolvedUrl("../commandcenter/scripts/timer-mgmt.sh").toString().replace("file://", "")
@@ -51,9 +51,9 @@ Singleton {
     property var browseStack: []
     // Rows that open a generated list (no browseStack push): they drill down
     // (›, rule 2) and the open list names itself in the search field (rule 3).
-    readonly property var listActionTypes: ["keybinds", "ollama_models", "ollama_models_list", "packages_list"]
+    readonly property var listActionTypes: ["keybinds", "llama_models", "llama_models_list", "packages_list"]
     property string listLabel: ""
-    readonly property bool inGeneratedList: showingKeybinds || ollamaListMode !== "" || packagesListMode !== ""
+    readonly property bool inGeneratedList: showingKeybinds || llamaListMode !== "" || packagesListMode !== ""
     property var registry: []
     property var settingsRegistry: []
     property var entryIndex: ({})
@@ -64,7 +64,7 @@ Singleton {
     property bool showingKeybinds: false
     property bool registryLoaded: false
     property string powerProfile: "balanced"
-    property string ollamaServiceStatus: ""
+    property string llamaServiceStatus: ""
     property string openWebuiStatus: ""
     property var cycleState: ({})
     property string packagesListMode: ""
@@ -72,11 +72,11 @@ Singleton {
     property string packageManager: ""
     property string pendingPackageName: ""
     property var packageRows: []
-    property string ollamaListMode: ""
-    property string ollamaListFilter: ""
-    property string ollamaListOp: ""
-    property string pendingOllamaModel: ""
-    property var ollamaModelRows: []
+    property string llamaListMode: ""
+    property string llamaListFilter: ""
+    property string llamaListOp: ""
+    property string pendingLlamaModel: ""
+    property var llamaModelRows: []
 
     readonly property int overlayWidth: 640
     readonly property int topMargin: 80
@@ -113,10 +113,11 @@ Singleton {
         p.running = true;
     }
 
-    function runOllamaServiceAction(op) {
-        ollamaServiceProc.op = op || "";
-        ollamaServiceProc.running = false;
-        ollamaServiceProc.running = true;
+    function runLlamaServiceAction(op, arg) {
+        llamaServiceProc.op = op || "";
+        llamaServiceProc.arg = arg || "";
+        llamaServiceProc.running = false;
+        llamaServiceProc.running = true;
     }
 
     function runOpenWebuiServiceAction(op) {
@@ -132,8 +133,8 @@ Singleton {
             return ["kitty", "--hold", "cloudyy-update"];
         if (path === "_system_info")
             return ["kitty", "-e", "sh", "-c", "fastfetch 2>/dev/null || neofetch 2>/dev/null || echo 'No system info tool'; read -p 'Press Enter...'"];
-        if (path === "_ollama_pull_custom")
-            return ["bash", ollamaMgmtScript, "pull-custom"];
+        if (path === "_llama_pull_custom")
+            return ["bash", llamaMgmtScript, "pull-custom"];
         if (path === "_timer_create_custom")
             return ["bash", timerMgmtScript, "create-custom"];
         if (path === "_timer_stopwatch_start")
@@ -236,6 +237,13 @@ Singleton {
         return "";
     }
 
+    function fontFamilyForEntry(entry) {
+        const action = entry.action || {};
+        if (action.type === "font" && typeof action.family === "string")
+            return action.family;
+        return "";
+    }
+
     function cycleIntervalLabel(secs) {
         const map = { 300: "5 min", 600: "10 min", 900: "15 min", 1800: "30 min",
             3600: "1 hour", 7200: "2 hours", 14400: "4 hours" };
@@ -268,8 +276,8 @@ Singleton {
             const names = { "performance": "Performance", "balanced": "Balanced", "power-saver": "Power Saver" };
             return names[powerProfile] || powerProfile;
         }
-        if (id === "ai.service" && ollamaServiceStatus)
-            return ollamaServiceStatus === "running" ? "Running" : "Stopped";
+        if (id === "ai.run" && llamaServiceStatus)
+            return llamaServiceStatus === "stopped" ? "" : llamaServiceStatus;
         if (id === "ai.chat" && openWebuiStatus)
             return "Open WebUI " + (openWebuiStatus === "running" ? "Running" : "Stopped");
         return "";
@@ -283,7 +291,9 @@ Singleton {
             || (hasChildren && action.type !== "exec" && action.type !== "applibrary" && action.type !== "apps" && action.type !== "powermenu");
         const parent = entry.parent ? entryById(entry.parent) : null;
         const profileKey = profileForEntryId(entry.id);
-        const isActive = profileKey.length > 0 && powerProfile === profileKey;
+        const fontFamily = fontFamilyForEntry(entry);
+        const fontActive = fontFamily.length > 0 && fontFamily === Theme.fontFamily;
+        const isActive = (profileKey.length > 0 && powerProfile === profileKey) || fontActive;
         return {
             type: "command",
             id: entry.id,
@@ -294,7 +304,9 @@ Singleton {
             state: isActive ? "Active" : entryState(entry),
             entry: entry,
             navigable: navigable,
-            isActive: isActive
+            isActive: isActive,
+            // Preview face for Appearance › Fonts rows.
+            fontFamily: fontFamily
         };
     }
 
@@ -457,13 +469,13 @@ Singleton {
         return false;
     }
 
-    function isInOllamaServiceMenu() {
+    function isInLlamaServiceMenu() {
         const parentId = currentParentId();
-        if (parentId === "ai" || parentId === "ai.service")
+        if (parentId === "ai")
             return true;
         for (let i = 0; i < browseStack.length; i++) {
             const id = browseStack[i];
-            if (id === "ai" || id === "ai.service")
+            if (id === "ai")
                 return true;
         }
         return false;
@@ -667,11 +679,11 @@ Singleton {
         packageRows = [];
         pendingPackageName = "";
         packageManager = "";
-        ollamaListMode = "";
-        ollamaListFilter = "";
-        ollamaListOp = "";
-        pendingOllamaModel = "";
-        ollamaModelRows = [];
+        llamaListMode = "";
+        llamaListFilter = "";
+        llamaListOp = "";
+        pendingLlamaModel = "";
+        llamaModelRows = [];
         activeCategory = "";
         clipboardRows = [];
     }
@@ -718,21 +730,21 @@ Singleton {
             requestFocus();
             return true;
         }
-        if (ollamaListMode === "confirm") {
-            ollamaListMode = ollamaListOp;
-            pendingOllamaModel = "";
+        if (llamaListMode === "confirm") {
+            llamaListMode = llamaListOp;
+            pendingLlamaModel = "";
             query = "";
-            filterOllamaModelRows();
+            filterLlamaModelRows();
             selectedIndex = -1;
             requestFocus();
             return true;
         }
-        if (ollamaListMode) {
-            ollamaListMode = "";
-            ollamaListFilter = "";
-            ollamaListOp = "";
-            ollamaModelRows = [];
-            pendingOllamaModel = "";
+        if (llamaListMode) {
+            llamaListMode = "";
+            llamaListFilter = "";
+            llamaListOp = "";
+            llamaModelRows = [];
+            pendingLlamaModel = "";
             query = "";
             selectedIndex = -1;
             refreshDisplay();
@@ -775,8 +787,8 @@ Singleton {
             selectedIndex = results.length > 0 ? Math.max(0, selectedIndex) : -1;
             return;
         }
-        if (ollamaListMode && ollamaListMode !== "confirm") {
-            filterOllamaModelRows();
+        if (llamaListMode && llamaListMode !== "confirm") {
+            filterLlamaModelRows();
             return;
         }
         if (packagesListMode && packagesListMode !== "confirm") {
@@ -869,13 +881,13 @@ Singleton {
         } else if (r.type === "emoji") {
             launch(["wl-copy", r.char]);
             close();
-        } else if (r.type === "ollama_model") {
-            if (ollamaListMode === "delete") {
-                pendingOllamaModel = r.name;
-                ollamaListMode = "confirm";
+        } else if (r.type === "llama_model") {
+            if (llamaListMode === "delete") {
+                pendingLlamaModel = r.name;
+                llamaListMode = "confirm";
                 results = [
                     {
-                        type: "ollama_action",
+                        type: "llama_action",
                         action: "confirm_delete",
                         label: "Confirm Deletion",
                         name: r.name,
@@ -883,7 +895,7 @@ Singleton {
                         subtitle: r.name
                     },
                     {
-                        type: "ollama_action",
+                        type: "llama_action",
                         action: "cancel",
                         label: "Cancel",
                         icon: "󰘐",
@@ -891,32 +903,29 @@ Singleton {
                     }
                 ];
                 selectedIndex = 0;
-            } else if (ollamaListMode === "stop") {
-                ollamaMgmtProc.command = ["bash", ollamaMgmtScript, "stop", r.name];
-                ollamaMgmtProc.running = false;
-                ollamaMgmtProc.running = true;
-            } else if (ollamaListMode === "info") {
-                launch(["bash", ollamaMgmtScript, "info", r.name]);
+            } else if (llamaListMode === "info") {
+                launch(["bash", llamaMgmtScript, "info", r.name]);
                 close();
             } else {
-                launch(["kitty", "--class", "ollama_chat", "--title", "ollama — " + r.name, "-e", "ollama", "run", r.name]);
+                // Models list: Enter loads the model (stopping whatever holds the GPU), or stops it if it is the one running.
+                runLlamaServiceAction(r.running ? "stop" : "switch", r.name);
                 close();
             }
-        } else if (r.type === "ollama_action") {
+        } else if (r.type === "llama_action") {
             if (r.action === "confirm_delete") {
-                const model = r.name || pendingOllamaModel;
-                launch(["bash", ollamaMgmtScript, "remove", model]);
-                ollamaListMode = "";
-                ollamaListFilter = "";
-                ollamaListOp = "";
-                ollamaModelRows = [];
-                pendingOllamaModel = "";
+                const model = r.name || pendingLlamaModel;
+                launch(["bash", llamaMgmtScript, "remove", model]);
+                llamaListMode = "";
+                llamaListFilter = "";
+                llamaListOp = "";
+                llamaModelRows = [];
+                pendingLlamaModel = "";
                 close();
             } else {
-                ollamaListMode = ollamaListOp;
-                pendingOllamaModel = "";
+                llamaListMode = llamaListOp;
+                pendingLlamaModel = "";
                 query = "";
-                filterOllamaModelRows();
+                filterLlamaModelRows();
                 selectedIndex = -1;
             }
         } else if (r.type === "package") {
@@ -1007,6 +1016,28 @@ Singleton {
             PowerMenuService.openFromCommandCenter(mode, browseStack);
             return;
         }
+        if (action.type === "theme") {
+            // IPC avoids importing ThemePickerService (it already imports us).
+            launch(["qs", "ipc", "call", "themepicker", "open"]);
+            return;
+        }
+        if (action.type === "font") {
+            const family = action.family || "";
+            if (!family.length)
+                return;
+            // Optimistic Active marker; cloudyy-font persists + kitty, FileView confirms.
+            Theme.fontFamily = family;
+            reloadCommandResults();
+            const p = procProto.createObject(svc, { command: ["cloudyy-font", "set", family] });
+            p.runningChanged.connect(() => {
+                if (!p.running) {
+                    reloadCommandResults();
+                    p.destroy();
+                }
+            });
+            p.running = true;
+            return;
+        }
         if (action.type === "navigate" || (hasChildren && action.type !== "exec")) {
             browseInto(entry.id);
             return;
@@ -1021,21 +1052,21 @@ Singleton {
             loadKeybinds();
             return;
         }
-        if (action.type === "ollama_models") {
-            loadOllamaModels();
+        if (action.type === "llama_models") {
+            loadLlamaModels();
             return;
         }
-        if (action.type === "ollama_models_list") {
-            loadOllamaModelList(action.filter || "installed", action.op || "info");
+        if (action.type === "llama_models_list") {
+            loadLlamaModelList(action.filter || "installed", action.op || "info");
             return;
         }
-        if (action.type === "ollama_pull") {
-            launch(["bash", ollamaMgmtScript, "pull", action.model || ""]);
+        if (action.type === "llama_pull") {
+            launch(["bash", llamaMgmtScript, "pull", action.model || ""]);
             close();
             return;
         }
-        if (action.type === "ollama_service") {
-            runOllamaServiceAction(action.op || "");
+        if (action.type === "llama_service") {
+            runLlamaServiceAction(action.op || "");
             return;
         }
         if (action.type === "open_webui_service") {
@@ -1084,8 +1115,8 @@ Singleton {
         powerProfileProc.running = true;
     }
 
-    function loadOllamaServiceStatus() {
-        ollamaServiceStatusProc.running = true;
+    function loadLlamaServiceStatus() {
+        llamaServiceStatusProc.running = true;
     }
 
     function loadOpenWebuiStatus() {
@@ -1099,31 +1130,31 @@ Singleton {
         cycleStateProc.running = true;
     }
 
-    function loadOllamaModels() {
-        ollamaListMode = "";
-        ollamaListFilter = "";
-        ollamaListOp = "";
-        ollamaModelsProc.running = false;
-        ollamaModelsProc.running = true;
+    function loadLlamaModels() {
+        llamaListMode = "";
+        llamaListFilter = "";
+        llamaListOp = "";
+        llamaModelsProc.running = false;
+        llamaModelsProc.running = true;
     }
 
-    function loadOllamaModelList(filter, op) {
-        ollamaListMode = op || "info";
-        ollamaListFilter = filter || "installed";
-        ollamaListOp = op || "info";
-        ollamaModelRows = [];
-        ollamaModelsListProc.filter = ollamaListFilter;
-        ollamaModelsListProc.running = false;
-        ollamaModelsListProc.running = true;
+    function loadLlamaModelList(filter, op) {
+        llamaListMode = op || "info";
+        llamaListFilter = filter || "installed";
+        llamaListOp = op || "info";
+        llamaModelRows = [];
+        llamaModelsListProc.filter = llamaListFilter;
+        llamaModelsListProc.running = false;
+        llamaModelsListProc.running = true;
     }
 
-    function ollamaModelRowsToResults(rows) {
+    function llamaModelRowsToResults(rows) {
         let subtitle = "Model info";
         let icon = "󰋼";
-        if (ollamaListOp === "stop") {
+        if (llamaListOp === "stop") {
             subtitle = "Stop loaded model";
             icon = "󰓩";
-        } else if (ollamaListOp === "delete") {
+        } else if (llamaListOp === "delete") {
             subtitle = "Permanently remove model";
             icon = "󰆴";
         }
@@ -1131,7 +1162,7 @@ Singleton {
         for (let i = 0; i < rows.length; i++) {
             const r = rows[i];
             out.push({
-                type: "ollama_model",
+                type: "llama_model",
                 name: r.name,
                 label: r.name,
                 icon: icon,
@@ -1141,25 +1172,25 @@ Singleton {
         return out;
     }
 
-    function filterOllamaModelRows() {
+    function filterLlamaModelRows() {
         const q = normalizeText(query);
-        let rows = ollamaModelRows;
+        let rows = llamaModelRows;
         if (q.length > 0) {
             rows = [];
-            for (let i = 0; i < ollamaModelRows.length; i++) {
-                if (normalizeText(ollamaModelRows[i].name).indexOf(q) >= 0)
-                    rows.push(ollamaModelRows[i]);
+            for (let i = 0; i < llamaModelRows.length; i++) {
+                if (normalizeText(llamaModelRows[i].name).indexOf(q) >= 0)
+                    rows.push(llamaModelRows[i]);
             }
         }
-        results = ollamaModelRowsToResults(rows);
+        results = llamaModelRowsToResults(rows);
         if (results.length === 0) {
             let label = "No models installed";
-            if (ollamaListFilter === "running")
+            if (llamaListFilter === "running")
                 label = "No models are currently loaded";
             results = [{
                 type: "command",
                 label: label,
-                subtitle: ollamaListFilter === "running" ? "Nothing to stop" : "Use Pull / Download Model",
+                subtitle: llamaListFilter === "running" ? "Nothing to stop" : "Use Pull / Download Model",
                 icon: "󰚩",
                 entry: null
             }];
@@ -1241,8 +1272,8 @@ Singleton {
 
     function refreshDynamicState() {
         loadPowerProfile();
-        if (isInOllamaServiceMenu())
-            loadOllamaServiceStatus();
+        if (isInLlamaServiceMenu())
+            loadLlamaServiceStatus();
         if (isInAiChatMenu())
             loadOpenWebuiStatus();
         if (isInCycleMenu())
@@ -1280,25 +1311,26 @@ Singleton {
     }
 
     Process {
-        id: ollamaServiceStatusProc
+        id: llamaServiceStatusProc
         running: false
-        command: ["bash", svc.ollamaServiceScript, "status"]
+        command: ["bash", svc.llamaServiceScript, "status"]
         stdout: SplitParser {
             onRead: line => {
                 const v = line.trim();
                 if (v.length > 0)
-                    svc.ollamaServiceStatus = v;
-                if (svc.visible && svc.isInOllamaServiceMenu())
+                    svc.llamaServiceStatus = v;
+                if (svc.visible && svc.isInLlamaServiceMenu())
                     svc.reloadCommandResults();
             }
         }
     }
 
     Process {
-        id: ollamaServiceProc
+        id: llamaServiceProc
         property string op: ""
+        property string arg: ""
         running: false
-        command: ["bash", svc.ollamaServiceScript, op]
+        command: arg ? ["bash", svc.llamaServiceScript, op, arg] : ["bash", svc.llamaServiceScript, op]
         stdout: SplitParser {
             onRead: line => {
                 if (line.trim() === "TERMINAL")
@@ -1307,7 +1339,7 @@ Singleton {
         }
         onRunningChanged: {
             if (!running && svc.visible && op !== "show-status")
-                svc.loadOllamaServiceStatus();
+                svc.loadLlamaServiceStatus();
         }
     }
 
@@ -1399,13 +1431,13 @@ Singleton {
     }
 
     Process {
-        id: ollamaModelsProc
+        id: llamaModelsProc
         running: false
-        command: ["bash", svc.ollamaModelsScript]
+        command: ["bash", svc.llamaServiceScript, "list"]
         stdout: StdioCollector {
-            id: ollamaModelsCollector
+            id: llamaModelsCollector
             onStreamFinished: {
-                const lines = ollamaModelsCollector.text.split("\n");
+                const lines = llamaModelsCollector.text.split("\n");
                 const rows = [];
                 for (let i = 0; i < lines.length; i++) {
                     const text = lines[i].trim();
@@ -1414,24 +1446,24 @@ Singleton {
                     try {
                         rows.push(JSON.parse(text));
                     } catch (e) {
-                        console.warn("spotlight: bad ollama model json", text);
+                        console.warn("spotlight: bad llama model json", text);
                     }
                 }
                 if (rows.length === 0) {
                     svc.results = [{
                             type: "command",
-                            label: "No models installed",
-                            subtitle: "Use Model Management to pull a model",
+                            label: "No models (add ~/models/<name>/run.sh)",
                             icon: "󰚩",
                             entry: null
                         }];
                 } else {
                     svc.results = rows.map(m => ({
-                            type: "ollama_model",
+                            type: "llama_model",
                             name: m.name,
-                            label: m.name,
+                            label: m.label || m.name,
                             icon: "󰚩",
-                            subtitle: "ollama run"
+                            state: m.state || "",
+                            running: m.running === true
                         }));
                 }
                 svc.selectedIndex = 0;
@@ -1440,14 +1472,14 @@ Singleton {
     }
 
     Process {
-        id: ollamaModelsListProc
+        id: llamaModelsListProc
         property string filter: "installed"
         running: false
-        command: ["bash", svc.ollamaMgmtScript, filter === "running" ? "list-running" : "list-installed"]
+        command: ["bash", svc.llamaMgmtScript, filter === "running" ? "list-running" : "list-installed"]
         stdout: StdioCollector {
-            id: ollamaModelsListCollector
+            id: llamaModelsListCollector
             onStreamFinished: {
-                const lines = ollamaModelsListCollector.text.split("\n");
+                const lines = llamaModelsListCollector.text.split("\n");
                 const rows = [];
                 for (let i = 0; i < lines.length; i++) {
                     const text = lines[i].trim();
@@ -1456,11 +1488,11 @@ Singleton {
                     try {
                         rows.push(JSON.parse(text));
                     } catch (e) {
-                        console.warn("spotlight: bad ollama mgmt json", text);
+                        console.warn("spotlight: bad llama mgmt json", text);
                     }
                 }
-                svc.ollamaModelRows = rows;
-                svc.filterOllamaModelRows();
+                svc.llamaModelRows = rows;
+                svc.filterLlamaModelRows();
             }
         }
     }
@@ -1550,11 +1582,11 @@ Singleton {
     }
 
     Process {
-        id: ollamaMgmtProc
+        id: llamaMgmtProc
         running: false
         onRunningChanged: {
-            if (!running && svc.ollamaListMode === "stop" && svc.ollamaListFilter === "running")
-                svc.loadOllamaModelList("running", "stop");
+            if (!running && svc.llamaListMode === "stop" && svc.llamaListFilter === "running")
+                svc.loadLlamaModelList("running", "stop");
         }
     }
 
@@ -1697,9 +1729,9 @@ Singleton {
             return;
         if (query.trim().length > 0)
             showingKeybinds = false;
-        if (ollamaListMode) {
-            if (ollamaListMode !== "confirm")
-                filterOllamaModelRows();
+        if (llamaListMode) {
+            if (llamaListMode !== "confirm")
+                filterLlamaModelRows();
             return;
         }
         if (packagesListMode) {

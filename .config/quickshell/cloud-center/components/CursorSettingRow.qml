@@ -127,7 +127,7 @@ RowBase {
                     verticalAlignment: TextInput.AlignVCenter
                     horizontalAlignment: TextInput.AlignHCenter
                     renderType: TextInput.NativeRendering
-                    font { family: "JetBrainsMono Nerd Font"; pixelSize: 10
+                    font { family: Theme.fontFamily; pixelSize: 10
                            hintingPreference: Font.PreferVerticalHinting }
                     validator: DoubleValidator {
                         bottom: Number(settingRow.setting.minimum ?? 0)

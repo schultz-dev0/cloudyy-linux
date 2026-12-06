@@ -298,14 +298,14 @@ Flickable {
                     text: audioPage.page.title
                     color: Theme.text
                     renderType: Text.NativeRendering
-                    font { family: "JetBrainsMono Nerd Font"; pixelSize: 20; weight: Font.Bold
+                    font { family: Theme.fontFamily; pixelSize: 20; weight: Font.Bold
                            hintingPreference: Font.PreferVerticalHinting }
                 }
                 Text {
                     text: outputCount + " outputs · " + inputCount + " inputs · " + streamCount + " applications"
                     color: Theme.textMuted
                     renderType: Text.NativeRendering
-                    font { family: "JetBrainsMono Nerd Font"; pixelSize: 10
+                    font { family: Theme.fontFamily; pixelSize: 10
                            hintingPreference: Font.PreferVerticalHinting }
                 }
             }
@@ -336,7 +336,7 @@ Flickable {
                     color: Theme.text
                     renderType: Text.NativeRendering
                     font {
-                        family: "JetBrainsMono Nerd Font"
+                        family: Theme.fontFamily
                         pixelSize: 12
                         hintingPreference: Font.PreferVerticalHinting
                     }
@@ -393,7 +393,7 @@ Flickable {
                     wrapMode: Text.WordWrap
                     color: audioPage.initialRetryAvailable ? Theme.error : Theme.textMuted
                     renderType: Text.NativeRendering
-                    font { family: "JetBrainsMono Nerd Font"; pixelSize: 11
+                    font { family: Theme.fontFamily; pixelSize: 11
                            hintingPreference: Font.PreferVerticalHinting }
                 }
                 CloudButton {
@@ -420,7 +420,7 @@ Flickable {
                 text: "Applications"
                 color: Theme.text
                 renderType: Text.NativeRendering
-                font { family: "JetBrainsMono Nerd Font"; pixelSize: 13; weight: Font.Medium
+                font { family: Theme.fontFamily; pixelSize: 13; weight: Font.Medium
                        hintingPreference: Font.PreferVerticalHinting }
             }
 
@@ -448,7 +448,7 @@ Flickable {
                     text: "No active playback streams"
                     color: Theme.textMuted
                     renderType: Text.NativeRendering
-                    font { family: "JetBrainsMono Nerd Font"; pixelSize: 11
+                    font { family: Theme.fontFamily; pixelSize: 11
                            hintingPreference: Font.PreferVerticalHinting }
                 }
             }
@@ -466,7 +466,7 @@ Flickable {
                     text: "Hardware"
                     color: Theme.text
                     renderType: Text.NativeRendering
-                    font { family: "JetBrainsMono Nerd Font"; pixelSize: 13; weight: Font.Medium
+                    font { family: Theme.fontFamily; pixelSize: 13; weight: Font.Medium
                            hintingPreference: Font.PreferVerticalHinting }
                 }
                 Text {
@@ -474,7 +474,7 @@ Flickable {
                     text: audioPage.hardwareExpanded ? "▾" : "▸"
                     color: Theme.textMuted
                     renderType: Text.NativeRendering
-                    font { family: "JetBrainsMono Nerd Font"; pixelSize: 12
+                    font { family: Theme.fontFamily; pixelSize: 12
                            hintingPreference: Font.PreferVerticalHinting }
                 }
                 HoverHandler { cursorShape: Qt.PointingHandCursor }
@@ -510,7 +510,7 @@ Flickable {
                         text: "No audio cards found"
                         color: Theme.textMuted
                         renderType: Text.NativeRendering
-                        font { family: "JetBrainsMono Nerd Font"; pixelSize: 11
+                        font { family: Theme.fontFamily; pixelSize: 11
                                hintingPreference: Font.PreferVerticalHinting }
                     }
                 }
@@ -529,7 +529,7 @@ Flickable {
                     text: "Automatic Switching"
                     color: Theme.text
                     renderType: Text.NativeRendering
-                    font { family: "JetBrainsMono Nerd Font"; pixelSize: 13; weight: Font.Medium
+                    font { family: Theme.fontFamily; pixelSize: 13; weight: Font.Medium
                            hintingPreference: Font.PreferVerticalHinting }
                 }
                 Text {
@@ -537,7 +537,7 @@ Flickable {
                     text: audioPage.automationExpanded ? "▾" : "▸"
                     color: Theme.textMuted
                     renderType: Text.NativeRendering
-                    font { family: "JetBrainsMono Nerd Font"; pixelSize: 12
+                    font { family: Theme.fontFamily; pixelSize: 12
                            hintingPreference: Font.PreferVerticalHinting }
                 }
                 HoverHandler { cursorShape: Qt.PointingHandCursor }
@@ -564,7 +564,7 @@ Flickable {
             wrapMode: Text.WordWrap
             color: audioPage.snapshot.stale === true ? Theme.error : Theme.textMuted
             renderType: Text.NativeRendering
-            font { family: "JetBrainsMono Nerd Font"; pixelSize: 10
+            font { family: Theme.fontFamily; pixelSize: 10
                    hintingPreference: Font.PreferVerticalHinting }
             leftPadding: 4
         }

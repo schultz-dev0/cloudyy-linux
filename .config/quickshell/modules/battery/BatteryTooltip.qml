@@ -89,7 +89,7 @@ PopupWindow {
             Text {
                 text: "󰁹  " + Math.round(bat.percent) + "% · " + bat.statusLabel
                 color: Theme.text
-                font.family: "JetBrainsMono Nerd Font"
+                font.family: Theme.fontFamily
                 font.pixelSize: 12
                 font.weight: Font.Bold
                 Layout.fillWidth: true
@@ -98,7 +98,7 @@ PopupWindow {
             Text {
                 text: bat.rateEtaLabel
                 color: Theme.textMuted
-                font.family: "JetBrainsMono Nerd Font"
+                font.family: Theme.fontFamily
                 font.pixelSize: 11
                 Layout.fillWidth: true
             }

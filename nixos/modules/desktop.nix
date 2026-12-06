@@ -1,5 +1,14 @@
 { pkgs, ... }:
+let
+  env = import ../cloudyy-env.nix pkgs;
+in
 {
+  # Set through PAM, so Hyprland, its children and systemd user units see them too.
+  environment.sessionVariables = {
+    GI_TYPELIB_PATH = env.typelibPath;
+    QML_IMPORT_PATH = env.qmlPath;
+    GSETTINGS_SCHEMA_DIR = env.schemaPath;
+  };
   programs.hyprland.enable = true;
   programs.hyprland.withUWSM = true;
   programs.thunar.enable = true;
@@ -47,5 +56,5 @@
     xdotool vips openssl pciutils adw-gtk3 networkmanagerapplet
     wlogout hyprpicker wf-recorder swayosd yad mpv qt6Packages.qt6ct libsForQt5.qt5ct qt6Packages.qtstyleplugin-kvantum
     (python3.withPackages (ps: [ ps.pyyaml ps.pygobject3 ps.psutil ps.requests ps.pillow ]))
-  ];
+  ] ++ env.wrappers;
 }

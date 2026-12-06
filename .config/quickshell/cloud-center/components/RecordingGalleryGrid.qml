@@ -41,7 +41,7 @@ Item {
             text: actionButton.glyph
             color: actionButton.glyphColor
             renderType: Text.NativeRendering
-            font { family: "JetBrainsMono Nerd Font"; pixelSize: 11 }
+            font { family: Theme.fontFamily; pixelSize: 11 }
         }
         HoverHandler { id: buttonHover }
         TapHandler { onTapped: actionButton.activated(actionButton.action) }
@@ -126,7 +126,7 @@ Item {
                     text: tile.isVideo ? "\u{f0381}" : "\u{f02e9}"
                     color: Theme.textMuted
                     renderType: Text.NativeRendering
-                    font { family: "JetBrainsMono Nerd Font"; pixelSize: 26
+                    font { family: Theme.fontFamily; pixelSize: 26
                            hintingPreference: Font.PreferVerticalHinting }
                 }
 
@@ -140,7 +140,7 @@ Item {
                         text: "\u{f0381}"
                         color: "white"
                         renderType: Text.NativeRendering
-                        font { family: "JetBrainsMono Nerd Font"; pixelSize: 10 }
+                        font { family: Theme.fontFamily; pixelSize: 10 }
                     }
                 }
 
@@ -159,7 +159,7 @@ Item {
                         color: "white"
                         opacity: 0.85
                         renderType: Text.NativeRendering
-                        font { family: "JetBrainsMono Nerd Font"; pixelSize: 9
+                        font { family: Theme.fontFamily; pixelSize: 9
                                hintingPreference: Font.PreferVerticalHinting }
                     }
                 }
@@ -202,7 +202,7 @@ Item {
         text: "No screenshots or recordings yet"
         color: Theme.textMuted
         renderType: Text.NativeRendering
-        font { family: "JetBrainsMono Nerd Font"; pixelSize: 11
+        font { family: Theme.fontFamily; pixelSize: 11
                hintingPreference: Font.PreferVerticalHinting }
     }
 }

@@ -277,7 +277,7 @@ Item {
             visible: root.appList.length === 0
             text: "No open windows"
             color: Theme.textMuted
-            font.family: "JetBrainsMono Nerd Font"
+            font.family: Theme.fontFamily
             font.pixelSize: 13
             font.weight: Font.Medium
         }
@@ -336,7 +336,7 @@ Item {
                 return `${root.selectedInstanceIndex + 1}/${wins.length} — ${label}`;
             }
             color: Theme.text
-            font.family: "JetBrainsMono Nerd Font"
+            font.family: Theme.fontFamily
             font.pixelSize: 12
         }
     }

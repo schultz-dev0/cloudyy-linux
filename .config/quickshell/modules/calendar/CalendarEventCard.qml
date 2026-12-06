@@ -122,7 +122,7 @@ Item {
         Text {
             text: root.event ? (root.event.title || "Untitled") : ""
             color: Theme.islandOnSurface
-            font.family: "JetBrainsMono Nerd Font"
+            font.family: Theme.fontFamily
             font.pixelSize: 12
             font.weight: Font.Medium
             renderType: Text.NativeRendering
@@ -139,7 +139,7 @@ Item {
                 return e ? s + " – " + e : s
             }
             color: Theme.islandOnSurfaceVariant
-            font.family: "JetBrainsMono Nerd Font"
+            font.family: Theme.fontFamily
             font.pixelSize: 10
             renderType: Text.NativeRendering
         }
@@ -148,7 +148,7 @@ Item {
             visible: root.event && root.event.allDay
             text: "All day"
             color: Theme.islandOnSurfaceVariant
-            font.family: "JetBrainsMono Nerd Font"
+            font.family: Theme.fontFamily
             font.pixelSize: 10
             renderType: Text.NativeRendering
         }
@@ -157,7 +157,7 @@ Item {
             visible: root.event && !!root.event.description
             text: root.event ? (root.event.description || "") : ""
             color: Theme.islandOnSurfaceVariant
-            font.family: "JetBrainsMono Nerd Font"
+            font.family: Theme.fontFamily
             font.pixelSize: 10
             renderType: Text.NativeRendering
             elide: Text.ElideRight
@@ -212,14 +212,14 @@ Item {
                     Text {
                         text: "󰏫"
                         color: Theme.accent
-                        font.family: "JetBrainsMono Nerd Font"
+                        font.family: Theme.fontFamily
                         font.pixelSize: 13
                         renderType: Text.NativeRendering
                     }
                     Text {
                         text: "Edit"
                         color: Theme.islandOnSurface
-                        font.family: "JetBrainsMono Nerd Font"
+                        font.family: Theme.fontFamily
                         font.pixelSize: 12
                         renderType: Text.NativeRendering
                     }
@@ -252,14 +252,14 @@ Item {
                     Text {
                         text: "󰩺"
                         color: Theme.error
-                        font.family: "JetBrainsMono Nerd Font"
+                        font.family: Theme.fontFamily
                         font.pixelSize: 13
                         renderType: Text.NativeRendering
                     }
                     Text {
                         text: "Delete"
                         color: Theme.error
-                        font.family: "JetBrainsMono Nerd Font"
+                        font.family: Theme.fontFamily
                         font.pixelSize: 12
                         renderType: Text.NativeRendering
                     }

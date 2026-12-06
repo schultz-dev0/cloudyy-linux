@@ -54,7 +54,7 @@ CloudDialog {
                 text: "Username"
                 color: Theme.textMuted
                 renderType: Text.NativeRendering
-                font { family: "JetBrainsMono Nerd Font"; pixelSize: 10
+                font { family: Theme.fontFamily; pixelSize: 10
                        hintingPreference: Font.PreferVerticalHinting }
             }
             CloudTextField {
@@ -74,7 +74,7 @@ CloudDialog {
                 text: "Password"
                 color: Theme.textMuted
                 renderType: Text.NativeRendering
-                font { family: "JetBrainsMono Nerd Font"; pixelSize: 10
+                font { family: Theme.fontFamily; pixelSize: 10
                        hintingPreference: Font.PreferVerticalHinting }
             }
             Item {
@@ -104,7 +104,7 @@ CloudDialog {
                         verticalAlignment: TextInput.AlignVCenter
                         color: Theme.text
                         renderType: TextInput.NativeRendering
-                        font { family: "JetBrainsMono Nerd Font"; pixelSize: 11
+                        font { family: Theme.fontFamily; pixelSize: 11
                                hintingPreference: Font.PreferVerticalHinting }
                         onTextEdited: dialog.password = text
                         onAccepted: {
@@ -132,7 +132,7 @@ CloudDialog {
                             text: dialog.showPassword ? "󰈉" : "󰈈"
                             color: Theme.textMuted
                             renderType: Text.NativeRendering
-                            font { family: "JetBrainsMono Nerd Font"; pixelSize: 12
+                            font { family: Theme.fontFamily; pixelSize: 12
                                    hintingPreference: Font.PreferVerticalHinting }
                         }
                         HoverHandler { id: revealHover }

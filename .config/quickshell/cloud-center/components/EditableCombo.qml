@@ -82,7 +82,7 @@ Item {
                 clip: true
                 renderType: Text.NativeRendering
                 font {
-                    family: "JetBrainsMono Nerd Font"
+                    family: Theme.fontFamily
                     pixelSize: 10
                     hintingPreference: Font.PreferVerticalHinting
                 }
@@ -133,7 +133,7 @@ Item {
                 text: popup.opened ? "⌃" : "⌄"
                 color: popup.opened ? combo.accentColor : combo.mutedColor
                 renderType: Text.NativeRendering
-                font { family: "JetBrainsMono Nerd Font"; pixelSize: 13 }
+                font { family: Theme.fontFamily; pixelSize: 13 }
             }
             HoverHandler { id: disclosureHover }
             TapHandler { onTapped: popup.opened ? popup.close() : combo.open() }
@@ -199,7 +199,7 @@ Item {
                         color: String(optionDelegate.modelData) === combo.value
                             ? combo.accentColor : combo.textColor
                         renderType: Text.NativeRendering
-                        font { family: "JetBrainsMono Nerd Font"; pixelSize: 10 }
+                        font { family: Theme.fontFamily; pixelSize: 10 }
                     }
                     Text {
                         anchors { right: parent.right; rightMargin: 9; verticalCenter: parent.verticalCenter }
@@ -207,7 +207,7 @@ Item {
                         text: "✓"
                         color: combo.accentColor
                         renderType: Text.NativeRendering
-                        font { family: "JetBrainsMono Nerd Font"; pixelSize: 10 }
+                        font { family: Theme.fontFamily; pixelSize: 10 }
                     }
                     HoverHandler { id: optionHover }
                     TapHandler {
@@ -238,7 +238,7 @@ Item {
                     text: combo.popupHint
                     color: combo.mutedColor
                     renderType: Text.NativeRendering
-                    font { family: "JetBrainsMono Nerd Font"; pixelSize: 8 }
+                    font { family: Theme.fontFamily; pixelSize: 8 }
                 }
             }
         }

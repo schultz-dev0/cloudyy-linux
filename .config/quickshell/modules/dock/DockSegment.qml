@@ -88,7 +88,7 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
         text: root.shown
         color: root.fg
-        font.family: "JetBrainsMono Nerd Font"
+        font.family: Theme.fontFamily
         font.pixelSize: 12
         font.weight: root.focused || root.selected ? Font.Bold : Font.Normal
     }

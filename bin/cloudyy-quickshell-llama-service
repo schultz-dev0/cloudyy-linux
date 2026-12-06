@@ -1,154 +1,184 @@
 #!/usr/bin/env bash
-# cloudyy:summary=Manage the local Ollama service
-# cloudyy:args=[menu|status]
+# cloudyy:summary=Switch, stop and inspect the local AI models (launchers like llama.cpp/ComfyUI, and Strata)
+# cloudyy:args=[list|status|switch NAME|stop|show-status]
 # cloudyy:hidden=true
-# Ollama service control for Command Center (ported from rofi/ai.sh).
+# Local model manager for Command Center. A model is either:
+#   - a launcher: ~/models/<name>/run.sh, run as the transient user unit cloudyy-llm. It must cd into its own dir
+#     (that is how a running one is recognised) and pass `--port N` (where readiness is checked, default 8081).
+#     <name> may be a symlink to an app dir, e.g. ~/models/comfyui -> ~/ComfyUI.
+#   - a Strata saved profile: ~/.config/strata/profiles/<name>.json (serves on 8080), run by `strata runtime`
+# They share one 16 GB GPU, so `switch` stops whatever is running before starting the new one.
 set -uo pipefail
 
-readonly OLLAMA_SERVICE_NAME="ollama.service"
+models_dir="${LLAMA_MODELS_DIR:-$HOME/models}"
+strata_profiles="$HOME/.config/strata/profiles"
+readonly UNIT="cloudyy-llm"
+# Older ways a llama-server got started; stopped too so `stop` really frees the GPU.
+readonly LEGACY_UNITS=(fable-cold.service llama-server.service)
 
-ollama_is_running() {
-  systemctl --user is-active --quiet ollama.service 2>/dev/null ||
-    systemctl is-active --quiet ollama.service 2>/dev/null ||
-    pgrep -x ollama &>/dev/null
-}
+notify() { notify-send "Local AI" "$1" -u "${2:-normal}" -t 4000 2>/dev/null || true; }
 
-ollama_user_service_exists() {
-  systemctl --user cat "$OLLAMA_SERVICE_NAME" >/dev/null 2>&1
-}
-
-ollama_system_service_exists() {
-  systemctl cat "$OLLAMA_SERVICE_NAME" >/dev/null 2>&1
-}
-
-ollama_service_scope() {
-  if ollama_system_service_exists; then
-    echo "system"
-  elif ollama_user_service_exists; then
-    echo "user"
-  else
-    echo "none"
-  fi
-}
-
-ollama_wait_until_ready() {
-  local _
-  for _ in {1..10}; do
-    ollama_is_running && return 0
-    sleep 0.3
+launcher_names() {
+  local f
+  for f in "$models_dir"/*/run.sh; do
+    [[ -x "$f" ]] && basename "$(dirname "$f")"
   done
+}
+
+strata_names() {
+  local f
+  for f in "$strata_profiles"/*.json; do
+    [[ -f "$f" ]] && basename "$f" .json
+  done
+}
+
+is_strata() { [[ -n "$1" && "$1" != */* && -f "$strata_profiles/$1.json" ]]; }
+is_launcher() { [[ -n "$1" && "$1" != */* && -x "$models_dir/$1/run.sh" ]]; }
+
+strata_running() {
+  command -v strata >/dev/null || return 1
+  strata runtime status --profile "$1" --json 2>/dev/null | jq -e '.state == "running"' >/dev/null
+}
+
+# "PID NAME" for every server process a launcher left running, whoever started it. run.sh cds into its dir and
+# the old fable unit passes a model path inside it, so cwd or the command line gives it away. Only server process
+# names are checked: matching a command line pattern (e.g. "ComfyUI") would also match the shell running pgrep.
+launcher_pids() {
+  local pid comm cwd args name found
+  for pid in $(pgrep -u "$USER" -x 'llama-server|python3?(\.[0-9]+)?'); do
+    cwd=$(readlink "/proc/$pid/cwd" 2>/dev/null) || continue
+    args=$(tr '\0' ' ' <"/proc/$pid/cmdline" 2>/dev/null)
+    found=""
+    for name in $(launcher_names); do
+      if [[ "$cwd" == "$(realpath "$models_dir/$name")" || "$args" == *"$models_dir/$name/"* ]]; then
+        found="$name"
+        break
+      fi
+    done
+    comm=$(cat "/proc/$pid/comm" 2>/dev/null)
+    # A llama-server that is not one of ours still holds the GPU and port 8081.
+    [[ -z "$found" && "$comm" == llama-server ]] && found="llama-server"
+    [[ -n "$found" ]] && echo "$pid $found"
+  done
+}
+
+# Every model currently running, one name per line.
+running_models() {
+  local name
+  launcher_pids | awk '{ print $2 }' | sort -u
+  for name in $(strata_names); do
+    strata_running "$name" && echo "$name"
+  done
+}
+
+vram_used() {
+  nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits 2>/dev/null |
+    awk 'NR==1 { printf "%.1f GB", $1 / 1024 }'
+}
+
+list() {
+  local running vram name label state
+  running=$(running_models)
+  vram=$(vram_used)
+  for name in $(launcher_names) $(strata_names); do
+    label="$name"
+    is_strata "$name" && label="strata/$name"
+    state=""
+    grep -qxF "$name" <<<"$running" && state="Running${vram:+ · $vram}"
+    jq -cn --arg name "$name" --arg label "$label" --arg state "$state" \
+      '{type:"llama_model", name:$name, label:$label, state:$state, running:($state != "")}'
+  done
+}
+
+status() {
+  local running
+  running=$(running_models | head -1)
+  echo "${running:-stopped}"
+}
+
+stop_all() {
+  local name i pids
+  systemctl --user stop "$UNIT" "${LEGACY_UNITS[@]}" 2>/dev/null
+  for name in $(strata_names); do
+    strata_running "$name" && strata runtime stop --profile "$name" --quiet
+  done
+  # Anything started by hand (run.sh or ComfyUI from a terminal). Wait for it to exit so its VRAM is free
+  # before the next model loads.
+  pids=$(launcher_pids | awk '{ print $1 }')
+  [[ -n "$pids" ]] || return 0
+  # shellcheck disable=SC2086
+  kill $pids 2>/dev/null
+  for ((i = 0; i < 60; i++)); do
+    # shellcheck disable=SC2086
+    kill -0 $pids 2>/dev/null || return 0
+    sleep 0.5
+  done
+  # shellcheck disable=SC2086
+  kill -9 $pids 2>/dev/null
+}
+
+launcher_port() {
+  grep -oE -- '--port[ =]+[0-9]+' "$models_dir/$1/run.sh" | grep -oE '[0-9]+$' | head -1
+}
+
+wait_ready() {
+  local name="$1" i port url
+  port=$(launcher_port "$name")
+  url="http://127.0.0.1:${port:-8081}"
+  for ((i = 0; i < 600; i++)); do
+    # llama-server answers /health (503 while loading), ComfyUI answers /system_stats.
+    if curl -sf -m 2 "$url/health" >/dev/null || curl -sf -m 2 "$url/system_stats" >/dev/null; then
+      notify "$name is ready: $url"
+      return 0
+    fi
+    systemctl --user is-active --quiet "$UNIT" || break
+    sleep 1
+  done
+  notify "$name failed to start. See: journalctl --user -u $UNIT" critical
   return 1
 }
 
-start_ollama_direct() {
-  nohup ollama serve >/dev/null 2>&1 &
-  disown
-  ollama_wait_until_ready
-}
-
-ollama_service_action() {
-  local action="$1"
-
-  case "$(ollama_service_scope)" in
-  user)
-    systemctl --user "$action" "$OLLAMA_SERVICE_NAME" 2>/dev/null
-    ;;
-  system)
-    sudo -n systemctl "$action" "$OLLAMA_SERVICE_NAME" 2>/dev/null
-    ;;
-  *)
-    return 1
-    ;;
-  esac
-}
-
-run_service_action_in_terminal() {
-  local action="$1"
-  local title="$2"
-
-  kitty --hold --class "ollama_service" --title "${title}" \
-    -e sh -c "sudo systemctl '${action}' '${OLLAMA_SERVICE_NAME}'; rc=\$?; echo; if [ \$rc -eq 0 ]; then echo 'Done.'; else echo 'Command failed.'; fi; read -rp 'Press Enter to close'" &
-  disown
-}
-
-ollama_status_label() {
-  if ollama_is_running; then
-    echo "running"
+switch() {
+  local name="$1"
+  if is_launcher "$name"; then
+    stop_all
+    systemctl --user reset-failed "$UNIT" 2>/dev/null
+    systemd-run --user --quiet --collect --unit="$UNIT" --description="Local AI model: $name" \
+      --property=Restart=no "$models_dir/$name/run.sh" || { notify "Could not start $name." critical; return 1; }
+    notify "Loading $name..."
+    wait_ready "$name"
+  elif is_strata "$name"; then
+    stop_all
+    notify "Loading $name (Strata)..."
+    if strata runtime start --profile "$name" --quiet; then
+      notify "$name is ready on port 8080."
+    else
+      notify "$name failed to start. Try: strata runtime start --profile $name" critical
+      return 1
+    fi
   else
-    echo "stopped"
+    echo "unknown model: $name" >&2
+    return 1
   fi
 }
 
-service_menu() {
-  local status choice
-  status=$(ollama_status_label)
-
-  choice=$(printf '%b' \
-    "▶ Start Service\n■ Stop Service\n Restart Service\n󰋼 Service Status" |
-    rofi -dmenu -i -p "Ollama Service (${status})") || exit 0
-
-  case "${choice}" in
-  *"Start Service")
-    if ollama_service_action start; then
-      notify-send "Ollama" "Service started." -t 2000
-      service_menu
-    elif [[ "$(ollama_service_scope)" == "system" ]]; then
-      run_service_action_in_terminal "start" "Ollama Service - Start"
-      exit 0
-    elif start_ollama_direct; then
-      notify-send "Ollama" "Daemon launched (fallback)." -t 2000
-      service_menu
-    else
-      notify-send "Ollama" "Failed to start daemon." -u critical
-      service_menu
-    fi
+case "${1:-status}" in
+  list) list ;;
+  status) status ;;
+  switch)
+    # Loading takes up to minutes: detach so Command Center returns at once; notifications report the result.
+    is_launcher "${2:-}" || is_strata "${2:-}" || { echo "unknown model: ${2:-}" >&2; exit 1; }
+    setsid "$0" _switch "$2" </dev/null >/dev/null 2>&1 &
     ;;
-  *"Stop Service")
-    if ollama_service_action stop; then
-      notify-send "Ollama" "Service stopped." -t 2000
-      service_menu
-    elif [[ "$(ollama_service_scope)" == "system" ]]; then
-      run_service_action_in_terminal "stop" "Ollama Service - Stop"
-      exit 0
-    else
-      pkill -x ollama 2>/dev/null || true
-      notify-send "Ollama" "Service stopped." -t 2000
-      service_menu
-    fi
-    ;;
-  *"Restart Service")
-    if ollama_service_action restart; then
-      notify-send "Ollama" "Service restarted." -t 2000
-      service_menu
-    elif [[ "$(ollama_service_scope)" == "system" ]]; then
-      run_service_action_in_terminal "restart" "Ollama Service - Restart"
-      exit 0
-    else
-      pkill -x ollama 2>/dev/null || true
-      if start_ollama_direct; then
-        notify-send "Ollama" "Service restarted." -t 2000
-      else
-        notify-send "Ollama" "Failed to restart daemon." -u critical
-      fi
-      service_menu
-    fi
-    ;;
-  *"Service Status")
-    kitty --hold -e sh -c \
-      "systemctl --user status '${OLLAMA_SERVICE_NAME}' 2>/dev/null || \
-                 systemctl status '${OLLAMA_SERVICE_NAME}' 2>/dev/null || \
-                 pgrep -a ollama || echo 'Ollama not found in process list'" &
+  _switch) switch "${2:-}" ;;
+  stop)
+    stop_all
+    notify "Local models stopped." ;;
+  show-status)
+    kitty --hold -e sh -c "echo 'Running:'; '$0' status; echo; nvidia-smi --query-gpu=memory.used,memory.total --format=csv; echo; journalctl --user -u $UNIT -n 40 --no-pager -o cat" &
     disown
-    ;;
-  esac
-}
-
-cmd="${1:-menu}"
-case "$cmd" in
-  menu) service_menu ;;
-  status) ollama_status_label ;;
+    echo TERMINAL ;;
   *)
-    echo "usage: ollama-service.sh [menu|status]" >&2
-    exit 1
-    ;;
+    echo "usage: cloudyy-quickshell-llama-service [list|status|switch NAME|stop|show-status]" >&2
+    exit 1 ;;
 esac

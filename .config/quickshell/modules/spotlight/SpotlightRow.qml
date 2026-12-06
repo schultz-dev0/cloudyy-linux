@@ -88,7 +88,7 @@ Item {
             visible: root.type !== "app" && !thumb.visible
             horizontalAlignment: Text.AlignHCenter
             verticalAlignment:   Text.AlignVCenter
-            font.family: "JetBrainsMono Nerd Font"
+            font.family: Theme.iconFontFamily
             font.pixelSize: 20
             color: Theme.textMuted
             text: {
@@ -112,7 +112,7 @@ Item {
         text: "›"
         color: Theme.textMuted
         opacity: 0.6
-        font.family: "JetBrainsMono Nerd Font"
+        font.family: Theme.fontFamily
         font.pixelSize: 13
     }
 
@@ -128,7 +128,7 @@ Item {
         visible: text !== ""
         text: root.rightText
         color: root.resultData.isActive ? Theme.accent : Theme.textMuted
-        font.family: "JetBrainsMono Nerd Font"
+        font.family: Theme.fontFamily
         font.pixelSize: 11
         elide: Text.ElideLeft
     }
@@ -149,7 +149,11 @@ Item {
                 return Theme.accent;
             return Theme.text;
         }
-        font.family: "JetBrainsMono Nerd Font"
+        // Font picker rows render each option in its own face; everything else
+        // follows the active Theme.fontFamily.
+        font.family: (root.resultData.fontFamily && root.resultData.fontFamily.length)
+            ? root.resultData.fontFamily
+            : Theme.fontFamily
         font.pixelSize: root.isInline ? 15 : 13
         font.weight: root.isInline ? Font.Medium : (root.resultData.isActive ? Font.DemiBold : Font.Normal)
         elide: Text.ElideRight

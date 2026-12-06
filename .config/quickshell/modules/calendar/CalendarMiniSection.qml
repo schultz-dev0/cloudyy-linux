@@ -41,7 +41,7 @@ Rectangle {
                 Text {
                     text: modelData.title || "Untitled"
                     color: Theme.text
-                    font.family: "JetBrainsMono Nerd Font"
+                    font.family: Theme.fontFamily
                     font.pixelSize: 11
                     elide: Text.ElideRight
                     Layout.fillWidth: true
@@ -55,7 +55,7 @@ Rectangle {
                         return time ? label + " " + time : label
                     }
                     color: Theme.textMuted
-                    font.family: "JetBrainsMono Nerd Font"
+                    font.family: Theme.fontFamily
                     font.pixelSize: 10
                 }
             }

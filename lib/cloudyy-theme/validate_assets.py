@@ -33,6 +33,7 @@ CSS_CONTRACTS = {
         ":root": "color-scheme --zen-primary-color --zen-colors-primary --zen-colors-secondary --zen-colors-tertiary --zen-colors-border --toolbarbutton-icon-fill --lwt-text-color --toolbar-field-color --tab-selected-textcolor --toolbar-field-focus-color --toolbar-color --newtab-text-primary-color --arrowpanel-color --arrowpanel-background --panel-text-color --panel-background-color --toolbar-field-text-color-focus --toolbar-field-background-color-focus --sidebar-text-color --lwt-sidebar-text-color --lwt-sidebar-background-color --toolbar-bgcolor --newtab-background-color --zen-themed-toolbar-bg --zen-main-browser-background --toolbox-bgcolor-inactive".split(),
         "#TabsToolbar,hbox#titlebar,#zen-appcontent-navbar-container": ["background-color"],
         ".urlbar-background,#zen-workspaces-button,.sidebar-placesTree": ["background-color"],
+        "menupopup,panel": ["--panel-background-color", "--panel-text-color"],
     },
 }
 

@@ -15,6 +15,6 @@ Rectangle {
 
     Text { id: label; anchors.centerIn: parent; text: toast.message
            color: Theme.text
-           font { family: "JetBrainsMono Nerd Font"; pixelSize: 12 } }
+           font { family: Theme.fontFamily; pixelSize: 12 } }
     Timer { id: hideTimer; interval: 2500; onTriggered: toast.opacity = 0 }
 }

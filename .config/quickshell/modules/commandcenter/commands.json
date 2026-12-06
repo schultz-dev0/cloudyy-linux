@@ -171,7 +171,7 @@
       "type": "navigate"
     }
   },
-  { 
+  {
     "id": "appearance.theme",
     "label": "Themes",
     "icon": "󰸉",
@@ -183,6 +183,92 @@
     "parent": "appearance",
     "action": {
       "type": "theme"
+    }
+  },
+  {
+    "id": "appearance.fonts",
+    "label": "Fonts",
+    "icon": "󰛖",
+    "keywords": [
+      "font",
+      "fonts",
+      "typeface",
+      "mono",
+      "typography"
+    ],
+    "parent": "appearance",
+    "action": {
+      "type": "navigate"
+    }
+  },
+  {
+    "id": "appearance.fonts.jetbrains",
+    "label": "JetBrains Mono",
+    "icon": "󰛖",
+    "keywords": [
+      "jetbrains",
+      "nerd"
+    ],
+    "parent": "appearance.fonts",
+    "action": {
+      "type": "font",
+      "family": "JetBrainsMono Nerd Font"
+    }
+  },
+  {
+    "id": "appearance.fonts.firacode",
+    "label": "Fira Code",
+    "icon": "󰛖",
+    "keywords": [
+      "fira",
+      "firacode"
+    ],
+    "parent": "appearance.fonts",
+    "action": {
+      "type": "font",
+      "family": "FiraCode Nerd Font"
+    }
+  },
+  {
+    "id": "appearance.fonts.cascadia",
+    "label": "Cascadia Mono",
+    "icon": "󰛖",
+    "keywords": [
+      "cascadia",
+      "caskaydia"
+    ],
+    "parent": "appearance.fonts",
+    "action": {
+      "type": "font",
+      "family": "CaskaydiaCove Nerd Font"
+    }
+  },
+  {
+    "id": "appearance.fonts.monocraft",
+    "label": "Monocraft",
+    "icon": "󰛖",
+    "keywords": [
+      "monocraft",
+      "minecraft"
+    ],
+    "parent": "appearance.fonts",
+    "action": {
+      "type": "font",
+      "family": "Monocraft"
+    }
+  },
+  {
+    "id": "appearance.fonts.berkeley",
+    "label": "Berkeley Mono",
+    "icon": "󰛖",
+    "keywords": [
+      "berkeley",
+      "tx-02"
+    ],
+    "parent": "appearance.fonts",
+    "action": {
+      "type": "font",
+      "family": "Berkeley Mono"
     }
   },
   {
@@ -495,7 +581,12 @@
     "action": {
       "type": "exec",
       "command": [
-        "qs", "ipc", "call", "record", "start", "region"
+        "qs",
+        "ipc",
+        "call",
+        "record",
+        "start",
+        "region"
       ]
     }
   },
@@ -507,7 +598,12 @@
     "action": {
       "type": "exec",
       "command": [
-        "qs", "ipc", "call", "record", "start", "monitor:active"
+        "qs",
+        "ipc",
+        "call",
+        "record",
+        "start",
+        "monitor:active"
       ]
     }
   },
@@ -519,7 +615,12 @@
     "action": {
       "type": "exec",
       "command": [
-        "qs", "ipc", "call", "record", "start", "monitor"
+        "qs",
+        "ipc",
+        "call",
+        "record",
+        "start",
+        "monitor"
       ]
     }
   },
@@ -578,7 +679,12 @@
     "action": {
       "type": "exec",
       "command": [
-        "cloudyy-timer", "create", "--label", "Timer", "--duration", "300"
+        "cloudyy-timer",
+        "create",
+        "--label",
+        "Timer",
+        "--duration",
+        "300"
       ]
     }
   },
@@ -590,7 +696,12 @@
     "action": {
       "type": "exec",
       "command": [
-        "cloudyy-timer", "create", "--label", "Timer", "--duration", "600"
+        "cloudyy-timer",
+        "create",
+        "--label",
+        "Timer",
+        "--duration",
+        "600"
       ]
     }
   },
@@ -602,7 +713,12 @@
     "action": {
       "type": "exec",
       "command": [
-        "cloudyy-timer", "create", "--label", "Timer", "--duration", "900"
+        "cloudyy-timer",
+        "create",
+        "--label",
+        "Timer",
+        "--duration",
+        "900"
       ]
     }
   },
@@ -614,7 +730,12 @@
     "action": {
       "type": "exec",
       "command": [
-        "cloudyy-timer", "create", "--label", "Timer", "--duration", "1500"
+        "cloudyy-timer",
+        "create",
+        "--label",
+        "Timer",
+        "--duration",
+        "1500"
       ]
     }
   },
@@ -626,7 +747,12 @@
     "action": {
       "type": "exec",
       "command": [
-        "cloudyy-timer", "create", "--label", "Timer", "--duration", "1800"
+        "cloudyy-timer",
+        "create",
+        "--label",
+        "Timer",
+        "--duration",
+        "1800"
       ]
     }
   },
@@ -638,7 +764,12 @@
     "action": {
       "type": "exec",
       "command": [
-        "cloudyy-timer", "create", "--label", "Timer", "--duration", "3600"
+        "cloudyy-timer",
+        "create",
+        "--label",
+        "Timer",
+        "--duration",
+        "3600"
       ]
     }
   },
@@ -795,8 +926,10 @@
     "icon": "󰚩",
     "keywords": [
       "ai",
-      "ollama",
-      "llm"
+      "llama",
+      "llm",
+      "strata",
+      "model"
     ],
     "parent": null,
     "action": {
@@ -805,16 +938,80 @@
   },
   {
     "id": "ai.run",
-    "label": "Run a Model",
+    "label": "Models",
     "icon": "󰚩",
     "keywords": [
-      "ollama",
-      "run",
-      "chat"
+      "llama",
+      "strata",
+      "model",
+      "switch",
+      "load",
+      "gigachat",
+      "gemma",
+      "fable",
+      "qwen",
+      "comfyui",
+      "image",
+      "pony"
     ],
     "parent": "ai",
     "action": {
-      "type": "ollama_models"
+      "type": "llama_models"
+    }
+  },
+  {
+    "id": "ai.stop",
+    "label": "Stop Local Model",
+    "icon": "■",
+    "keywords": [
+      "stop",
+      "kill",
+      "unload",
+      "llama",
+      "strata",
+      "vram"
+    ],
+    "parent": "ai",
+    "action": {
+      "type": "llama_service",
+      "op": "stop"
+    }
+  },
+  {
+    "id": "ai.logs",
+    "label": "Model Status & Logs",
+    "icon": "󰋼",
+    "keywords": [
+      "status",
+      "logs",
+      "llama",
+      "strata"
+    ],
+    "parent": "ai",
+    "action": {
+      "type": "llama_service",
+      "op": "show-status"
+    }
+  },
+  {
+    "id": "ai.comfyui",
+    "label": "Open ComfyUI",
+    "icon": "󰋩",
+    "keywords": [
+      "comfyui",
+      "comfy",
+      "image",
+      "pony",
+      "stable diffusion",
+      "sdxl"
+    ],
+    "parent": "ai",
+    "action": {
+      "type": "external",
+      "command": [
+        "xdg-open",
+        "http://127.0.0.1:8188/"
+      ]
     }
   },
   {
@@ -851,7 +1048,7 @@
     "keywords": [
       "pull",
       "download",
-      "ollama"
+      "llama"
     ],
     "parent": "ai.models",
     "action": {
@@ -860,122 +1057,102 @@
   },
   {
     "id": "ai.models.pull.llama32-3b",
-    "label": "llama3.2:3b — Meta, fast & lightweight",
+    "label": "llama-3.2-3b — Meta, fast & lightweight",
     "icon": "󰚩",
     "parent": "ai.models.pull",
     "action": {
-      "type": "ollama_pull",
-      "model": "llama3.2:3b"
+      "type": "llama_pull",
+      "model": "bartowski/Llama-3.2-3B-Instruct-GGUF:Q4_K_M"
     }
   },
   {
-    "id": "ai.models.pull.llama32-8b",
-    "label": "llama3.2:8b — Meta, well-rounded",
+    "id": "ai.models.pull.llama31-8b",
+    "label": "llama-3.1-8b — Meta, well-rounded",
     "icon": "󰚩",
     "parent": "ai.models.pull",
     "action": {
-      "type": "ollama_pull",
-      "model": "llama3.2:8b"
-    }
-  },
-  {
-    "id": "ai.models.pull.llama31-70b",
-    "label": "llama3.1:70b — Meta, large / needs VRAM",
-    "icon": "󰚩",
-    "parent": "ai.models.pull",
-    "action": {
-      "type": "ollama_pull",
-      "model": "llama3.1:70b"
+      "type": "llama_pull",
+      "model": "bartowski/Meta-Llama-3.1-8B-Instruct-GGUF:Q4_K_M"
     }
   },
   {
     "id": "ai.models.pull.mistral-7b",
-    "label": "mistral:7b — Mistral AI, great instruction following",
+    "label": "mistral-7b — Mistral AI, great instruction following",
     "icon": "󰚩",
     "parent": "ai.models.pull",
     "action": {
-      "type": "ollama_pull",
-      "model": "mistral:7b"
-    }
-  },
-  {
-    "id": "ai.models.pull.mistral-nemo-12b",
-    "label": "mistral-nemo:12b — Mistral + Nvidia, long context",
-    "icon": "󰚩",
-    "parent": "ai.models.pull",
-    "action": {
-      "type": "ollama_pull",
-      "model": "mistral-nemo:12b"
+      "type": "llama_pull",
+      "model": "bartowski/Mistral-7B-Instruct-v0.3-GGUF:Q4_K_M"
     }
   },
   {
     "id": "ai.models.pull.gemma3-4b",
-    "label": "gemma3:4b — Google, efficient",
+    "label": "gemma-3-4b — Google, efficient",
     "icon": "󰚩",
     "parent": "ai.models.pull",
     "action": {
-      "type": "ollama_pull",
-      "model": "gemma3:4b"
+      "type": "llama_pull",
+      "model": "unsloth/gemma-3-4b-it-GGUF:Q4_K_M"
     }
   },
   {
     "id": "ai.models.pull.gemma3-12b",
-    "label": "gemma3:12b — Google, stronger",
+    "label": "gemma-3-12b — Google, stronger",
     "icon": "󰚩",
     "parent": "ai.models.pull",
     "action": {
-      "type": "ollama_pull",
-      "model": "gemma3:12b"
+      "type": "llama_pull",
+      "model": "unsloth/gemma-3-12b-it-GGUF:Q4_K_M"
     }
   },
   {
     "id": "ai.models.pull.phi4-14b",
-    "label": "phi4:14b — Microsoft, reasoning focused",
+    "label": "phi-4-14b — Microsoft, reasoning focused",
     "icon": "󰚩",
     "parent": "ai.models.pull",
     "action": {
-      "type": "ollama_pull",
-      "model": "phi4:14b"
+      "type": "llama_pull",
+      "model": "bartowski/phi-4-GGUF:Q4_K_M"
     }
   },
   {
     "id": "ai.models.pull.qwen25-7b",
-    "label": "qwen2.5:7b — Alibaba, multilingual",
+    "label": "qwen2.5-7b — Alibaba, multilingual",
     "icon": "󰚩",
     "parent": "ai.models.pull",
     "action": {
-      "type": "ollama_pull",
-      "model": "qwen2.5:7b"
+      "type": "llama_pull",
+      "model": "bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M"
     }
   },
   {
     "id": "ai.models.pull.qwen25-coder-7b",
-    "label": "qwen2.5-coder:7b — Alibaba, code specialist",
+    "label": "qwen2.5-coder-7b — Alibaba, code specialist",
     "icon": "󰚩",
     "parent": "ai.models.pull",
     "action": {
-      "type": "ollama_pull",
-      "model": "qwen2.5-coder:7b"
+      "type": "llama_pull",
+      "model": "bartowski/Qwen2.5-Coder-7B-Instruct-GGUF:Q4_K_M"
     }
   },
   {
     "id": "ai.models.pull.deepseek-r1-7b",
-    "label": "deepseek-r1:7b — DeepSeek, reasoning chain",
+    "label": "deepseek-r1-7b — DeepSeek, reasoning chain",
     "icon": "󰚩",
     "parent": "ai.models.pull",
     "action": {
-      "type": "ollama_pull",
-      "model": "deepseek-r1:7b"
+      "type": "llama_pull",
+      "model": "bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q4_K_M"
     }
   },
   {
     "id": "ai.models.pull.deepseek-r1-14b",
-    "label": "deepseek-r1:14b — DeepSeek, stronger reasoning",
+    "label": "deepseek-r1-14b — DeepSeek, stronger reasoning",
     "icon": "󰚩",
     "parent": "ai.models.pull",
     "action": {
-      "type": "ollama_pull",
-      "model": "deepseek-r1:14b"
+      "type": "llama_pull",
+      "model": "bartowski/DeepSeek-R1-Distill-Qwen-14B-GGUF:Q4_K_M"
     }
   },
   {
@@ -984,8 +1161,8 @@
     "icon": "󰚩",
     "parent": "ai.models.pull",
     "action": {
-      "type": "ollama_pull",
-      "model": "nomic-embed-text"
+      "type": "llama_pull",
+      "model": "nomic-ai/nomic-embed-text-v1.5-GGUF:Q4_K_M"
     }
   },
   {
@@ -999,7 +1176,7 @@
     "parent": "ai.models.pull",
     "action": {
       "type": "script",
-      "path": "_ollama_pull_custom"
+      "path": "_llama_pull_custom"
     }
   },
   {
@@ -1013,24 +1190,9 @@
     ],
     "parent": "ai.models",
     "action": {
-      "type": "ollama_models_list",
+      "type": "llama_models_list",
       "filter": "installed",
       "op": "info"
-    }
-  },
-  {
-    "id": "ai.models.stop",
-    "label": "Stop Running Model",
-    "icon": "󰓩",
-    "keywords": [
-      "stop",
-      "unload"
-    ],
-    "parent": "ai.models",
-    "action": {
-      "type": "ollama_models_list",
-      "filter": "running",
-      "op": "stop"
     }
   },
   {
@@ -1044,80 +1206,9 @@
     ],
     "parent": "ai.models",
     "action": {
-      "type": "ollama_models_list",
+      "type": "llama_models_list",
       "filter": "installed",
       "op": "delete"
-    }
-  },
-  {
-    "id": "ai.service",
-    "label": "Ollama Service",
-    "icon": "󱐋",
-    "keywords": [
-      "ollama",
-      "service",
-      "daemon"
-    ],
-    "parent": "ai",
-    "action": {
-      "type": "navigate"
-    }
-  },
-  {
-    "id": "ai.service.start",
-    "label": "Start Service",
-    "icon": "▶",
-    "keywords": [
-      "start",
-      "ollama"
-    ],
-    "parent": "ai.service",
-    "action": {
-      "type": "ollama_service",
-      "op": "start"
-    }
-  },
-  {
-    "id": "ai.service.stop",
-    "label": "Stop Service",
-    "icon": "■",
-    "keywords": [
-      "stop",
-      "kill",
-      "ollama"
-    ],
-    "parent": "ai.service",
-    "action": {
-      "type": "ollama_service",
-      "op": "stop"
-    }
-  },
-  {
-    "id": "ai.service.restart",
-    "label": "Restart Service",
-    "icon": "",
-    "keywords": [
-      "restart",
-      "ollama"
-    ],
-    "parent": "ai.service",
-    "action": {
-      "type": "ollama_service",
-      "op": "restart"
-    }
-  },
-  {
-    "id": "ai.service.status",
-    "label": "Service Status",
-    "icon": "󰋼",
-    "keywords": [
-      "status",
-      "ollama"
-    ],
-    "parent": "ai.service",
-    "action": {
-      "type": "ollama_service",
-      "op": "show-status"
     }
   },
   {
@@ -1126,7 +1217,7 @@
     "icon": "󰖟",
     "keywords": [
       "docs",
-      "ollama",
+      "llama",
       "learn"
     ],
     "parent": "ai",
@@ -1144,6 +1235,19 @@
       "command": [
         "gtk-launch",
         "aichat"
+      ]
+    }
+  },
+  {
+    "id": "ai.chat.llama",
+    "label": "llama-server WebUI",
+    "icon": "󰭹",
+    "parent": "ai.chat",
+    "action": {
+      "type": "external",
+      "command": [
+        "xdg-open",
+        "http://127.0.0.1:8081/"
       ]
     }
   },
@@ -1194,40 +1298,27 @@
   },
   {
     "id": "ai.learn.docs",
-    "label": "Ollama Docs",
+    "label": "llama-server Docs",
     "icon": "󰖟",
     "parent": "ai.learn",
     "action": {
       "type": "external",
       "command": [
         "xdg-open",
-        "https://ollama.com/docs"
-      ]
-    }
-  },
-  {
-    "id": "ai.learn.library",
-    "label": "Ollama Model Library",
-    "icon": "󰖟",
-    "parent": "ai.learn",
-    "action": {
-      "type": "external",
-      "command": [
-        "xdg-open",
-        "https://ollama.com/library"
+        "https://github.com/ggml-org/llama.cpp/tree/master/tools/server"
       ]
     }
   },
   {
     "id": "ai.learn.github",
-    "label": "Ollama GitHub",
+    "label": "llama.cpp GitHub",
     "icon": "󰖟",
     "parent": "ai.learn",
     "action": {
       "type": "external",
       "command": [
         "xdg-open",
-        "https://github.com/ollama/ollama"
+        "https://github.com/ggml-org/llama.cpp"
       ]
     }
   },

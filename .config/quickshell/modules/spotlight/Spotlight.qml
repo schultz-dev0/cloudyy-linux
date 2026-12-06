@@ -97,13 +97,14 @@ PanelWindow {
                 state: r.state || "",
                 context: r.context || ""
             };
-        const secondary = ["ollama_model", "package", "package_action", "ollama_action", "clipboard_entry", "emoji"];
+        const secondary = ["llama_model", "package", "package_action", "llama_action", "clipboard_entry", "emoji"];
         if (secondary.indexOf(r.type) >= 0)
             return {
                 type: "command",
                 name: r.label || r.name,
                 icon: r.icon || (r.type === "package" ? "󰏖" : "󰚩"),
                 thumb: r.thumb || "",
+                state: r.state || "",
                 // Confirm rows name their target; nothing else needs a right slot.
                 context: (r.action || "").indexOf("confirm") === 0 ? (r.name || "") : ""
             };
@@ -443,7 +444,7 @@ PanelWindow {
                     text: "⌕"
                     color: Qt.rgba(Theme.textMuted.r, Theme.textMuted.g, Theme.textMuted.b, 0.55)
                     font.pixelSize: 16
-                    font.family: "JetBrainsMono Nerd Font"
+                    font.family: Theme.fontFamily
                 }
 
                 // Active category stays visible while typing — the filter still applies.
@@ -454,7 +455,7 @@ PanelWindow {
                     text: root.categoryLabel(svc.activeCategory) + " ›"
                     color: Theme.textMuted
                     font.pixelSize: 15
-                    font.family: "JetBrainsMono Nerd Font"
+                    font.family: Theme.fontFamily
                 }
 
                 TextInput {
@@ -468,7 +469,7 @@ PanelWindow {
                     }
                     color: Theme.text
                     font.pixelSize: 15
-                    font.family: "JetBrainsMono Nerd Font"
+                    font.family: Theme.fontFamily
                     selectByMouse: true
                         onTextChanged: {
                             if (svc.mode === "spotlight" && svc.query === ""
@@ -513,7 +514,7 @@ PanelWindow {
                     text: root.contextPlaceholder
                     color: Qt.rgba(Theme.textMuted.r, Theme.textMuted.g, Theme.textMuted.b, 0.75)
                     font.pixelSize: 15
-                    font.family: "JetBrainsMono Nerd Font"
+                    font.family: Theme.fontFamily
                     elide: Text.ElideLeft
                 }
 
@@ -563,14 +564,14 @@ PanelWindow {
                                 Text {
                                     text: pill.modelData.sigil
                                     color: pill.active ? Theme.accent : Theme.textMuted
-                                    font.family: "JetBrainsMono Nerd Font"
+                                    font.family: Theme.fontFamily
                                     font.pixelSize: 12
                                     font.weight: Font.DemiBold
                                 }
                                 Text {
                                     text: pill.modelData.label
                                     color: pill.active ? Theme.text : Theme.textMuted
-                                    font.family: "JetBrainsMono Nerd Font"
+                                    font.family: Theme.fontFamily
                                     font.pixelSize: 11
                                 }
                             }

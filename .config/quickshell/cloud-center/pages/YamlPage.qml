@@ -37,7 +37,7 @@ Flickable {
         topPadding: 24
 
         Text { text: yamlPage.page.title; color: Theme.text
-               font { family: "JetBrainsMono Nerd Font"; pixelSize: 20; bold: true } }
+               font { family: Theme.fontFamily; pixelSize: 20; bold: true } }
 
         Repeater {
             model: yamlPage.page.sections
@@ -87,7 +87,7 @@ Flickable {
                         property Component unsupportedComp: Component {
                             RowBase { item: modelData
                                 Text { text: modelData.type; color: Theme.textMuted
-                                       font.family: "JetBrainsMono Nerd Font" } } }
+                                       font.family: Theme.fontFamily } } }
                     }
                 }
             }

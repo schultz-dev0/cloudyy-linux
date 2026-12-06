@@ -88,7 +88,7 @@ WlSessionLockSurface {
             text: Qt.formatTime(root.lockService.now, "HH:mm")
             color: Theme.text
             renderType: Text.NativeRendering
-            font { family: "JetBrainsMono Nerd Font"; pixelSize: Math.max(38, root.width * 0.052)
+            font { family: Theme.fontFamily; pixelSize: Math.max(38, root.width * 0.052)
                    hintingPreference: Font.PreferVerticalHinting }
         }
 
@@ -97,7 +97,7 @@ WlSessionLockSurface {
             text: Qt.formatDate(root.lockService.now, "dddd, d MMMM").toUpperCase()
             color: root.mutedText
             renderType: Text.NativeRendering
-            font { family: "JetBrainsMono Nerd Font"; pixelSize: 12
+            font { family: Theme.fontFamily; pixelSize: 12
                    hintingPreference: Font.PreferVerticalHinting }
         }
     }
@@ -112,7 +112,7 @@ WlSessionLockSurface {
             text: root.lockService.user + "@cloudyy"
             color: root.mutedText
             renderType: Text.NativeRendering
-            font { family: "JetBrainsMono Nerd Font"; pixelSize: 11
+            font { family: Theme.fontFamily; pixelSize: 11
                    hintingPreference: Font.PreferVerticalHinting }
         }
 
@@ -143,7 +143,7 @@ WlSessionLockSurface {
                     && root.lockService.responseRequired
                     && !root.lockService.responseVisible
                     && root.lockService.isPromptScreen(root.screen)
-                font { family: "JetBrainsMono Nerd Font"; pixelSize: 12
+                font { family: Theme.fontFamily; pixelSize: 12
                        hintingPreference: Font.PreferVerticalHinting }
 
                 Keys.onReturnPressed: root.submitPassword()
@@ -176,7 +176,7 @@ WlSessionLockSurface {
                     : ""
             color: root.lockService.errorMessage.length > 0 ? Theme.error : root.mutedText
             renderType: Text.NativeRendering
-            font { family: "JetBrainsMono Nerd Font"; pixelSize: 10
+            font { family: Theme.fontFamily; pixelSize: 10
                    hintingPreference: Font.PreferVerticalHinting }
         }
     }
@@ -186,7 +186,7 @@ WlSessionLockSurface {
         text: "CLOUDYY"
         color: root.mutedText
         renderType: Text.NativeRendering
-        font { family: "JetBrainsMono Nerd Font"; pixelSize: 10
+        font { family: Theme.fontFamily; pixelSize: 10
                hintingPreference: Font.PreferVerticalHinting }
     }
     }

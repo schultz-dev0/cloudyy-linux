@@ -81,7 +81,7 @@ Item {
                     anchors.centerIn: parent
                     text: "+"
                     color: Theme.accentText
-                    font.family: "JetBrainsMono Nerd Font"
+                    font.family: Theme.fontFamily
                     font.pixelSize: 12
                     font.weight: Font.Bold
                 }
@@ -103,7 +103,7 @@ Item {
             horizontalAlignment: Text.AlignHCenter
             text: root.appData?.name ?? ""
             color: Theme.text
-            font.family: "JetBrainsMono Nerd Font"
+            font.family: Theme.fontFamily
             font.pixelSize: 9
             lineHeight: 1.2
             lineHeightMode: Text.ProportionalHeight

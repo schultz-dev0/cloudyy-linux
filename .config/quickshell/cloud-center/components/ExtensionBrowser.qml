@@ -117,7 +117,7 @@ Column {
                 elide: Text.ElideRight
                 renderType: Text.NativeRendering
                 font {
-                    family: "JetBrainsMono Nerd Font"
+                    family: Theme.fontFamily
                     pixelSize: 13
                     weight: Font.Medium
                     hintingPreference: Font.PreferVerticalHinting
@@ -131,7 +131,7 @@ Column {
                 wrapMode: Text.WordWrap
                 renderType: Text.NativeRendering
                 font {
-                    family: "JetBrainsMono Nerd Font"
+                    family: Theme.fontFamily
                     pixelSize: 10
                     hintingPreference: Font.PreferVerticalHinting
                 }
@@ -196,7 +196,7 @@ Column {
             color: Theme.textMuted
             renderType: Text.NativeRendering
             font {
-                family: "JetBrainsMono Nerd Font"
+                family: Theme.fontFamily
                 pixelSize: 11
                 hintingPreference: Font.PreferVerticalHinting
             }
@@ -211,7 +211,7 @@ Column {
         wrapMode: Text.WordWrap
         renderType: Text.NativeRendering
         font {
-            family: "JetBrainsMono Nerd Font"
+            family: Theme.fontFamily
             pixelSize: 10
             hintingPreference: Font.PreferVerticalHinting
         }

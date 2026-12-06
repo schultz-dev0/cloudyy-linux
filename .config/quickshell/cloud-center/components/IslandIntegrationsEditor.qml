@@ -128,7 +128,7 @@ Column {
         color: Theme.textMuted
         wrapMode: Text.WordWrap
         renderType: Text.NativeRendering
-        font { family: "JetBrainsMono Nerd Font"; pixelSize: 11
+        font { family: Theme.fontFamily; pixelSize: 11
                hintingPreference: Font.PreferVerticalHinting }
     }
 
@@ -161,7 +161,7 @@ Column {
                     text: "\u{f01db}"
                     color: dragHandler.active ? Theme.accent : Theme.textMuted
                     renderType: Text.NativeRendering
-                    font { family: "JetBrainsMono Nerd Font"; pixelSize: 13
+                    font { family: Theme.fontFamily; pixelSize: 13
                            hintingPreference: Font.PreferVerticalHinting }
 
                     DragHandler {
@@ -186,7 +186,7 @@ Column {
                     text: integrationRow.iconText
                     color: Theme.accent
                     renderType: Text.NativeRendering
-                    font { family: "JetBrainsMono Nerd Font"; pixelSize: 15
+                    font { family: Theme.fontFamily; pixelSize: 15
                            hintingPreference: Font.PreferVerticalHinting }
                 }
 
@@ -201,7 +201,7 @@ Column {
                         color: Theme.text
                         elide: Text.ElideRight
                         renderType: Text.NativeRendering
-                        font { family: "JetBrainsMono Nerd Font"; pixelSize: 13
+                        font { family: Theme.fontFamily; pixelSize: 13
                                weight: Font.Medium
                                hintingPreference: Font.PreferVerticalHinting }
                     }
@@ -212,7 +212,7 @@ Column {
                             ? Theme.accent : Theme.textMuted
                         elide: Text.ElideRight
                         renderType: Text.NativeRendering
-                        font { family: "JetBrainsMono Nerd Font"; pixelSize: 10
+                        font { family: Theme.fontFamily; pixelSize: 10
                                hintingPreference: Font.PreferVerticalHinting }
                     }
                 }
@@ -279,7 +279,7 @@ Column {
         color: Theme.error
         wrapMode: Text.WordWrap
         renderType: Text.NativeRendering
-        font { family: "JetBrainsMono Nerd Font"; pixelSize: 11
+        font { family: Theme.fontFamily; pixelSize: 11
                hintingPreference: Font.PreferVerticalHinting }
     }
 

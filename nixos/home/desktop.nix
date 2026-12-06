@@ -1,29 +1,11 @@
 { config, lib, pkgs, ... }:
 let
-  repo = "${config.home.homeDirectory}/cloudyy-linux";
+  # The cloudyy-* wrappers and GI/QML/GSettings session variables are system-wide (modules/desktop.nix).
+  inherit (import ../cloudyy-env.nix pkgs) repo typelibPath qmlPath schemaPath;
   link = config.lib.file.mkOutOfStoreSymlink;
-  typelibPath = lib.makeSearchPath "lib/girepository-1.0" [
-    pkgs.gtk4 pkgs.libadwaita pkgs.glib.out pkgs.pango.out pkgs.gdk-pixbuf
-    pkgs.harfbuzz pkgs.graphene pkgs.gobject-introspection
-  ];
-  qmlPath = "${pkgs.qt6.qt5compat}/${pkgs.qt6.qtbase.qtQmlPrefix}";
-  schemaPath = "${pkgs.gsettings-desktop-schemas}/share/gsettings-schemas/${pkgs.gsettings-desktop-schemas.name}/glib-2.0/schemas";
-  commands = builtins.filter (lib.hasPrefix "cloudyy")
-    (builtins.attrNames (builtins.readDir ../../bin));
 in
 {
   home.sessionPath = [ "${repo}/bin" ];
-  home.sessionVariables.GI_TYPELIB_PATH = typelibPath;
-  home.sessionVariables.QML_IMPORT_PATH = qmlPath;
-  home.sessionVariables.GSETTINGS_SCHEMA_DIR = schemaPath;
-  # Compositor-managed launches need real profile commands, not only shell PATH edits.
-  home.packages = map (name: pkgs.writeShellScriptBin name ''
-    export PATH="${repo}/bin:$PATH"
-    export GI_TYPELIB_PATH="${typelibPath}"
-    export QML_IMPORT_PATH="${qmlPath}"
-    export GSETTINGS_SCHEMA_DIR="${schemaPath}"
-    exec "${repo}/bin/${name}" "$@"
-  '') commands;
   home.file."cloudyy_scripts".source = link "${repo}/cloudyy_scripts";
   xdg.configFile."quickshell".source = link "${repo}/.config/quickshell";
   xdg.configFile."kitty".source = link "${repo}/.config/kitty";

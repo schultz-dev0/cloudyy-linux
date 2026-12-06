@@ -271,14 +271,14 @@ Flickable {
                     text: wifiPage.page.title || "Wi-Fi"
                     color: Theme.text
                     renderType: Text.NativeRendering
-                    font { family: "JetBrainsMono Nerd Font"; pixelSize: 20; weight: Font.Bold
+                    font { family: Theme.fontFamily; pixelSize: 20; weight: Font.Bold
                            hintingPreference: Font.PreferVerticalHinting }
                 }
                 Text {
                     text: wifiPage.statusMessage
                     color: Theme.textMuted
                     renderType: Text.NativeRendering
-                    font { family: "JetBrainsMono Nerd Font"; pixelSize: 10
+                    font { family: Theme.fontFamily; pixelSize: 10
                            hintingPreference: Font.PreferVerticalHinting }
                 }
             }
@@ -372,7 +372,7 @@ Flickable {
                             color: Theme.textMuted
                             renderType: Text.NativeRendering
                             font {
-                                family: "JetBrainsMono Nerd Font"
+                                family: Theme.fontFamily
                                 pixelSize: 11
                                 hintingPreference: Font.PreferVerticalHinting
                             }

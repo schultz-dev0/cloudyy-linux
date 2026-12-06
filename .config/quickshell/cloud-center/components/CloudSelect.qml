@@ -66,7 +66,7 @@ FocusScope {
             elide: Text.ElideRight
             color: select.currentIndex >= 0 ? Theme.text : Theme.textMuted
             renderType: Text.NativeRendering
-            font { family: "JetBrainsMono Nerd Font"; pixelSize: select.compact ? 10 : 11
+            font { family: Theme.fontFamily; pixelSize: select.compact ? 10 : 11
                    hintingPreference: Font.PreferVerticalHinting }
         }
 
@@ -86,7 +86,7 @@ FocusScope {
                 text: menu.opened ? "⌃" : "⌄"
                 color: menu.opened ? Theme.accent : Theme.textMuted
                 renderType: Text.NativeRendering
-                font { family: "JetBrainsMono Nerd Font"; pixelSize: 13
+                font { family: Theme.fontFamily; pixelSize: 13
                        hintingPreference: Font.PreferVerticalHinting }
             }
             HoverHandler { id: disclosureHover }
@@ -142,7 +142,7 @@ FocusScope {
                     elide: Text.ElideRight
                     color: index === select.currentIndex ? Theme.accent : Theme.text
                     renderType: Text.NativeRendering
-                    font { family: "JetBrainsMono Nerd Font"; pixelSize: 10
+                    font { family: Theme.fontFamily; pixelSize: 10
                            weight: index === select.currentIndex ? Font.Medium : Font.Normal
                            hintingPreference: Font.PreferVerticalHinting }
                 }
@@ -153,7 +153,7 @@ FocusScope {
                     text: "✓"
                     color: Theme.accent
                     renderType: Text.NativeRendering
-                    font { family: "JetBrainsMono Nerd Font"; pixelSize: 10 }
+                    font { family: Theme.fontFamily; pixelSize: 10 }
                 }
                 HoverHandler { id: optionHover }
                 TapHandler { onTapped: select.choose(optionRow.index) }

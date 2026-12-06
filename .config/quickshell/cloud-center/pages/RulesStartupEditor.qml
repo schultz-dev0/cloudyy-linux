@@ -304,7 +304,7 @@ Flickable {
                 text: rulesPage.page.title
                 color: Theme.text
                 renderType: Text.NativeRendering
-                font { family: "JetBrainsMono Nerd Font"; pixelSize: 20; weight: Font.Bold
+                font { family: Theme.fontFamily; pixelSize: 20; weight: Font.Bold
                        hintingPreference: Font.PreferVerticalHinting }
             }
             Row {
@@ -315,7 +315,7 @@ Flickable {
                     color: discardHover.hovered && drafts.dirty ? Theme.surfaceOverlay : Theme.surfaceRaised
                     Text { id: discardLabel; anchors.centerIn: parent; text: "Discard"; color: Theme.textMuted
                            renderType: Text.NativeRendering
-                           font { family: "JetBrainsMono Nerd Font"; pixelSize: 11; hintingPreference: Font.PreferVerticalHinting } }
+                           font { family: Theme.fontFamily; pixelSize: 11; hintingPreference: Font.PreferVerticalHinting } }
                     HoverHandler { id: discardHover }
                     TapHandler { enabled: drafts.dirty; onTapped: { drafts.discard(); statusMessage = "Draft changes discarded"; } }
                 }
@@ -325,7 +325,7 @@ Flickable {
                     color: applyHover.hovered && drafts.dirty ? Theme.accent : Theme.accentMuted
                     Text { id: applyLabel; anchors.centerIn: parent; text: "Apply"; color: Theme.accentText
                            renderType: Text.NativeRendering
-                           font { family: "JetBrainsMono Nerd Font"; pixelSize: 11; weight: Font.Medium
+                           font { family: Theme.fontFamily; pixelSize: 11; weight: Font.Medium
                                   hintingPreference: Font.PreferVerticalHinting } }
                     HoverHandler { id: applyHover }
                     TapHandler { enabled: drafts.dirty; onTapped: rulesPage.applyDrafts() }
@@ -350,7 +350,7 @@ Flickable {
                         Text { anchors.centerIn: parent; text: modelData.label
                                color: rulesPage.activeTab === index ? Theme.accentText : Theme.textMuted
                                renderType: Text.NativeRendering
-                               font { family: "JetBrainsMono Nerd Font"; pixelSize: 11; weight: Font.Medium
+                               font { family: Theme.fontFamily; pixelSize: 11; weight: Font.Medium
                                       hintingPreference: Font.PreferVerticalHinting } }
                         HoverHandler { id: tabHover }
                         TapHandler { onTapped: { rulesPage.activeTab = index; rulesPage.showLocked = false; } }
@@ -365,7 +365,7 @@ Flickable {
             color: Theme.textMuted
             wrapMode: Text.WordWrap
             renderType: Text.NativeRendering
-            font { family: "JetBrainsMono Nerd Font"; pixelSize: 12
+            font { family: Theme.fontFamily; pixelSize: 12
                    hintingPreference: Font.PreferVerticalHinting }
         }
 
@@ -411,7 +411,7 @@ Flickable {
                            width: parent.width - lockedGlyph.width
                            text: "Existing configuration  ·  " + rulesPage.currentLocked.length
                            color: Theme.text; renderType: Text.NativeRendering
-                           font { family: "JetBrainsMono Nerd Font"; pixelSize: 12; weight: Font.Medium
+                           font { family: Theme.fontFamily; pixelSize: 12; weight: Font.Medium
                                   hintingPreference: Font.PreferVerticalHinting } }
                     Text { id: lockedGlyph; anchors.verticalCenter: parent.verticalCenter
                            text: rulesPage.showLocked ? "⌃" : "⌄"; color: Theme.textMuted }
@@ -443,7 +443,7 @@ Flickable {
                         width: parent.width; height: 42; verticalAlignment: Text.AlignVCenter
                         leftPadding: 14; text: "No distro or handwritten entries found"
                         color: Theme.textMuted; renderType: Text.NativeRendering
-                        font { family: "JetBrainsMono Nerd Font"; pixelSize: 11
+                        font { family: Theme.fontFamily; pixelSize: 11
                                hintingPreference: Font.PreferVerticalHinting }
                     }
                 }
@@ -459,7 +459,7 @@ Flickable {
                 color: rulesPage.conflict ? Theme.error : Theme.textMuted
                 wrapMode: Text.WordWrap
                 renderType: Text.NativeRendering
-                font { family: "JetBrainsMono Nerd Font"; pixelSize: 11
+                font { family: Theme.fontFamily; pixelSize: 11
                        hintingPreference: Font.PreferVerticalHinting }
             }
             Rectangle {
@@ -467,7 +467,7 @@ Flickable {
                 width: reloadLabel.implicitWidth + 18; height: 28; radius: 2
                 color: Theme.error
                 Text { id: reloadLabel; anchors.centerIn: parent; text: "Reload from disk"; color: Theme.accentText
-                       font { family: "JetBrainsMono Nerd Font"; pixelSize: 10 } }
+                       font { family: Theme.fontFamily; pixelSize: 10 } }
                 TapHandler { onTapped: rulesPage.reloadFromDisk() }
             }
         }
@@ -510,7 +510,7 @@ Flickable {
                         text: "IDENTITY"
                         color: Theme.textMuted
                         renderType: Text.NativeRendering
-                        font { family: "JetBrainsMono Nerd Font"; pixelSize: 10; weight: Font.Medium
+                        font { family: Theme.fontFamily; pixelSize: 10; weight: Font.Medium
                                letterSpacing: 1.2; hintingPreference: Font.PreferVerticalHinting }
                     }
                     CloudTextField {
@@ -533,7 +533,7 @@ Flickable {
                                 text: "MATCH WINDOWS WHEN"
                                 color: Theme.textMuted
                                 renderType: Text.NativeRendering
-                                font { family: "JetBrainsMono Nerd Font"; pixelSize: 10; weight: Font.Medium
+                                font { family: Theme.fontFamily; pixelSize: 10; weight: Font.Medium
                                        letterSpacing: 1.2; hintingPreference: Font.PreferVerticalHinting }
                             }
                             Row {
@@ -616,7 +616,7 @@ Flickable {
                                         text: "Add a condition or pick a running window"
                                         color: Theme.textMuted; opacity: 0.74
                                         renderType: Text.NativeRendering
-                                        font { family: "JetBrainsMono Nerd Font"; pixelSize: 10
+                                        font { family: Theme.fontFamily; pixelSize: 10
                                                hintingPreference: Font.PreferVerticalHinting }
                                     }
                                 }
@@ -635,7 +635,7 @@ Flickable {
                                 text: "MATCH LAYER NAMESPACE"
                                 color: Theme.textMuted
                                 renderType: Text.NativeRendering
-                                font { family: "JetBrainsMono Nerd Font"; pixelSize: 10; weight: Font.Medium
+                                font { family: Theme.fontFamily; pixelSize: 10; weight: Font.Medium
                                        letterSpacing: 1.2; hintingPreference: Font.PreferVerticalHinting }
                             }
                             CloudButton { id: pickLayer; text: "Pick active layer"; glyph: "\u{f05b5}"; compact: true; subtle: true
@@ -674,7 +674,7 @@ Flickable {
                                 text: rulesPage.showAdvanced ? "ALL BEHAVIOR" : "COMMON BEHAVIOR"
                                 color: Theme.textMuted
                                 renderType: Text.NativeRendering
-                                font { family: "JetBrainsMono Nerd Font"; pixelSize: 10; weight: Font.Medium
+                                font { family: Theme.fontFamily; pixelSize: 10; weight: Font.Medium
                                        letterSpacing: 1.2; hintingPreference: Font.PreferVerticalHinting }
                             }
                             CloudButton {
@@ -731,7 +731,7 @@ Flickable {
                             width: parent.width
                             Text { width: parent.width - chooseApp.width; anchors.verticalCenter: parent.verticalCenter
                                    text: "COMMAND"; color: Theme.textMuted; renderType: Text.NativeRendering
-                                   font { family: "JetBrainsMono Nerd Font"; pixelSize: 10; weight: Font.Medium
+                                   font { family: Theme.fontFamily; pixelSize: 10; weight: Font.Medium
                                           letterSpacing: 1.2; hintingPreference: Font.PreferVerticalHinting } }
                             CloudButton { id: chooseApp; text: "Choose application"; glyph: "\u{f0415}"; compact: true; subtle: true
                                           onClicked: rulesPage.pickerApps() }
@@ -748,15 +748,15 @@ Flickable {
                                 Rectangle { anchors.verticalCenter: parent.verticalCenter; width: 28; height: 28; radius: 2
                                             color: Theme.glass(Theme.accent, 0.13)
                                     Text { anchors.centerIn: parent; text: "\u{f033e}"; color: Theme.accent
-                                           font { family: "JetBrainsMono Nerd Font"; pixelSize: 11 } }
+                                           font { family: Theme.fontFamily; pixelSize: 11 } }
                                 }
                                 Column { anchors.verticalCenter: parent.verticalCenter; width: parent.width - onceSwitch.width - 66; spacing: 2
                                     Text { text: "Run once when the session starts"; color: Theme.text; renderType: Text.NativeRendering
-                                           font { family: "JetBrainsMono Nerd Font"; pixelSize: 12; weight: Font.Medium
+                                           font { family: Theme.fontFamily; pixelSize: 12; weight: Font.Medium
                                                   hintingPreference: Font.PreferVerticalHinting } }
                                     Text { text: rulesPage.formExecOnce ? "Runs once next session" : "Runs again on every Hyprland reload"
                                            color: Theme.textMuted; renderType: Text.NativeRendering
-                                           font { family: "JetBrainsMono Nerd Font"; pixelSize: 9
+                                           font { family: Theme.fontFamily; pixelSize: 9
                                                   hintingPreference: Font.PreferVerticalHinting } }
                                 }
                                 CloudSwitch { id: onceSwitch; anchors.verticalCenter: parent.verticalCenter
@@ -770,7 +770,7 @@ Flickable {
                         visible: rulesPage.editorKind === "env"
                         width: parent.width; spacing: 9
                         Text { text: "VARIABLE"; color: Theme.textMuted; renderType: Text.NativeRendering
-                               font { family: "JetBrainsMono Nerd Font"; pixelSize: 10; weight: Font.Medium
+                               font { family: Theme.fontFamily; pixelSize: 10; weight: Font.Medium
                                       letterSpacing: 1.2; hintingPreference: Font.PreferVerticalHinting } }
                         CloudTextField { width: parent.width; placeholderText: "Name, for example EDITOR"; leadingGlyph: "\u{f04b9}"
                                          text: rulesPage.formEnvName; onTextEdited: value => rulesPage.formEnvName = value }
@@ -779,7 +779,7 @@ Flickable {
                         Text { width: parent.width; wrapMode: Text.WordWrap
                                text: "Environment changes apply to applications launched in your next Hyprland session."
                                color: Theme.textMuted; renderType: Text.NativeRendering
-                               font { family: "JetBrainsMono Nerd Font"; pixelSize: 10
+                               font { family: Theme.fontFamily; pixelSize: 10
                                       hintingPreference: Font.PreferVerticalHinting } }
                     }
 
@@ -795,11 +795,11 @@ Flickable {
                                 anchors { fill: parent; leftMargin: 13; rightMargin: 13 }
                                 Text { width: parent.width - luaChevron.width; anchors.verticalCenter: parent.verticalCenter
                                        text: "GENERATED LUA  ·  READ ONLY"; color: Theme.textMuted; renderType: Text.NativeRendering
-                                       font { family: "JetBrainsMono Nerd Font"; pixelSize: 10; weight: Font.Medium
+                                       font { family: Theme.fontFamily; pixelSize: 10; weight: Font.Medium
                                               letterSpacing: 1; hintingPreference: Font.PreferVerticalHinting } }
                                 Text { id: luaChevron; anchors.verticalCenter: parent.verticalCenter
                                        text: rulesPage.showLuaPreview ? "\u{f0143}" : "\u{f0140}"; color: Theme.accent
-                                       font { family: "JetBrainsMono Nerd Font"; pixelSize: 11 } }
+                                       font { family: Theme.fontFamily; pixelSize: 11 } }
                             }
                             HoverHandler { id: luaHover }
                             TapHandler { onTapped: rulesPage.showLuaPreview = !rulesPage.showLuaPreview }
@@ -813,14 +813,14 @@ Flickable {
                                        text: rulesPage.previewText
                                        readOnly: true; selectByMouse: true; wrapMode: TextEdit.Wrap; color: Theme.textMuted
                                        renderType: TextEdit.NativeRendering
-                                       font { family: "JetBrainsMono Nerd Font"; pixelSize: 10
+                                       font { family: Theme.fontFamily; pixelSize: 10
                                               hintingPreference: Font.PreferVerticalHinting } }
                         }
                     }
                     Text {
                         visible: rulesPage.formError !== ""; width: parent.width; wrapMode: Text.WordWrap
                         text: rulesPage.formError; color: Theme.error; renderType: Text.NativeRendering
-                        font { family: "JetBrainsMono Nerd Font"; pixelSize: 10; hintingPreference: Font.PreferVerticalHinting }
+                        font { family: Theme.fontFamily; pixelSize: 10; hintingPreference: Font.PreferVerticalHinting }
                     }
                 }
             }
@@ -852,13 +852,13 @@ Flickable {
                                text: rulesPage.pickerMode === "window" ? (modelData.class || "Unknown application")
                                    : rulesPage.pickerMode === "layer" ? modelData.namespace : modelData.name
                                renderType: Text.NativeRendering
-                               font { family: "JetBrainsMono Nerd Font"; pixelSize: 12; weight: Font.Medium
+                               font { family: Theme.fontFamily; pixelSize: 12; weight: Font.Medium
                                       hintingPreference: Font.PreferVerticalHinting } }
                         Text { width: parent.width; elide: Text.ElideRight; color: Theme.textMuted
                                text: rulesPage.pickerMode === "window" ? modelData.title
                                    : rulesPage.pickerMode === "layer" ? modelData.monitor : modelData.command
                                renderType: Text.NativeRendering
-                               font { family: "JetBrainsMono Nerd Font"; pixelSize: 10
+                               font { family: Theme.fontFamily; pixelSize: 10
                                       hintingPreference: Font.PreferVerticalHinting } }
                     }
                     HoverHandler { id: pickHover }
@@ -894,7 +894,7 @@ Flickable {
                     color: Theme.glass(Theme.info, 0.14)
                     Text { anchors.centerIn: parent; text: "\u{f0026}"; color: Theme.info
                            renderType: Text.NativeRendering
-                           font { family: "JetBrainsMono Nerd Font"; pixelSize: 16
+                           font { family: Theme.fontFamily; pixelSize: 16
                                   hintingPreference: Font.PreferVerticalHinting } }
                 }
                 Text {
@@ -903,7 +903,7 @@ Flickable {
                     wrapMode: Text.WordWrap
                     color: Theme.textMuted
                     renderType: Text.NativeRendering
-                    font { family: "JetBrainsMono Nerd Font"; pixelSize: 11
+                    font { family: Theme.fontFamily; pixelSize: 11
                            hintingPreference: Font.PreferVerticalHinting }
                 }
             }

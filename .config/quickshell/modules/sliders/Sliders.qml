@@ -62,7 +62,7 @@ Scope {
             anchors.centerIn: parent
             text: button.icon
             color: Theme.text
-            font.family: "JetBrainsMono Nerd Font"
+            font.family: Theme.fontFamily
             font.pixelSize: 16
         }
 

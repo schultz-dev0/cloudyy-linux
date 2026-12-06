@@ -37,7 +37,7 @@ Item {
                 parseInt(root.selectedDate.split("-")[2])
             )
             color: Theme.islandOnSurface
-            font.family: "JetBrainsMono Nerd Font"
+            font.family: Theme.fontFamily
             font.pixelSize: 13
             font.weight: Font.Medium
             renderType: Text.NativeRendering
@@ -59,7 +59,7 @@ Item {
                 anchors.centerIn: parent
                 text: "󰐕"
                 color: addButton.activeFocus ? Theme.islandOnAccent : Theme.islandAccent
-                font.family: "JetBrainsMono Nerd Font"
+                font.family: Theme.fontFamily
                 font.pixelSize: 14
                 renderType: Text.NativeRendering
             }

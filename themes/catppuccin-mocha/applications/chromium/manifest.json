@@ -1,0 +1,33 @@
+{
+  "name": "Cloudyy Catppuccin Mocha",
+  "version": "1.0.0",
+  "manifest_version": 3,
+  "theme": {
+    "colors": {
+      "background_tab": [24, 24, 37],
+      "background_tab_inactive": [24, 24, 37],
+      "background_tab_incognito": [24, 24, 37],
+      "background_tab_incognito_inactive": [24, 24, 37],
+      "bookmark_text": [205, 214, 244],
+      "button_background": [24, 24, 37],
+      "frame": [30, 30, 46],
+      "frame_inactive": [30, 30, 46],
+      "frame_incognito": [30, 30, 46],
+      "frame_incognito_inactive": [30, 30, 46],
+      "ntp_background": [30, 30, 46],
+      "ntp_header": [24, 24, 37],
+      "ntp_link": [243, 139, 168],
+      "ntp_text": [205, 214, 244],
+      "omnibox_background": [30, 30, 46],
+      "omnibox_text": [205, 214, 244],
+      "tab_background_text": [166, 173, 200],
+      "tab_background_text_inactive": [166, 173, 200],
+      "tab_background_text_incognito": [166, 173, 200],
+      "tab_background_text_incognito_inactive": [166, 173, 200],
+      "tab_text": [205, 214, 244],
+      "toolbar": [24, 24, 37],
+      "toolbar_button_icon": [166, 173, 200],
+      "toolbar_text": [205, 214, 244]
+    }
+  }
+}

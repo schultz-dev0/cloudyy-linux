@@ -42,7 +42,7 @@ PanelWindow {
             visible: edgeBand.occupant !== ""
             text: edgeBand.occupant
             color: edgeBand.target ? Theme.accent : Theme.textMuted
-            font.family: "JetBrainsMono Nerd Font"
+            font.family: Theme.fontFamily
             font.pixelSize: 11
             font.capitalization: Font.AllUppercase
             font.letterSpacing: 0.6

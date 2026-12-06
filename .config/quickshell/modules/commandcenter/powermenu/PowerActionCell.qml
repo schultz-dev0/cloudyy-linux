@@ -42,7 +42,7 @@ Item {
             Text {
                 anchors.centerIn: parent
                 text: root.icon
-                font.family: "JetBrainsMono Nerd Font"
+                font.family: Theme.fontFamily
                 font.pixelSize: 26
                 color: root.selected ? Theme.accent : Theme.text
             }
@@ -54,7 +54,7 @@ Item {
             horizontalAlignment: Text.AlignHCenter
             text: root.label
             color: Theme.text
-            font.family: "JetBrainsMono Nerd Font"
+            font.family: Theme.fontFamily
             font.pixelSize: 9
             lineHeight: 1.2
             lineHeightMode: Text.ProportionalHeight

@@ -39,7 +39,7 @@ Rectangle {
             anchors.horizontalCenter: parent.horizontalCenter
             text: root.icon
             color: root.iconDim ? Theme.textMuted : Theme.text
-            font.family: "JetBrainsMono Nerd Font"
+            font.family: Theme.fontFamily
             font.pixelSize: 18
         }
 
@@ -47,7 +47,7 @@ Rectangle {
             anchors.horizontalCenter: parent.horizontalCenter
             text: root.label
             color: Theme.textMuted
-            font.family: "JetBrainsMono Nerd Font"
+            font.family: Theme.fontFamily
             font.pixelSize: 8
             font.weight: Font.Bold
             font.capitalization: Font.AllUppercase

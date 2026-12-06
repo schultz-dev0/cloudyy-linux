@@ -73,16 +73,8 @@
         ./nixos/modules/dev.nix
         zenModule
         signalrgbModule
-        home-manager.nixosModules.home-manager
-        {
-          home-manager = {
-            useGlobalPkgs = true;
-            useUserPackages = true;
-            # The desktop keeps its existing Syncthing identity (state lives in the shared /home).
-            users.schultz = { imports = [ ./nixos/home.nix ]; cloudyy.syncthing.enable = true; };
-            backupFileExtension = "backup";
-          };
-        }
+        # Shares Arch's /home, dotfiles and user units (Syncthing included), so no Home Manager here.
+        ./nixos/modules/shared-home.nix
       ];
     };
     nixosConfigurations.nixos-btw = nixpkgs.lib.nixosSystem {

@@ -166,7 +166,7 @@ Item {
                 Text {
                     text: root.editId ? "Edit Event" : "New Event"
                     color: Theme.text
-                    font.family: "JetBrainsMono Nerd Font"
+                    font.family: Theme.fontFamily
                     font.pixelSize: 15
                     font.weight: Font.Bold
                     renderType: Text.NativeRendering
@@ -176,7 +176,7 @@ Item {
                 Text {
                     text: "󰅖"
                     color: Theme.textMuted
-                    font.family: "JetBrainsMono Nerd Font"
+                    font.family: Theme.fontFamily
                     font.pixelSize: 18
                     renderType: Text.NativeRendering
                     MouseArea {
@@ -213,7 +213,7 @@ Item {
                     Text {
                         text: "All day"
                         color: Theme.textMuted
-                        font.family: "JetBrainsMono Nerd Font"
+                        font.family: Theme.fontFamily
                         font.pixelSize: 11
                         renderType: Text.NativeRendering
                     }
@@ -237,7 +237,7 @@ Item {
                             visible: _allDayCheck.checked
                             text: "󰄬"
                             color: Theme.accent
-                            font.family: "JetBrainsMono Nerd Font"
+                            font.family: Theme.fontFamily
                             font.pixelSize: 13
                             renderType: Text.NativeRendering
                         }
@@ -280,7 +280,7 @@ Item {
                 Text {
                     text: "–"
                     color: Theme.textMuted
-                    font.family: "JetBrainsMono Nerd Font"
+                    font.family: Theme.fontFamily
                     font.pixelSize: 12
                     renderType: Text.NativeRendering
                 }
@@ -301,7 +301,7 @@ Item {
                 Text {
                     text: "Color"
                     color: Theme.textMuted
-                    font.family: "JetBrainsMono Nerd Font"
+                    font.family: Theme.fontFamily
                     font.pixelSize: 11
                     renderType: Text.NativeRendering
                 }
@@ -365,7 +365,7 @@ Item {
                     id: _descField
                     anchors { fill: parent; margins: 10 }
                     color: Theme.text
-                    font.family: "JetBrainsMono Nerd Font"
+                    font.family: Theme.fontFamily
                     font.pixelSize: 12
                     renderType: TextEdit.NativeRendering
                     activeFocusOnTab: true
@@ -409,7 +409,7 @@ Item {
                         anchors.centerIn: parent
                         text: "Cancel"
                         color: Theme.textMuted
-                        font.family: "JetBrainsMono Nerd Font"
+                        font.family: Theme.fontFamily
                         font.pixelSize: 12
                         renderType: Text.NativeRendering
                     }
@@ -450,7 +450,7 @@ Item {
                         anchors.centerIn: parent
                         text: root.editId ? "Save" : "Add"
                         color: Theme.accent
-                        font.family: "JetBrainsMono Nerd Font"
+                        font.family: Theme.fontFamily
                         font.pixelSize: 12
                         font.weight: Font.Medium
                         renderType: Text.NativeRendering
@@ -506,7 +506,7 @@ Item {
             anchors { fill: parent; leftMargin: 10; rightMargin: 10 }
             verticalAlignment: TextInput.AlignVCenter
             color: Theme.text
-            font.family: "JetBrainsMono Nerd Font"
+            font.family: Theme.fontFamily
             font.pixelSize: 12
             renderType: TextInput.NativeRendering
             selectedTextColor: Theme.accentText

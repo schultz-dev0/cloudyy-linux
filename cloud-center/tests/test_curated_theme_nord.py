@@ -28,6 +28,7 @@ EXPECTED_APPLICATION_FILES = {
     "applications/nvim.lua",
     "applications/obsidian.css",
     "applications/starship.toml",
+    "applications/vesktop.css",
     "applications/vscode.json",
     "applications/wlogout.css",
     "applications/zen.css",
@@ -363,6 +364,11 @@ class NordThemeContractTest(unittest.TestCase):
                 (".urlbar-background", "#zen-workspaces-button", ".sidebar-placesTree"): {
                     "background-color",
                 },
+                # Popups set these on themselves, so the :root values never reach
+                # menus or <select> dropdowns (dark text on dark menus).
+                ("menupopup", "panel"): {
+                    "--panel-background-color", "--panel-text-color",
+                },
             },
             "obsidian.css": {
                 (".theme-dark",): {
@@ -378,6 +384,16 @@ class NordThemeContractTest(unittest.TestCase):
                     "--interactive-success", "--color-red", "--color-orange", "--color-yellow",
                     "--color-green", "--color-cyan", "--color-blue", "--color-purple",
                     "--color-pink", "--h1-color", "--h2-color", "--h3-color", "--h4-color",
+                },
+            },
+            "vesktop.css": {
+                (":root",): {
+                    "--online-indicator", "--dnd-indicator", "--idle-indicator",
+                    "--streaming-indicator", "--accent-1", "--accent-2", "--accent-3",
+                    "--accent-4", "--accent-5", "--accent-new", "--mention", "--mention-hover",
+                    "--text-0", "--text-1", "--text-2", "--text-3", "--text-4", "--text-5",
+                    "--bg-1", "--bg-2", "--bg-3", "--bg-4", "--hover", "--active",
+                    "--message-hover",
                 },
             },
         }

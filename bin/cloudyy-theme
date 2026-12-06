@@ -28,7 +28,7 @@ Usage: cloudyy-theme <command> [arguments]
   prepare <slug>   Validate, privately stage, and atomically promote a shipped theme
   bootstrap <slug> Prepare a theme and seed wallpaper state without session contact
   use <slug> [wallpaper]
-                   Prepare and activate a theme with wallpaper 1 or the selected image
+                   Prepare and activate a theme with its first wallpaper or the selected image
   reconcile [--apply-theme-wallpaper]
                    Reapply active-theme integration, preserving the saved wallpaper by default
   recover-previous Atomically recover the retained previous theme and reconcile it

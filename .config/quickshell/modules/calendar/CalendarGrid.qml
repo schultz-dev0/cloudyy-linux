@@ -125,7 +125,7 @@ Item {
                 anchors.centerIn: parent
                 text: "󰍞"
                 color: prevButton.activeFocus ? Theme.accentText : Theme.islandOnSurfaceVariant
-                font.family: "JetBrainsMono Nerd Font"
+                font.family: Theme.fontFamily
                 font.pixelSize: 16
                 renderType: Text.NativeRendering
             }
@@ -152,7 +152,7 @@ Item {
         Text {
             text: CalendarService.monthLabel(root.displayYear, root.displayMonth)
             color: Theme.islandOnSurface
-            font.family: "JetBrainsMono Nerd Font"
+            font.family: Theme.fontFamily
             font.pixelSize: 14
             font.weight: Font.Bold
             renderType: Text.NativeRendering
@@ -175,7 +175,7 @@ Item {
                 anchors.centerIn: parent
                 text: "󰍟"
                 color: nextButton.activeFocus ? Theme.accentText : Theme.islandOnSurfaceVariant
-                font.family: "JetBrainsMono Nerd Font"
+                font.family: Theme.fontFamily
                 font.pixelSize: 16
                 renderType: Text.NativeRendering
             }
@@ -216,7 +216,7 @@ Item {
                 width: root.width / 7
                 text: modelData
                 color: Theme.islandOnSurfaceVariant
-                font.family: "JetBrainsMono Nerd Font"
+                font.family: Theme.fontFamily
                 font.pixelSize: 11
                 renderType: Text.NativeRendering
                 horizontalAlignment: Text.AlignHCenter
@@ -293,7 +293,7 @@ Item {
                         : cellItem.isCurrentMonth ? Theme.islandOnSurface
                         : Theme.islandOnSurfaceVariant
                     opacity: cellItem.isCurrentMonth ? 1.0 : 0.35
-                    font.family: "JetBrainsMono Nerd Font"
+                    font.family: Theme.fontFamily
                     font.pixelSize: 13
                     font.weight: cellItem.isToday ? Font.Bold : Font.Normal
                     renderType: Text.NativeRendering

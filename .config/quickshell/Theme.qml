@@ -18,6 +18,14 @@ QtObject {
     readonly property string colorsPath: {
         return stateHome ? stateHome + "/cloudyy/current/theme/theme.json" : "";
     }
+    readonly property string fontPath: {
+        return stateHome ? stateHome + "/cloudyy/current/font.json" : "";
+    }
+
+    // Active UI monospace. Icons fall back via Qt font merging to Symbols Nerd Font
+    // when the face isn't Nerd-patched (Berkeley Mono, stock Monocraft, …).
+    property string fontFamily: "JetBrainsMono Nerd Font"
+    readonly property string iconFontFamily: "Symbols Nerd Font"
 
     readonly property var _colorKeys: [
         "background", "surface", "surfaceRaised", "surfaceOverlay", "text", "textMuted",
@@ -58,18 +66,48 @@ QtObject {
         onLoadFailed: error => console.warn("[Theme] failed to load active theme:", error)
     }
 
+    property var fontFile: FileView {
+        path: theme.fontPath
+        watchChanges: true
+        onFileChanged: theme.reloadFont()
+        onLoaded: theme._applyFontJson(text())
+        onLoadFailed: error => console.warn("[Theme] failed to load active font:", error)
+    }
+
     property var reloadIpc: IpcHandler {
         target: "theme"
         function reload(): void { theme.reload(); }
+        function reloadFont(): void { theme.reloadFont(); }
     }
 
     Component.onCompleted: {
         if (colorsFile.loaded)
             theme._applyJson(colorsFile.text());
+        if (fontFile.loaded)
+            theme._applyFontJson(fontFile.text());
     }
 
     function reload() {
         colorsFile.reload();
+    }
+
+    function reloadFont() {
+        fontFile.reload();
+    }
+
+    function _applyFontJson(raw) {
+        let data = null;
+        try {
+            data = JSON.parse(raw);
+        } catch (e) {
+            console.warn("[Theme] invalid active font JSON:", e);
+            return;
+        }
+        if (typeof data !== "object" || data === null || Array.isArray(data))
+            return;
+        if (typeof data.family !== "string" || !data.family.trim())
+            return;
+        theme.fontFamily = data.family.trim();
     }
 
     function _validColor(value) {

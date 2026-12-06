@@ -95,7 +95,7 @@ Popup {
                     color: Theme.text
                     elide: Text.ElideRight
                     renderType: Text.NativeRendering
-                    font { family: "JetBrainsMono Nerd Font"; pixelSize: 16; weight: Font.Bold
+                    font { family: Theme.fontFamily; pixelSize: 16; weight: Font.Bold
                            hintingPreference: Font.PreferVerticalHinting }
                 }
                 Text {
@@ -105,7 +105,7 @@ Popup {
                     color: Theme.textMuted
                     elide: Text.ElideRight
                     renderType: Text.NativeRendering
-                    font { family: "JetBrainsMono Nerd Font"; pixelSize: 10
+                    font { family: Theme.fontFamily; pixelSize: 10
                            hintingPreference: Font.PreferVerticalHinting }
                 }
             }
@@ -122,7 +122,7 @@ Popup {
                     text: "×"
                     color: Theme.textMuted
                     renderType: Text.NativeRendering
-                    font { family: "JetBrainsMono Nerd Font"; pixelSize: 16
+                    font { family: Theme.fontFamily; pixelSize: 16
                            hintingPreference: Font.PreferVerticalHinting }
                 }
                 HoverHandler { id: closeHover }

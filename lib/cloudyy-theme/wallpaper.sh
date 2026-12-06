@@ -15,7 +15,8 @@ wallpaper_pool_root() {
 theme_wallpaper_one() {
   local stage wallpaper
   stage="$(active_stage)" || return "$CLOUDYY_THEME_EXIT_ACTIVE_STATE"
-  wallpaper="$(find -P "$stage/theme/wallpapers" -mindepth 1 -maxdepth 1 -type f -name '1.*' -print -quit)"
+  # First path from version-sorted wallpapers — no longer tied to a stem of "1".
+  wallpaper="$(_theme_wallpaper_paths "$stage/theme" | sed -n '1p')"
   [[ -n "$wallpaper" && -f "$wallpaper" && ! -L "$wallpaper" ]] || return "$CLOUDYY_THEME_EXIT_ACTIVE_STATE"
   printf '%s\n' "$wallpaper"
 }

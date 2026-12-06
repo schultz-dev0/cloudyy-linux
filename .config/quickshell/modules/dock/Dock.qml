@@ -56,7 +56,7 @@ PanelWindow {
     // plain arithmetic (DockLayout.js), with no text measuring.
     FontMetrics {
         id: railFont
-        font.family: "JetBrainsMono Nerd Font"
+        font.family: Theme.fontFamily
         font.pixelSize: 12
     }
     readonly property real charW: railFont.advanceWidth("0")

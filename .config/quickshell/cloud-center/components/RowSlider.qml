@@ -17,7 +17,7 @@ RowBase {
             id: valueText
             anchors.verticalCenter: parent.verticalCenter
             text: slider.value.toFixed(sliderRow.sliderStep < 1 ? 2 : 0)
-            color: Theme.textMuted; font { family: "JetBrainsMono Nerd Font"; pixelSize: 11 }
+            color: Theme.textMuted; font { family: Theme.fontFamily; pixelSize: 11 }
         }
         Slider {
             id: slider

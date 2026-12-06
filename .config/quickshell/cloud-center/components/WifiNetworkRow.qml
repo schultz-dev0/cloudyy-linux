@@ -21,7 +21,7 @@ SelectableRow {
         color: Theme.accent
         renderType: Text.NativeRendering
         font {
-            family: "JetBrainsMono Nerd Font"
+            family: Theme.fontFamily
             pixelSize: 13
             hintingPreference: Font.PreferVerticalHinting
         }

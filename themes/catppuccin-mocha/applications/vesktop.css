@@ -1,0 +1,27 @@
+:root {
+  --online-indicator: #a6e3a1;
+  --dnd-indicator: #f38ba8;
+  --idle-indicator: #f9e2af;
+  --streaming-indicator: #89b4fa;
+  --accent-1: #cba6f7;
+  --accent-2: #f38ba8;
+  --accent-3: #f38ba8;
+  --accent-4: #313244;
+  --accent-5: #f5c2e7;
+  --accent-new: #f5c2e7;
+  --mention: #181825;
+  --mention-hover: #313244;
+  --text-0: #1e1e2e;
+  --text-1: #cdd6f4;
+  --text-2: #cdd6f4;
+  --text-3: #a6adc8;
+  --text-4: #a6adc8;
+  --text-5: #45475a;
+  --bg-1: #45475a;
+  --bg-2: #313244;
+  --bg-3: #181825;
+  --bg-4: #1e1e2e;
+  --hover: #313244;
+  --active: #313244;
+  --message-hover: #313244;
+}

@@ -163,7 +163,7 @@ Item {
                 text: "Bluetooth output switching"
                 color: Theme.text
                 renderType: Text.NativeRendering
-                font { family: "JetBrainsMono Nerd Font"; pixelSize: 11
+                font { family: Theme.fontFamily; pixelSize: 11
                        hintingPreference: Font.PreferVerticalHinting }
             }
             Text {
@@ -171,7 +171,7 @@ Item {
                 text: "Prefer a newly connected Bluetooth output"
                 color: Theme.textMuted
                 renderType: Text.NativeRendering
-                font { family: "JetBrainsMono Nerd Font"; pixelSize: 9
+                font { family: Theme.fontFamily; pixelSize: 9
                        hintingPreference: Font.PreferVerticalHinting }
             }
             CloudSwitch {
@@ -197,7 +197,7 @@ Item {
                 text: "Wired output priority"
                 color: Theme.text
                 renderType: Text.NativeRendering
-                font { family: "JetBrainsMono Nerd Font"; pixelSize: 11
+                font { family: Theme.fontFamily; pixelSize: 11
                        hintingPreference: Font.PreferVerticalHinting }
             }
             Text {
@@ -205,7 +205,7 @@ Item {
                 text: "Use the ordered list below when Bluetooth is unavailable"
                 color: Theme.textMuted
                 renderType: Text.NativeRendering
-                font { family: "JetBrainsMono Nerd Font"; pixelSize: 9
+                font { family: Theme.fontFamily; pixelSize: 9
                        hintingPreference: Font.PreferVerticalHinting }
             }
             CloudSwitch {
@@ -231,7 +231,7 @@ Item {
                 text: "Wired output order"
                 color: Theme.text
                 renderType: Text.NativeRendering
-                font { family: "JetBrainsMono Nerd Font"; pixelSize: 10; weight: Font.Medium
+                font { family: Theme.fontFamily; pixelSize: 10; weight: Font.Medium
                        hintingPreference: Font.PreferVerticalHinting }
             }
         }
@@ -256,7 +256,7 @@ Item {
                     elide: Text.ElideMiddle
                     color: Theme.text
                     renderType: Text.NativeRendering
-                    font { family: "JetBrainsMono Nerd Font"; pixelSize: 10
+                    font { family: Theme.fontFamily; pixelSize: 10
                            hintingPreference: Font.PreferVerticalHinting }
                 }
                 Row {
@@ -294,7 +294,7 @@ Item {
                 text: "No wired outputs are prioritized"
                 color: Theme.textMuted
                 renderType: Text.NativeRendering
-                font { family: "JetBrainsMono Nerd Font"; pixelSize: 10
+                font { family: Theme.fontFamily; pixelSize: 10
                        hintingPreference: Font.PreferVerticalHinting }
             }
         }
@@ -312,7 +312,7 @@ Item {
                     elide: Text.ElideRight
                     color: Theme.textMuted
                     renderType: Text.NativeRendering
-                    font { family: "JetBrainsMono Nerd Font"; pixelSize: 10
+                    font { family: Theme.fontFamily; pixelSize: 10
                            hintingPreference: Font.PreferVerticalHinting }
                 }
                 CloudButton {
@@ -343,7 +343,7 @@ Item {
                 wrapMode: Text.WordWrap
                 color: root.serviceActive ? Theme.text : Theme.error
                 renderType: Text.NativeRendering
-                font { family: "JetBrainsMono Nerd Font"; pixelSize: 9
+                font { family: Theme.fontFamily; pixelSize: 9
                        hintingPreference: Font.PreferVerticalHinting }
             }
             CloudButton {

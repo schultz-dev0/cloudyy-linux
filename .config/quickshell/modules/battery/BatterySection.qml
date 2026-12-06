@@ -28,7 +28,7 @@ Item {
             Text {
                 text: "󰁹 Battery"
                 color: Theme.text
-                font.family: "JetBrainsMono Nerd Font"
+                font.family: Theme.fontFamily
                 font.pixelSize: sectionRoot.labelFont
                 font.weight: Font.Bold
                 font.capitalization: Font.AllUppercase
@@ -38,14 +38,14 @@ Item {
             Text {
                 text: Math.round(bat.percent) + "%"
                 color: bat.charging || bat.full ? Theme.info : Theme.accent
-                font.family: "JetBrainsMono Nerd Font"
+                font.family: Theme.fontFamily
                 font.pixelSize: sectionRoot.valueFont
                 font.weight: Font.Bold
             }
             Text {
                 text: bat.usageLabel
                 color: Theme.textMuted
-                font.family: "JetBrainsMono Nerd Font"
+                font.family: Theme.fontFamily
                 font.pixelSize: sectionRoot.bodyFont
             }
         }
@@ -65,13 +65,13 @@ Item {
             Text {
                 text: "Status"
                 color: Theme.border
-                font.family: "JetBrainsMono Nerd Font"
+                font.family: Theme.fontFamily
                 font.pixelSize: sectionRoot.bodyFont
             }
             Text {
                 text: bat.statusLabel
                 color: Theme.textMuted
-                font.family: "JetBrainsMono Nerd Font"
+                font.family: Theme.fontFamily
                 font.pixelSize: sectionRoot.bodyFont
                 horizontalAlignment: Text.AlignRight
                 Layout.fillWidth: true
@@ -80,13 +80,13 @@ Item {
             Text {
                 text: bat.charging ? "Time to full" : "Time to empty"
                 color: Theme.border
-                font.family: "JetBrainsMono Nerd Font"
+                font.family: Theme.fontFamily
                 font.pixelSize: sectionRoot.bodyFont
             }
             Text {
                 text: bat.full ? "—" : bat.formatDuration(bat.charging ? bat.timeToFullSec : bat.timeToEmptySec)
                 color: Theme.textMuted
-                font.family: "JetBrainsMono Nerd Font"
+                font.family: Theme.fontFamily
                 font.pixelSize: sectionRoot.bodyFont
                 horizontalAlignment: Text.AlignRight
                 Layout.fillWidth: true
@@ -96,14 +96,14 @@ Item {
                 visible: bat.healthPercent > 0
                 text: "Health"
                 color: Theme.border
-                font.family: "JetBrainsMono Nerd Font"
+                font.family: Theme.fontFamily
                 font.pixelSize: sectionRoot.bodyFont
             }
             Text {
                 visible: bat.healthPercent > 0
                 text: Math.round(bat.healthPercent) + "%"
                 color: Theme.textMuted
-                font.family: "JetBrainsMono Nerd Font"
+                font.family: Theme.fontFamily
                 font.pixelSize: sectionRoot.bodyFont
                 horizontalAlignment: Text.AlignRight
                 Layout.fillWidth: true

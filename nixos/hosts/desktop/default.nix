@@ -44,6 +44,8 @@ in
     hardware.nvidia = {
       open = true; # Blackwell requires the open kernel modules
       modesetting.enable = true;
+      # nvidia-{suspend,resume,hibernate} services + PreserveVideoMemoryAllocations (Arch's nvidia-utils enables these by default).
+      powerManagement.enable = true;
       package = config.boot.kernelPackages.nvidiaPackages.mkDriver {
         version = "615.78.08";
         sha256_64bit = "sha256-Pj9t3cLudnoIGFMAr3vjyyhuznZpjS3eNSRZl4LQf/4=";
@@ -52,6 +54,11 @@ in
         persistencedSha256 = "sha256-RzeR6Ldct6MUxjnXRyThdh5Y3jjMehTVg85MtwuWNX4=";
       };
     };
+    # A failed S3 freeze (btrfs writeback of the VRAM dump outlasting 20s) made systemd retry as s2idle;
+    # the GPU never came back from that (Xid 79, 2026-11-26). S3 only, so a failed suspend just aborts,
+    # and give the freezer 60s.
+    systemd.sleep.settings.Sleep.SuspendState = "mem";
+    systemd.tmpfiles.rules = [ "w /sys/power/pm_freeze_timeout - - - - 60000" ];
     hardware.cpu.intel.updateMicrocode = true;
     hardware.bluetooth.enable = true;
     # Magic-packet wake; the packet itself is sent by ~/pcup on the homelab. Same .link as Arch:
@@ -87,6 +94,9 @@ in
     # normal ed25519 host key (also copied from Arch). The host key is an initrd secret,
     # appended on the ESP by the Limine hook, never put in the store.
     boot.initrd.network.enable = true;
+    # Drop the gateway-less .13 when stage 2 starts; otherwise NetworkManager sees an
+    # "externally configured" NIC and never runs DHCP.
+    boot.initrd.network.flushBeforeStage2 = true;
     boot.initrd.systemd.network.networks."10-unlock" = {
       matchConfig.MACAddress = "10:ff:e0:8b:6b:16";
       address = [ "192.168.0.13/24" ];

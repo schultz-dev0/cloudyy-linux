@@ -86,7 +86,7 @@ FloatingWindow {
                         verticalAlignment: TextInput.AlignVCenter
                         color: Theme.text
                         renderType: TextInput.NativeRendering
-                        font { family: "JetBrainsMono Nerd Font"; pixelSize: 13
+                        font { family: Theme.fontFamily; pixelSize: 13
                                hintingPreference: Font.PreferVerticalHinting }
                         onTextChanged: S.Nav.searchQuery = text
                         Text { visible: !parent.text; text: "⌕ Search settings…"
@@ -106,7 +106,7 @@ FloatingWindow {
                             text: modelData.title.toUpperCase()
                             color: Theme.textMuted
                             renderType: Text.NativeRendering
-                            font { family: "JetBrainsMono Nerd Font"; pixelSize: 10; weight: Font.Medium
+                            font { family: Theme.fontFamily; pixelSize: 10; weight: Font.Medium
                                    letterSpacing: 1; hintingPreference: Font.PreferVerticalHinting }
                             leftPadding: 14; topPadding: 10; bottomPadding: 3
                         }
@@ -194,7 +194,7 @@ FloatingWindow {
                 visible: S.Backend.failed
                 text: "⚠ " + S.Backend.failureText
                 color: Theme.error
-                font.family: "JetBrainsMono Nerd Font"
+                font.family: Theme.fontFamily
             }
         }
         }

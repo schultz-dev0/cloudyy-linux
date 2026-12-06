@@ -199,7 +199,7 @@ PanelWindow {
                     + "           '       '       "
                 color: "#113321"
                 opacity: modelData.opacity
-                font.family: "JetBrainsMono Nerd Font"
+                font.family: Theme.fontFamily
                 font.pixelSize: Math.max(20, scene.width / 76) * modelData.scale
                 lineHeight: 0.84
             }
@@ -234,7 +234,7 @@ PanelWindow {
                 y: scene.height * 0.83 + (index % 4) * 9
                 color: "#78a8ae"
                 opacity: 0
-                font.family: "JetBrainsMono Nerd Font"
+                font.family: Theme.fontFamily
                 font.pixelSize: 15 + index % 9
                 SequentialAnimation on opacity {
                     running: root.visible
@@ -251,7 +251,7 @@ PanelWindow {
             text: "CLOUDYY // RAINFALL"
             color: "#7d9da4"
             opacity: 0.72
-            font.family: "JetBrainsMono Nerd Font"
+            font.family: Theme.fontFamily
             font.pixelSize: 13
         }
 
@@ -265,7 +265,7 @@ PanelWindow {
                 text: modelData.glyph
                 color: "#e0fbff"
                 opacity: index < scene.boltGrown ? scene.boltFade : 0
-                font.family: "JetBrainsMono Nerd Font"
+                font.family: Theme.fontFamily
                 font.pixelSize: scene.boltPixelSize
                 renderType: Text.NativeRendering
                 z: 2
@@ -286,7 +286,7 @@ PanelWindow {
                 text: index % 2 === 0 ? "*" : "."
                 color: "#cdf3ff"
                 opacity: t > 0 && t < 1 ? (1 - t) * 0.9 : 0
-                font.family: "JetBrainsMono Nerd Font"
+                font.family: Theme.fontFamily
                 font.pixelSize: scene.boltPixelSize * (0.4 + scene.noise(index, scene.strikeSeed + 80) * 0.3)
                 renderType: Text.NativeRendering
                 z: 2

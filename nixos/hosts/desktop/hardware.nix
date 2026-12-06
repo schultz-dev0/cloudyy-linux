@@ -8,6 +8,9 @@ let
 in
 {
   boot.initrd.availableKernelModules = [ "xhci_pci" "ahci" "nvme" "usbhid" "sd_mod" "r8169" ];
+  # iwlwifi (AX211) and r8169 (RTL8125D, also in the initrd for remote unlock) firmware.
+  # Generated configs get this from not-detected.nix.
+  hardware.enableRedistributableFirmware = true;
   boot.kernelModules = [ "kvm-intel" ];
 
   boot.initrd.luks.devices.cryptroot = {
@@ -18,7 +21,7 @@ in
   fileSystems."/"        = { device = btrfs; fsType = "btrfs"; options = opts "@nixos"; };        # new
   fileSystems."/nix"     = { device = btrfs; fsType = "btrfs"; options = opts "@nixos-nix"; };    # new
   fileSystems."/var/log" = { device = btrfs; fsType = "btrfs"; options = opts "@nixos-log"; };    # new
-  fileSystems."/home"    = { device = btrfs; fsType = "btrfs"; options = opts "@nixos-home"; };   # new (snapshot of @home)
+  fileSystems."/home"    = { device = btrfs; fsType = "btrfs"; options = opts "@home"; };         # Arch's, shared (modules/shared-home.nix)
   fileSystems."/boot" = {
     device = "/dev/disk/by-uuid/4266-8834";
     fsType = "vfat";
@@ -29,10 +32,11 @@ in
     fsType = "ext4";
     options = [ "nofail" "noatime" ];
   };
-  fileSystems."/mnt/DCS_FAST" = {
-    device = "/dev/disk/by-uuid/484E8F4A4E8F302C";
-    fsType = "ntfs3";
-    options = [ "nofail" "noatime" "uid=1000" "gid=1000" ];
+  # 990 EVO 2TB, wiped from NTFS "DCS (FAST)" 2026-12-05; Steam library at /mnt/fast/SteamLibrary.
+  fileSystems."/mnt/fast" = {
+    device = "/dev/disk/by-uuid/51a7d9c3-48a4-4e44-88ef-66041396c5af";
+    fsType = "ext4";
+    options = [ "nofail" "noatime" ];
   };
 
   swapDevices = [ ];

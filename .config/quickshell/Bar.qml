@@ -216,7 +216,7 @@ PanelWindow {
             text: bar.vertical ? pill.verticalText : pill.label
             horizontalAlignment: Text.AlignHCenter
             color: pill.fg
-            font.family: "JetBrainsMono Nerd Font"
+            font.family: Theme.fontFamily
             font.pixelSize: pill.iconSize
             font.weight: Font.DemiBold
             // No text shadows for macOS clean look
@@ -343,7 +343,7 @@ PanelWindow {
                         visible: empty
                         text: String(modelData)
                         color: focused ? bar.barFgStrong : bar.barFgMuted
-                        font.family: "JetBrainsMono Nerd Font"
+                        font.family: Theme.fontFamily
                         font.pixelSize: focused ? 11 : 10
                         font.weight: Font.DemiBold
                     }
@@ -463,7 +463,7 @@ PanelWindow {
                 Text {
                     text: clockPill.dateText
                     color: bar.barFg
-                    font.family: "JetBrainsMono Nerd Font"
+                    font.family: Theme.fontFamily
                     font.pixelSize: 12
                     font.weight: Font.DemiBold
                 }
@@ -471,7 +471,7 @@ PanelWindow {
                 Text {
                     text: clockPill.timeText
                     color: bar.barFg
-                    font.family: "JetBrainsMono Nerd Font"
+                    font.family: Theme.fontFamily
                     font.pixelSize: 12
                     font.weight: Font.DemiBold
                 }
@@ -490,7 +490,7 @@ PanelWindow {
                         anchors.horizontalCenter: parent.horizontalCenter
                         text: modelData
                         color: bar.barFg
-                        font.family: "JetBrainsMono Nerd Font"
+                        font.family: Theme.fontFamily
                         font.pixelSize: 12
                         font.weight: Font.DemiBold
                     }
@@ -565,14 +565,14 @@ PanelWindow {
         readonly property real contentW: { let m = 0; for (const c of children) if (c.visible) m = Math.max(m, c.x + c.width); return m; }
         readonly property real contentH: { let m = 0; for (const c of children) if (c.visible) m = Math.max(m, c.y + c.height); return m; }
 
-        // Live screen-recording indicator (macOS-style): red dot while capturing;
-        // hover expands to timer + Stop. Only the dot is red.
+        // Live capture indicator: recordings, screen sharing and other compositor
+        // captures. Only Cloudyy-owned recordings have a timer and Stop control.
         // Height matches Pill; do not clip — bar pills rely on text overflowing the
         // tiny barHeight box the same way the rest of the tray does.
         Item {
             id: recordingControl
             readonly property var svc: QuickRecording.RecordingService
-            readonly property bool active: svc.recordingActive
+            readonly property bool active: svc.recordingActive || QuickRecording.ScreenCaptureService.active
             readonly property color recRed: Theme.error
             readonly property int collapsedW: 18
             readonly property int expandedW: Math.max(118, Math.round(expandedRow.implicitWidth + 18))
@@ -635,23 +635,23 @@ PanelWindow {
                     Text {
                         text: "[ "
                         color: bar.barFgStrong
-                        font.family: "JetBrainsMono Nerd Font"
+                        font.family: Theme.fontFamily
                         font.pixelSize: 12
                         font.weight: Font.DemiBold
                         renderType: Text.NativeRendering
                     }
                     Text {
-                        text: "REC"
+                        text: recordingControl.svc.recordingActive ? "REC" : "screen capture"
                         color: Theme.error
-                        font.family: "JetBrainsMono Nerd Font"
+                        font.family: Theme.fontFamily
                         font.pixelSize: 12
                         font.weight: Font.DemiBold
                         renderType: Text.NativeRendering
                     }
                     Text {
-                        text: " · " + recordingControl.elapsedText + " ]"
+                        text: " · " + (recordingControl.svc.recordingActive ? recordingControl.elapsedText : "active") + " ]"
                         color: bar.barFgStrong
-                        font.family: "JetBrainsMono Nerd Font"
+                        font.family: Theme.fontFamily
                         font.pixelSize: 12
                         font.weight: Font.DemiBold
                         renderType: Text.NativeRendering
@@ -659,6 +659,7 @@ PanelWindow {
                 }
 
                 Rectangle {
+                    visible: recordingControl.svc.recordingActive
                     width: 9
                     height: 9
                     radius: 2
@@ -685,7 +686,7 @@ PanelWindow {
 
             MouseArea {
                 z: 2
-                visible: recordingControl.expanded
+                visible: recordingControl.expanded && recordingControl.svc.recordingActive
                 width: 22
                 anchors.top: parent.top
                 anchors.bottom: parent.bottom
@@ -704,7 +705,7 @@ PanelWindow {
             // Vertical bar has no room to expand: the dot itself stops the recording.
             MouseArea {
                 z: 3
-                visible: bar.vertical
+                visible: bar.vertical && recordingControl.svc.recordingActive
                 anchors.fill: parent
                 cursorShape: Qt.PointingHandCursor
                 onClicked: recordingControl.svc.stopRecording()

@@ -79,7 +79,7 @@ Rectangle {
                     Layout.fillWidth: true
                     text: root.title
                     color: Theme.text
-                    font.family: "JetBrainsMono Nerd Font"
+                    font.family: Theme.fontFamily
                     font.pixelSize: 12
                     font.weight: Font.Bold
                     elide: Text.ElideRight
@@ -89,7 +89,7 @@ Rectangle {
                     Layout.fillWidth: true
                     text: root.artist
                     color: Theme.textMuted
-                    font.family: "JetBrainsMono Nerd Font"
+                    font.family: Theme.fontFamily
                     font.pixelSize: 10
                     elide: Text.ElideRight
                 }

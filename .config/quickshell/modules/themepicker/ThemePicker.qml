@@ -108,7 +108,7 @@ PanelWindow {
                     anchors.horizontalCenter: parent.horizontalCenter
                     text: root.centeredTheme ? root.centeredTheme.name : ""
                     color: Theme.text
-                    font.family: "JetBrainsMono Nerd Font"
+                    font.family: Theme.fontFamily
                     font.pixelSize: 22
                     font.weight: Font.DemiBold
                 }
@@ -120,7 +120,7 @@ PanelWindow {
                         ? (root.centeredTheme.slug === svc.currentSlug ? "current · " : "") + root.centeredTheme.mode
                         : "")
                     color: Theme.accent
-                    font.family: "JetBrainsMono Nerd Font"
+                    font.family: Theme.fontFamily
                     font.pixelSize: 11
                     font.letterSpacing: 1
                     opacity: 0.85
@@ -155,7 +155,7 @@ PanelWindow {
                 visible: svc.themes.length === 0
                 text: svc.loading ? "Loading themes…" : "No themes found"
                 color: Theme.textMuted
-                font.family: "JetBrainsMono Nerd Font"
+                font.family: Theme.fontFamily
                 font.pixelSize: 13
             }
 
@@ -165,7 +165,7 @@ PanelWindow {
                     ? "← → theme · ↑ ↓ wallpaper · enter apply · esc close"
                     : "← → theme · enter apply · esc close"
                 color: Theme.textMuted
-                font.family: "JetBrainsMono Nerd Font"
+                font.family: Theme.fontFamily
                 font.pixelSize: 10
                 opacity: 0.6
             }

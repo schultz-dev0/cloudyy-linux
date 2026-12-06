@@ -22,7 +22,7 @@ ColumnLayout {
         Text {
             text: root.mount
             color: Theme.text
-            font.family: "JetBrainsMono Nerd Font"
+            font.family: Theme.fontFamily
             font.pixelSize: root.labelFont
             Layout.fillWidth: true
             elide: Text.ElideRight
@@ -31,7 +31,7 @@ ColumnLayout {
         Text {
             text: root.percent + "% · " + root.usedGb + " / " + root.totalGb + " GB"
             color: Theme.textMuted
-            font.family: "JetBrainsMono Nerd Font"
+            font.family: Theme.fontFamily
             font.pixelSize: root.bodyFont
         }
     }

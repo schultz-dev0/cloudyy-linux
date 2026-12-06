@@ -43,7 +43,8 @@ in
       '') ];
     };
   };
-  home-manager.users.schultz.home.file.".hushlogin".text = "";
+  # A plain file, not a Home Manager link: the desktop's /home is shared with Arch and has no Home Manager.
+  systemd.tmpfiles.rules = [ "f /home/schultz/.hushlogin 0644 schultz users -" ];
 
   # Only tty1, once per boot. Other VTs remain available for password login.
   # Home Manager's login profile starts Hyprland; cloudyy-session-start locks it.

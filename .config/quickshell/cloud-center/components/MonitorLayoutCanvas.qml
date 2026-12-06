@@ -116,7 +116,7 @@ Item {
                     anchors.horizontalCenter: parent.horizontalCenter
                     text: monitorRect.modelData.name
                     color: canvas.textColor
-                    font { family: "JetBrainsMono Nerd Font"; pixelSize: 10; bold: true }
+                    font { family: Theme.fontFamily; pixelSize: 10; bold: true }
                 }
                 Text {
                     anchors.horizontalCenter: parent.horizontalCenter
@@ -126,7 +126,7 @@ Item {
                         return size.width + "×" + size.height + " logical";
                     }
                     color: canvas.mutedColor
-                    font { family: "JetBrainsMono Nerd Font"; pixelSize: 8 }
+                    font { family: Theme.fontFamily; pixelSize: 8 }
                 }
             }
 
