@@ -1,0 +1,24 @@
+{
+  "name": "Concrete Grove",
+  "slug": "concrete-grove",
+  "mode": "dark",
+  "colors": {
+    "background": "#101310",
+    "surface": "#252A24",
+    "surfaceRaised": "#434B3B",
+    "surfaceOverlay": "#1B201A",
+    "text": "#E4E5DD",
+    "textMuted": "#B6B9AA",
+    "accent": "#B6B9AA",
+    "accentMuted": "#777F68",
+    "accentAlt": "#CBD2B7",
+    "onAccent": "#101310",
+    "border": "#5E6655",
+    "selection": "#434B3B",
+    "success": "#A6BF8D",
+    "warning": "#D2B47E",
+    "error": "#D99589",
+    "info": "#A6BAC6",
+    "shadow": "#101310"
+  }
+}

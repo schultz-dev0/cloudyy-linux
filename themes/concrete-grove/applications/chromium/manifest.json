@@ -1,0 +1,33 @@
+{
+  "name": "Cloudyy Concrete Grove",
+  "version": "1.0.0",
+  "manifest_version": 3,
+  "theme": {
+    "colors": {
+      "background_tab": [37, 42, 36],
+      "background_tab_inactive": [37, 42, 36],
+      "background_tab_incognito": [37, 42, 36],
+      "background_tab_incognito_inactive": [37, 42, 36],
+      "bookmark_text": [228, 229, 221],
+      "button_background": [37, 42, 36],
+      "frame": [16, 19, 16],
+      "frame_inactive": [16, 19, 16],
+      "frame_incognito": [16, 19, 16],
+      "frame_incognito_inactive": [16, 19, 16],
+      "ntp_background": [16, 19, 16],
+      "ntp_header": [37, 42, 36],
+      "ntp_link": [182, 185, 170],
+      "ntp_text": [228, 229, 221],
+      "omnibox_background": [16, 19, 16],
+      "omnibox_text": [228, 229, 221],
+      "tab_background_text": [182, 185, 170],
+      "tab_background_text_inactive": [182, 185, 170],
+      "tab_background_text_incognito": [182, 185, 170],
+      "tab_background_text_incognito_inactive": [182, 185, 170],
+      "tab_text": [228, 229, 221],
+      "toolbar": [37, 42, 36],
+      "toolbar_button_icon": [182, 185, 170],
+      "toolbar_text": [228, 229, 221]
+    }
+  }
+}

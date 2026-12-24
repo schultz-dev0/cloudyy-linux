@@ -34,12 +34,16 @@ reload_kitty() {
   _adapter_theme_is_active "$theme" || return 1
   _process_running kitty || return "$CLOUDYY_ADAPTER_SKIP"
   command -v kitty >/dev/null 2>&1 || return "$CLOUDYY_ADAPTER_SKIP"
-  if [[ -S /tmp/kitty ]] && kitty @ --to unix:/tmp/kitty set-colors --all --configured \
+  if [[ ! -S /tmp/kitty ]] || ! kitty @ --to unix:/tmp/kitty set-colors --all --configured \
     "$theme/applications/kitty.conf" >/dev/null 2>&1; then
-    return 0
+    command -v pkill >/dev/null 2>&1 || return 1
+    pkill -SIGUSR1 -x 'kitty|\.kitty-wrapped' >/dev/null 2>&1 || return 1
   fi
-  command -v pkill >/dev/null 2>&1 || return 1
-  pkill -SIGUSR1 -x 'kitty|\.kitty-wrapped' >/dev/null 2>&1
+
+  # OpenCode v2 re-queries the terminal palette on SIGUSR2, with delayed probes
+  # that also give Kitty time to finish a signal-triggered config reload.
+  pkill --require-handler --signal USR2 --uid "$UID" -x \
+    'opencode|opencode\.exe|\.opencode-wrapp' >/dev/null 2>&1 || true
 }
 
 reload_nvim() {

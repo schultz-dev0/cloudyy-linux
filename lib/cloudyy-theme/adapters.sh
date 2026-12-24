@@ -1558,19 +1558,29 @@ _theme_mode() {
 }
 
 adapter_mode_gsettings() {
-  local theme="$1" mode scheme dark_value keys
+  local theme="$1" mode scheme alternate dark_value keys
   mode="$(_theme_mode "$theme")" || return 1
   command -v gsettings >/dev/null 2>&1 || return "$CLOUDYY_ADAPTER_SKIP"
   gsettings list-schemas 2>/dev/null | grep -Fxq org.gnome.desktop.interface || return "$CLOUDYY_ADAPTER_SKIP"
   if [[ "$mode" == dark ]]; then
     scheme=prefer-dark
+    alternate=prefer-light
     dark_value=true
   else
     scheme=prefer-light
+    alternate=prefer-dark
     dark_value=false
   fi
   keys="$(gsettings list-keys org.gnome.desktop.interface 2>/dev/null)" || return 1
   grep -Fxq color-scheme <<<"$keys" || return 1
+  # Clocks' GTK4 user stylesheet re-reads its imports on a scheme change.
+  # Two palettes with the same mode otherwise leave its running UI unchanged.
+  if _process_running gnome-clocks &&
+    [[ "$(gsettings get org.gnome.desktop.interface color-scheme 2>/dev/null)" == "'$scheme'" ]] &&
+    gsettings set org.gnome.desktop.interface color-scheme "$alternate" >/dev/null 2>&1; then
+    # Let the settings backend deliver the first change before restoring the mode.
+    sleep 0.15
+  fi
   gsettings set org.gnome.desktop.interface color-scheme "$scheme" >/dev/null 2>&1 || return 1
   if grep -Fxq gtk-application-prefer-dark-mode <<<"$keys"; then
     gsettings set org.gnome.desktop.interface gtk-application-prefer-dark-mode \

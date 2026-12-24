@@ -1612,6 +1612,29 @@ class CuratedThemeAdaptersTest(unittest.TestCase):
         self.assertEqual(actions["mode-gsettings"], {"status": "success"})
         self.assertEqual(actions["mode-portal"], {"status": "skip"})
 
+    def test_gsettings_refreshes_running_clocks_on_same_mode_palette_switch(self):
+        theme = self.prepare()
+        self._write_fake("pgrep", '[[ "$*" == "-x gnome-clocks" ]]')
+        self._write_fake(
+            "gsettings",
+            """case "$1" in
+                list-schemas) printf 'org.gnome.desktop.interface\\n' ;;
+                list-keys) printf 'color-scheme\\n' ;;
+                get) printf "'%s'\\n" "$CLOUDYY_TEST_CURRENT_SCHEME" ;;
+                set) printf '%s\\n' "$4" >>"$CLOUDYY_TEST_COMMAND_LOG" ;;
+            esac""",
+        )
+        for current, expected in (
+            ("prefer-dark", ["prefer-light", "prefer-dark"]),
+            ("prefer-light", ["prefer-dark"]),
+        ):
+            with self.subTest(current=current):
+                self.environment["CLOUDYY_TEST_CURRENT_SCHEME"] = current
+                self.command_log.write_text("")
+                result = self.run_adapter("adapter_mode_gsettings", str(theme))
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(self.command_log.read_text().splitlines(), expected)
+
     def test_qt5_and_qt6_use_their_matching_palette_paths(self):
         self.prepare()
         qt5 = self.config / "qt5ct/qt5ct.conf"
