@@ -1,26 +1,42 @@
 #!/usr/bin/env bash
-# cloudyy:summary=Restart Quickshell when its GPU surfaces die after VRAM runs out
+# cloudyy:summary=Restart Quickshell when its GPU surfaces fail
 # cloudyy:hidden=true
-# When VRAM fills up (a local LLM plus Blender, DCS, ...), qs keeps running but every redraw fails with
-# "eglSwapBuffers failed", which also floods the kernel log with GspRmAlloc errors and stops new windows
-# from opening. qs never exits, so quickshell.service's Restart=on-failure can't help. This follows qs's
-# journal and restarts it on a burst of those failures. Times come from the journal, not the wall clock.
+# Quickshell can stay alive with dead EGL surfaces. Sometimes only one swap fails while new
+# windows repeatedly fail NVIDIA channel allocation (class ca6f, NV_ERR_STATE_IN_USE).
 set -euo pipefail
 
 readonly UNIT="quickshell.service"
 readonly BURST=3 WINDOW=10 # this many failures within WINDOW seconds = surfaces are dead
+readonly CHANNEL_WINDOW=60
+readonly CHANNEL_ERROR='GspRmAlloc failed:.*hClass=0x0000ca6f;.*status=0x00000063'
 # ponytail: fixed cooldown, so with VRAM still full it retries every 2 min forever; add a give-up count if that bites
 readonly COOLDOWN=120
 
 notify() { notify-send "Quickshell" "$1" -u "${2:-normal}" -t 4000 2>/dev/null || true; }
 
 window_start=0 count=0 last_restart=$((-COOLDOWN))
-while read -r ts _ msg; do
-  [[ $msg == *"eglSwapBuffers failed"* ]] || continue
+swap=0 oldest=0 previous=0 latest=0
+while read -r ts _ source msg; do
+  [[ $ts =~ ^[0-9]+\.[0-9]+$ ]] || continue
   now=${ts%.*}
-  ((now - window_start > WINDOW)) && window_start=$now count=0
-  ((++count < BURST || now - last_restart < COOLDOWN)) && continue
+  ((now - last_restart < COOLDOWN)) && continue
+  if [[ $source == kernel: && $msg =~ $CHANNEL_ERROR ]]; then
+    # One failed launch can produce twenty retries in the same second.
+    ((now == latest)) && continue
+    oldest=$previous previous=$latest latest=$now
+  elif [[ $source != kernel: && $msg == *"eglSwapBuffers failed"* ]]; then
+    swap=$now
+    ((now - window_start > WINDOW)) && window_start=$now count=0
+    ((++count))
+  else
+    continue
+  fi
+  if ((count < BURST && (now - swap > CHANNEL_WINDOW || now - oldest > CHANNEL_WINDOW))); then
+    continue
+  fi
+  echo "Quickshell recovery: last_swap=$swap channel_seconds=$oldest,$previous,$latest"
   notify "GPU surfaces lost, restarting the shell"
   systemctl --user restart "$UNIT" || notify "Restart failed, see journalctl --user -u $UNIT" critical
   last_restart=$now count=0
-done < <(journalctl --user -u "$UNIT" -f -n0 -o short-unix)
+done < <(journalctl -b -f -n0 -o short-unix --grep="eglSwapBuffers failed|$CHANNEL_ERROR" \
+  "_SYSTEMD_USER_UNIT=$UNIT" "_UID=$UID" + _TRANSPORT=kernel)
