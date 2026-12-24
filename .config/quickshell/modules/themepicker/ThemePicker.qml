@@ -179,10 +179,4 @@ PanelWindow {
         }
     }
 
-    IpcHandler {
-        target: "themepicker"
-        function open() { svc.open(); }
-        function hide() { svc.close(); }
-        function toggle() { svc.toggle(); }
-    }
 }

@@ -4,6 +4,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
+import "../.."
 
 PanelWindow {
     id: root
@@ -303,7 +304,7 @@ PanelWindow {
         MouseArea {
             anchors.fill: parent
             hoverEnabled: true
-            onPositionChanged: root.dismissOnPointerMotion(mouse.x, mouse.y)
+            onPositionChanged: mouse => root.dismissOnPointerMotion(mouse.x, mouse.y)
             onClicked: root.requestDismiss()
             z: 3
         }

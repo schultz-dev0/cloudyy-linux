@@ -71,7 +71,6 @@ PanelWindow {
         duration: 320
         easing.type: Easing.OutCubic
     }
-    width: panelWidth
     implicitWidth: panelWidth
     implicitHeight: Math.min(920, Math.max(320, contentCol.implicitHeight + panel.padding * 2))
     color: "transparent"

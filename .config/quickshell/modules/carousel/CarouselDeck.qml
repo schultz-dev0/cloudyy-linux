@@ -72,7 +72,7 @@ Item {
             // stencil, which never antialiases. Rendering the card into a
             // smoothed layer with a 1px transparent rim lets bilinear
             // filtering feather the edge once the Rotation is applied.
-            layer.enabled: true
+            layer.enabled: card.visible && !card.isCenter
             layer.smooth: true
 
             Rectangle {
@@ -91,18 +91,16 @@ Item {
                     // so replacing a wallpaper in place busts Qt's Image cache
                     // (same thumb path, new pixels). Fragment is not part of
                     // the filesystem path; file:// still resolves correctly.
-                    source: card.modelData.image && card.modelData.image.length > 0
+                    // Preload one neighbour beyond each edge, retaining fading cards.
+                    source: (card.visible || Math.abs(card.delta) <= root.maxVisibleSteps + 1)
+                        && card.modelData.image && card.modelData.image.length > 0
                         ? "file://" + card.modelData.image : ""
                     fillMode: Image.PreserveAspectCrop
                     asynchronous: true
                     smooth: true
-                    // Cached and fixed-size on purpose: this used to key
-                    // sourceSize off card.delta (bigger when near-center),
-                    // which forced a full redecode — visible as a blank
-                    // flash — on every single scroll step, since almost
-                    // every card's delta changes each time. A theme's own
-                    // wallpaper set is small, so decoding every card once at
-                    // the center's resolution and reusing it costs nothing.
+                    // Keep a stable decode size as cards move. Release images
+                    // outside the preload range instead of caching the deck.
+                    cache: false
                     // The 1.5x is overscan headroom for PreserveAspectCrop
                     // (source and card aspect ratios rarely match exactly);
                     // devicePixelRatio on top of that is what actually keeps

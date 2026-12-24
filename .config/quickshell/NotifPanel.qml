@@ -83,48 +83,22 @@ PanelWindow {
         refreshVisibleNotifications();
     }
 
-    // ── First-open pre-warm (marginal — measure before trusting) ─────────────
-    // `visible: open || _warmed` stops the scene graph being rebuilt on every
-    // open, but the *first* open still pays ~370ms to build it (glyph raster
-    // for ~40 Nerd-Font Text nodes + tiles + layout).
-    //
-    // ponytail: this blip flashes panelShell to 0.004 opacity (sub-perceptual,
-    // still "painted") for 250ms at ~2.5s post-login, to force that build off
-    // the first-open path. Mapping at opacity 0 isn't enough — Qt defers
-    // node/glyph work until something paints. In practice it only pre-bakes
-    // the static chrome, not the populated state (clock string, notif cards,
-    // slider values all bind on real open), so measured first-open only
-    // sometimes drops (~380 single → ~290+120 split) and sometimes doesn't.
-    // It also adds a few 40-70ms startup hitches. If it's not earning its
-    // keep on your setup, delete _warming + both Timers + the _warming branch
-    // in panelShell.opacity; keep `property bool _warmed` and everything else.
-    // Ceiling: a future Qt that culls near-zero-opacity subtrees silently
-    // reverts this to the ~370ms first open (nothing breaks).
-    property bool _warmed: false
-    property bool _warming: false
+    // Retain the surface briefly for rapid reopens, never pre-paint at login.
+    property bool keepMapped: false
     Timer {
-        interval: 2500
-        running: true
-        repeat: false
-        onTriggered: {
-            if (panel._warmed)   // user already opened it — nothing to warm
-                return;
-            panel._warmed = true;
-            panel._warming = true;
-            warmBlipEnd.start();
-        }
-    }
-    Timer {
-        id: warmBlipEnd
-        interval: 250
-        onTriggered: panel._warming = false
+        id: releaseSurface
+        interval: 15000
+        onTriggered: panel.keepMapped = false
     }
 
     onOpenChanged: {
-        if (!open)
+        if (!open) {
+            releaseSurface.restart();
             return;
+        }
 
-        panel._warmed = true;
+        releaseSurface.stop();
+        panel.keepMapped = true;
         QuickNotifPanel.NotifPanelService.markAllRead();
         panel.refreshVisibleNotifications();
 
@@ -217,14 +191,7 @@ PanelWindow {
     implicitHeight: Math.min(panelMaxHeight, contentColumn.implicitHeight + panelPadding * 2)
     color: "transparent"
 
-    // Keep the layer surface mapped once warmed (see the pre-warm block up
-    // top), instead of `visible: open`. Toggling visible tore down the
-    // wl_surface + scene graph on every close and rebuilt it on the next
-    // open — a ~300ms GUI-thread stall every time (measured). Now the build
-    // happens once; opens after that just animate. Input is gated by `mask`
-    // (compositor pass-through when closed) and panelShell.enabled; opacity
-    // 0 hides it visually.
-    visible: open || _warmed
+    visible: open || keepMapped
     mask: Region { item: panel.open ? panelShell : null }
 
     WlrLayershell.layer: WlrLayer.Top
@@ -241,9 +208,7 @@ PanelWindow {
         anchors.fill: parent
         grain: true
 
-        // 0.004 during the one-shot pre-warm blip: sub-perceptual but still
-        // painted, which forces glyph/node build off the first-open path.
-        opacity: panel.open ? 1 : (panel._warming ? 0.004 : 0)
+        opacity: panel.open ? 1 : 0
         enabled: panel.open
         transformOrigin: Item.TopRight
         Behavior on opacity {

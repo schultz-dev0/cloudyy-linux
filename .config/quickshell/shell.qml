@@ -531,7 +531,7 @@ ShellRoot {
     QuickSpotlight.Spotlight {}
 
     Variants {
-        model: Quickshell.screens
+        model: QuickIdle.IdleService.state === "scene" ? Quickshell.screens : []
 
         QuickIdle.IdleScene {
             required property var modelData
@@ -543,12 +543,26 @@ ShellRoot {
 
     QuickPowerMenu.PowerMenu {}
 
-    QuickThemePicker.ThemePicker {}
+    // Keep IPC available while the preview surfaces are unloaded.
+    IpcHandler {
+        target: "themepicker"
+        function open() { QuickThemePicker.ThemePickerService.open(); }
+        function hide() { QuickThemePicker.ThemePickerService.close(); }
+        function toggle() { QuickThemePicker.ThemePickerService.toggle(); }
+    }
+
+    LazyLoader {
+        active: QuickThemePicker.ThemePickerService.visible
+        QuickThemePicker.ThemePicker {}
+    }
 
     QuickCalendar.CalendarPanel {}
 
-    QuickSystemMonitor.SystemOverviewPanel {
-        screen: root.externalPanelScreen ?? root.islandScreen
-        notifOpen: root.notifOpen
+    LazyLoader {
+        active: QuickSystemMonitor.SystemMonitorService.open
+        QuickSystemMonitor.SystemOverviewPanel {
+            screen: root.externalPanelScreen ?? root.islandScreen
+            notifOpen: root.notifOpen
+        }
     }
 }

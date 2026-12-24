@@ -298,8 +298,8 @@ PanelWindow {
                     }
                 }
 
-                // Browse grid (Repeater — GridView mishandles JS array models in Qt6)
-                Flickable {
+                // Use a count model: Qt 6 mishandles JS array models in GridView.
+                GridView {
                     id: appFlick
                     anchors {
                         top: pills.bottom
@@ -310,32 +310,21 @@ PanelWindow {
                     height: root.gridViewportHeight
                     visible: !root.isSearchMode
                     clip: true
-                    contentWidth: width
-                    contentHeight: appGrid.implicitHeight
+                    cellWidth: Math.max(1, Math.floor(width / svc.gridColumns))
+                    cellHeight: root.gridRowHeight + root.gridRowSpacing
+                    currentIndex: -1
+                    keyNavigationEnabled: false
                     boundsBehavior: Flickable.StopAtBounds
 
-                    readonly property int gridCellWidth: Math.max(1, Math.floor(width / svc.gridColumns))
-
-                    Grid {
-                        id: appGrid
-                        width: parent.width
-                        columns: svc.gridColumns
-                        rowSpacing: root.gridRowSpacing
-                        columnSpacing: 0
-
-                        Repeater {
-                            model: svc.filteredApps
-                            delegate: AppIconCell {
-                                required property var modelData
-                                required property int index
-                                appData: modelData
-                                running: svc.isRunning(modelData)
-                                cellWidth: appFlick.gridCellWidth
-                                selected: root.focusZone === "grid" && svc.selectedIndex === index
-                                onActivated: svc.activateApp(modelData)
-                                onNewInstanceRequested: svc.launchNewInstance(modelData)
-                            }
-                        }
+                    model: svc.visible && !root.isSearchMode ? svc.filteredApps.length : 0
+                    delegate: AppIconCell {
+                        required property int index
+                        appData: svc.filteredApps[index] ?? ({})
+                        running: svc.isRunning(appData)
+                        cellWidth: appFlick.cellWidth
+                        selected: root.focusZone === "grid" && svc.selectedIndex === index
+                        onActivated: svc.activateApp(appData)
+                        onNewInstanceRequested: svc.launchNewInstance(appData)
                     }
 
                     Text {
@@ -349,57 +338,47 @@ PanelWindow {
                 }
 
                 // Search list
-                Flickable {
+                ListView {
                     id: searchFlick
                     anchors.fill: parent
                     anchors.topMargin: 8
                     visible: root.isSearchMode
                     clip: true
-                    contentWidth: width
-                    contentHeight: searchCol.height
+                    currentIndex: -1
+                    keyNavigationEnabled: false
                     boundsBehavior: Flickable.StopAtBounds
 
-                    Column {
-                        id: searchCol
-                        width: parent.width
+                    model: svc.visible && root.isSearchMode ? svc.filteredApps : []
+                    delegate: QuickSpotlight.SpotlightRow {
+                        required property var modelData
+                        required property int index
+                        resultData: ({
+                            type: "app",
+                            name: modelData.name,
+                            exec: modelData.genericName || modelData.comment || "",
+                            icon: modelData.icon,
+                            iconPath: modelData.iconPath,
+                            wmclass: modelData.wmclass,
+                            isRunning: isRunning
+                        })
+                        isSelected: svc.selectedIndex >= 0 && index === svc.selectedIndex
+                        isRunning: svc.isRunning(modelData)
+                        rowWidth: root.panelWidth
+                        onActivated: svc.activateApp(modelData)
+                        onNewInstanceRequested: svc.launchNewInstance(modelData)
+                        onHovered: svc.selectedIndex = index
+                    }
 
-                        Repeater {
-                            model: svc.filteredApps
-                            delegate: QuickSpotlight.SpotlightRow {
-                                required property var modelData
-                                required property int index
-                                resultData: {
-                                    const running = svc.isRunning(modelData);
-                                    return {
-                                        type: "app",
-                                        name: modelData.name,
-                                        exec: modelData.genericName || modelData.comment || "",
-                                        icon: modelData.icon,
-                                        iconPath: modelData.iconPath,
-                                        wmclass: modelData.wmclass,
-                                        isRunning: running
-                                    };
-                                }
-                                isSelected: svc.selectedIndex >= 0 && index === svc.selectedIndex
-                                isRunning: svc.isRunning(modelData)
-                                rowWidth: root.panelWidth
-                                onActivated: svc.activateApp(modelData)
-                                onNewInstanceRequested: svc.launchNewInstance(modelData)
-                                onHovered: svc.selectedIndex = index
-                            }
-                        }
-
-                        Text {
-                            visible: svc.filteredApps.length === 0
-                            width: parent.width - 32
-                            anchors.horizontalCenter: parent.horizontalCenter
-                            horizontalAlignment: Text.AlignHCenter
-                            text: "No matching applications"
-                            color: Theme.textMuted
-                            font.family: Theme.fontFamily
-                            font.pixelSize: 12
-                            topPadding: 16
-                        }
+                    Text {
+                        visible: svc.filteredApps.length === 0
+                        width: parent.width - 32
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        horizontalAlignment: Text.AlignHCenter
+                        text: "No matching applications"
+                        color: Theme.textMuted
+                        font.family: Theme.fontFamily
+                        font.pixelSize: 12
+                        topPadding: 16
                     }
                 }
             }
@@ -557,14 +536,7 @@ PanelWindow {
     function ensureSearchRowVisible(index) {
         if (index < 0)
             return;
-        const rowTop = index * 46;
-        const rowBottom = rowTop + 46;
-        const viewTop = searchFlick.contentY;
-        const viewBottom = viewTop + searchFlick.height;
-        if (rowTop < viewTop)
-            searchFlick.contentY = Math.max(0, rowTop);
-        else if (rowBottom > viewBottom)
-            searchFlick.contentY = Math.max(0, rowBottom - searchFlick.height);
+        searchFlick.positionViewAtIndex(index, ListView.Contain);
     }
 
     function activateSelection(event) {

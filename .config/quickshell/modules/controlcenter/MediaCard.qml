@@ -42,7 +42,6 @@ Rectangle {
                 width: 44
                 height: 44
                 radius: 2
-                layer.enabled: true
                 gradient: Gradient {
                     GradientStop {
                         position: 0.0
@@ -57,7 +56,10 @@ Rectangle {
                 Image {
                     id: artImage
                     anchors.fill: parent
-                    source: root.artUrl
+                    source: root.active ? root.artUrl : ""
+                    sourceSize: Qt.size(132, 132)
+                    asynchronous: true
+                    cache: false
                     fillMode: Image.PreserveAspectCrop
                     visible: status === Image.Ready
                 }
